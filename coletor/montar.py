@@ -27,8 +27,8 @@ for v in d["vereadores"]:
         "email": (v.get("email") or "").strip(),
         "cargo": re.sub(r'\s+', ' ', v["cargo"]).strip(), "partido": v["partido"].strip(), "sigla": sigla,
         "presenca": v["estatisticas"].get("presenca"),
-        "oficialProp": sum(x["quantia"] for x in v["estatisticas"].get("proposicoes", [])),
-        "url": f"{SITE}/vereador/{v['id']}",
+        "oficialProp": sum(x["quantia"] for x in v["estatisticas"].get("proposicoes", [])) if v["estatisticas"].get("proposicoes") else None,
+        "url": v.get("url") or f"{SITE}/vereador/{v['id']}",
     })
 nomes = {v["nome"] for v in d["vereadores"]}
 lista_nomes = sorted(nomes)
@@ -40,7 +40,7 @@ for p in d["proposicoes"]:
         "numero": p["numero"], "ano": p["ano"], "data": p["data"], "autor": p["autoria"],
         "autores": autores(p.get("texto_completo") or "", lista_nomes, p["autoria"]),
         "dest": (p.get("destinatario") or "").strip(), "pedido": resumo(p.get("texto_completo") or p.get("texto")),
-        "url": f"{SITE}/Proposicao/{p['id']}",
+        "url": p.get("url") or f"{SITE}/Proposicao/{p['id']}",
     })
 for x in d.get("projetos", []):
     if x["autoria"] not in nomes or int(x["ano"]) < 2025:
@@ -51,7 +51,7 @@ for x in d.get("projetos", []):
         "numero": x["numero"], "ano": x["ano"], "data": x["data_recebimento"], "autor": x["autoria"],
         "autores": [x["autoria"]] + [c for c in (x.get("coautores") or []) if isinstance(c, str) and c in nomes],
         "dest": "", "pedido": assunto[:1].upper() + assunto[1:].lower() if assunto.isupper() else assunto,
-        "url": f"{SITE}/Projeto/{x['cod']}", "projeto": True,
+        "url": x.get("url") or f"{SITE}/Projeto/{x['cod']}", "projeto": True,
     })
 # Texto na íntegra só das propostas que ainda vão para a pauta (as próximas reuniões),
 # para a página "Próxima reunião" mostrar o documento inteiro sem pesar o site.

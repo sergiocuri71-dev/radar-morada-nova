@@ -1,24 +1,35 @@
 """Baixa as atas (PDF escaneado), faz OCR e extrai as ausências de vereadores.
 Uso: python3 atas.py pasta_cache saida/ausencias.json
 Precisa de: pdftoppm (poppler-utils) e tesseract com o idioma 'por'."""
-import datetime, json, os, re, subprocess, sys, unicodedata, urllib.request
+import datetime, json, os, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
 from coletar import api, HEADERS
 from cidades import C
 
-CDN = f"https://cdn.syssolution.com.br/{C['cdn']}/Sessoes/"
+CDN = f"https://cdn.syssolution.com.br/{C.get('cdn')}/Sessoes/"
 
 def sa(t):
     return ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn').lower()
 
 def ocr(link, cache):
+    url = link if link.startswith("http") else CDN + link
+    if link.startswith("http"):  # outros sistemas: guarda com um nome de arquivo seguro
+        link = re.sub(r"[^\w.\-]+", "_", urllib.parse.unquote(link.split("/arquivos/", 1)[-1]))[-120:]
     txt = os.path.join(cache, link[:-4] + ".txt")
     if os.path.exists(txt) and os.path.getsize(txt) > 0:
         return open(txt, encoding="utf-8").read()
     pdf = os.path.join(cache, link)
-    req = urllib.request.Request(CDN + link, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=60) as r, open(pdf, "wb") as f:
-        f.write(r.read())
+    req = urllib.request.Request(urllib.parse.quote(url, safe=":/%?=&"), headers=HEADERS)
+    for tentativa in range(4):  # alguns servidores derrubam a conexão de vez em quando
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                conteudo = r.read()
+            break
+        except Exception:
+            if tentativa == 3:
+                raise
+            time.sleep(10 * (tentativa + 1))
+    open(pdf, "wb").write(conteudo)
     base = os.path.join(cache, link[:-4])
     subprocess.run(["pdftoppm", "-r", "200", "-gray", "-png", pdf, base], check=True)
     paginas = sorted(p for p in os.listdir(cache) if p.startswith(os.path.basename(base) + "-") and p.endswith(".png"))
@@ -106,14 +117,15 @@ def main(cache, saida):
     os.makedirs(cache, exist_ok=True)
     if C["slug"] != "morada-nova-de-minas":
         APELIDOS = apelidos_automaticos(os.path.join(os.path.dirname(saida), "data.json"))
-    lista = api("/portal/reuniao/Atas")
+    dj = json.load(open(os.path.join(os.path.dirname(saida), "data.json"), encoding="utf-8")) if C["slug"] != "morada-nova-de-minas" else {}
+    lista = dj["atas"] if "atas" in dj else api("/portal/reuniao/Atas")
     reunioes, vistas = [], set()
     for a in sorted(lista, key=lambda x: x["data"]):
         if not PLENARIO.search(a["nome"]) or re.search(r'comiss|posse|solene|elei|especial', a["nome"], re.I):
             continue
         if C.get("desde") and int(a["data"][:4]) < C["desde"]:
             continue
-        if not re.fullmatch(r"[\w.\-]+\.pdf", a.get("link") or "", re.I):
+        if not re.fullmatch(r"[\w.\-]+\.pdf", a.get("link") or "", re.I) and not re.match(r"https?://.+\.pdf$", a.get("link") or "", re.I):
             continue  # algumas Câmaras põem vídeo do YouTube no lugar do PDF da ata
         try:
             texto = ocr(a["link"], cache)
@@ -132,7 +144,7 @@ def main(cache, saida):
         if data != rotulo:
             print(f"AVISO: '{a['nome'].strip()}' está no site com data {rotulo}, mas o documento diz {data}")
         reunioes.append({"data": data, "data_site": rotulo if data != rotulo else None, "nome": a["nome"].strip(),
-                         "url": CDN + a["link"], "ausentes": ausencias(texto),
+                         "url": a["link"] if a["link"].startswith("http") else CDN + a["link"], "ausentes": ausencias(texto),
                          "texto": sa(re.sub(r'\s+', ' ', texto))})
     json.dump({"reunioes": reunioes}, open(saida, "w", encoding="utf-8"), ensure_ascii=False)
     print("ok", len(reunioes), "atas de reuniões")

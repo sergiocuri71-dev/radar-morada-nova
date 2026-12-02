@@ -43,7 +43,9 @@ CIDADES = {
         "nome": "Paineiras",
         "ibge": "3146404",
         "camara": "https://paineiras.cam.mg.gov.br",
-        "sem_camara": "O site da Câmara de Paineiras usa um sistema que o Radar ainda não consegue ler. Por enquanto, esta página mostra só as contas e os números da cidade.",
+        "coletor": "upfiles",
+        "desde": 2025,
+        "vereadores": 9, "min_vereadores": 9,
         "intro": "Município da região central de Minas Gerais, na região da represa de Três Marias.",
         "tilapia": True,
     },
@@ -59,7 +61,7 @@ CIDADES = {
 PADRAO = "morada-nova-de-minas"
 # ordem e selo no menu de cidades
 MENU = [("morada-nova-de-minas", "completo"), ("abaete", "sem votos nominais"), ("tres-marias", "completo"),
-        ("paineiras", "só contas"), ("biquinhas", "só contas")]
+        ("paineiras", "sem votos nominais"), ("biquinhas", "só contas")]
 
 def slug():
     return os.environ.get("CIDADE") or PADRAO

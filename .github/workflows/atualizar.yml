@@ -74,7 +74,9 @@ jobs:
             SO_CONTAS=$(python3 -c "import sys; sys.path.insert(0,'coletor'); from cidades import C; print('1' if C.get('sem_camara') else '')")
             if [ "$COLETAR" = "true" ]; then
               if [ -z "$SO_CONTAS" ]; then
-                if python3 coletor/coletar.py novo/$c/data.json && python3 coletor/verificar.py dados/$c/data.json novo/$c/data.json; then
+                COLETOR=coletor/coletar.py
+                [ "$(python3 -c "import sys; sys.path.insert(0,'coletor'); from cidades import C; print(C.get('coletor',''))")" = "upfiles" ] && COLETOR=coletor/paineiras.py
+                if python3 $COLETOR novo/$c/data.json && python3 coletor/verificar.py dados/$c/data.json novo/$c/data.json; then
                   mv novo/$c/data.json dados/$c/data.json
                 else
                   echo "AVISO: coleta de $c suspeita ou incompleta; mantida a última versão boa"

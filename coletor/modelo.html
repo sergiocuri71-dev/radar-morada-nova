@@ -331,7 +331,7 @@ function inicio(){
       ${D.fin ? `<a class="bloco largo contas" href="#contas"><div class="ic">${icone('r')}</div><div><b>Contas da Prefeitura e da Câmara</b><span>quanto entrou, quanto saiu e para onde foi o dinheiro</span></div></a>` : ''}
       <a class="bloco" href="#vereadores"><div class="ic">${icone('v')}</div><div><b>Vereadores</b><span>${D.vereadores.length} pessoas, ${D.props.length} propostas</span></div></a>
       <a class="bloco" href="#lugares"><div class="ic">${icone('b')}</div><div><b>Meu bairro</b><span>${nLugares} lugares citados</span></div></a>
-      <a class="bloco" href="#votacoes"><div class="ic">${icone('o')}</div><div><b>Votações</b><span>${validas} com o voto de cada um</span></div></a>
+      ${D.votacoes.length ? `<a class="bloco" href="#votacoes"><div class="ic">${icone('o')}</div><div><b>Votações</b><span>${validas} com o voto de cada um</span></div></a>` : ''}
       <a class="bloco" href="#presenca"><div class="ic">${icone('a')}</div><div><b>Presença</b><span>lida em ${D.totalAtas} atas</span></div></a>
     </nav>
     ${noticias()}
@@ -558,11 +558,12 @@ function cidadeView(){
 
 function presencaView(){
   const vs = [...D.vereadores].sort((a,b) => a.nome.localeCompare(b.nome,'pt'));
+  const temFicha = D.vereadores.some(v => v.presenca != null);
   $c.innerHTML = `
     <h2>Presença nas reuniões</h2>
-    <p class="intro">A ficha oficial de cada vereador mostra o percentual de presença. O site também lê as ${D.totalAtas} atas de reunião publicadas desde 2025 e conta as ausências registradas nelas.</p>
-    <table class="tabela"><thead><tr><th>Vereador</th><th>Ficha oficial</th><th>Ausências nas atas</th><th>Sem justificativa na ata</th></tr></thead><tbody>
-      ${vs.map(v => `<tr><td><a href="#vereador-${v.id}">${esc(apelido(v))}</a></td><td class="n">${esc(v.presenca ?? '—')}%</td><td class="n">${v.ausencias.length}</td><td class="n">${v.ausencias.filter(a => !a.justificada).length}</td></tr>`).join('')}
+    <p class="intro">${temFicha ? 'A ficha oficial de cada vereador mostra o percentual de presença. O site também lê' : 'A Câmara não publica um percentual de presença de cada vereador. O site lê'} as ${D.totalAtas} atas de reunião publicadas desde 2025 e conta as ausências registradas nelas.</p>
+    <table class="tabela"><thead><tr><th>Vereador</th>${temFicha ? '<th>Ficha oficial</th>' : ''}<th>Ausências nas atas</th><th>Sem justificativa na ata</th></tr></thead><tbody>
+      ${vs.map(v => `<tr><td><a href="#vereador-${v.id}">${esc(apelido(v))}</a></td>${temFicha ? `<td class="n">${esc(v.presenca ?? '—')}%</td>` : ''}<td class="n">${v.ausencias.length}</td><td class="n">${v.ausencias.filter(a => !a.justificada).length}</td></tr>`).join('')}
     </tbody></table>
     <div class="caixa">Faltas justificadas ou abonadas podem ser o motivo de a ficha mostrar 100%. As atas são documentos escaneados, lidos por reconhecimento de texto, e podem ter erro: cada ausência tem o link para a ata na página do vereador. Ordem alfabética.</div>`;
 }
@@ -582,7 +583,7 @@ function vereadoresView(){
         <div class="nums">
           <div class="num"><b>${n}</b><span>propostas desde 2025</span></div>
           <div class="num"><b>${v.ausencias.length}</b><span>${v.ausencias.length === 1 ? 'ausência' : 'ausências'} nas atas (${D.totalAtas} reuniões)</span></div>
-          <div class="num"><b>${vt}<small style="font-size:.8rem;color:var(--suave)">/${totalVot}</small></b><span>votações com voto registrado</span></div>
+          ${totalVot ? `<div class="num"><b>${vt}<small style="font-size:.8rem;color:var(--suave)">/${totalVot}</small></b><span>votações com voto registrado</span></div>` : ''}
         </div>
         <div class="grupos-linha">${resumoGrupos(propsDe(v)).map(([g,n]) => `<span><b>${n}</b> ${esc(n === 1 ? (SINGULAR[g.id] || g.nome.toLowerCase()) : g.nome.toLowerCase())}</span>`).join('')}</div></a>`;}).join('')}
     </div>
@@ -606,12 +607,12 @@ function vereador(id){
     <div class="nums">
       <div class="num"><b>${ps.length}</b><span>propostas desde 2025</span></div>
       <div class="num"><b>${v.ausencias.length}</b><span>${v.ausencias.length === 1 ? 'ausência' : 'ausências'} nas atas</span></div>
-      <div class="num"><b>${vts.length}</b><span>votações com voto registrado</span></div>
+      ${D.votacoes.length ? `<div class="num"><b>${vts.length}</b><span>votações com voto registrado</span></div>` : ''}
     </div>
     <h3 id="presenca-v">Presença</h3>
-    <p>A <a href="${esc(v.url)}" rel="noopener" target="_blank">ficha oficial</a> da Câmara mostra <b>${esc(v.presenca ?? '—')}% de presença</b>. As atas das ${D.totalAtas} reuniões publicadas desde 2025 registram <b>${v.ausencias.length === 0 ? 'nenhuma ausência' : v.ausencias.length === 1 ? '1 ausência' : v.ausencias.length + ' ausências'}</b>${v.ausencias.length ? ':' : '.'}</p>
+    <p>${v.presenca != null ? `A <a href="${esc(v.url)}" rel="noopener" target="_blank">ficha oficial</a> da Câmara mostra <b>${esc(v.presenca)}% de presença</b>. ` : ''}As atas das ${D.totalAtas} reuniões publicadas desde 2025 registram <b>${v.ausencias.length === 0 ? 'nenhuma ausência' : v.ausencias.length === 1 ? '1 ausência' : v.ausencias.length + ' ausências'}</b>${v.ausencias.length ? ':' : '.'}</p>
     ${v.ausencias.length ? `<ul class="ausencias">${v.ausencias.map(a => `<li>${esc(a.data)} · ${esc(a.nome.replace(/^Ata d[ae] ?/i,''))} · ${a.justificada ? 'a ata diz que foi justificada ou abonada' : 'a ata não registra justificativa'} · ${fonte(a.url,'ata')}</li>`).join('')}</ul>
-    <p class="intro">Faltas justificadas ou abonadas podem ser o motivo de a ficha mostrar ${esc(v.presenca ?? '')}%. As atas são documentos escaneados, lidos por reconhecimento de texto, então pode haver erro: confira na ata.</p>` : ''}
+    <p class="intro">${v.presenca != null ? `Faltas justificadas ou abonadas podem ser o motivo de a ficha mostrar ${esc(v.presenca)}%. ` : ''}As atas são documentos escaneados, lidos por reconhecimento de texto, então pode haver erro: confira na ata.</p>` : ''}
     <h3>O que apresentou</h3>
     <p class="intro" style="margin-bottom:4px">Toque em um grupo para ler as propostas uma a uma.</p>
     <div class="tipos" id="tipos">
