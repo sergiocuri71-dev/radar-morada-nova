@@ -1,0 +1,28 @@
+{
+ "coletado_em": "2026-12-02T04:57:47+00:00",
+ "numeros": {
+  "populacao_2022": 2383.0,
+  "area_km2": 458.948,
+  "densidade": 5.19,
+  "fonte_censo": "https://apisidra.ibge.gov.br/values/t/4714/n6/3107000/v/93,6318,614/p/2022",
+  "populacao_estimada": 2385.0,
+  "ano_estimativa": "2026",
+  "fonte_estimativa": "https://apisidra.ibge.gov.br/values/t/6579/n6/3107000/v/9324/p/last",
+  "pib_mil_reais": 75634.0,
+  "ano_pib": "2023",
+  "fonte_pib": "https://apisidra.ibge.gov.br/values/t/5938/n6/3107000/v/37/p/last",
+  "tilapia_kg": null,
+  "ano_tilapia": "2025",
+  "fonte_tilapia": "https://apisidra.ibge.gov.br/values/t/3940/n6/3107000/v/4146/p/last/c654/32877",
+  "tilapia_pos_mg": 622,
+  "tilapia_pos_br": 3581,
+  "distritos": [
+   {
+    "nome": "Biquinhas",
+    "populacao": 2383.0
+   }
+  ],
+  "fonte_distritos": "https://apisidra.ibge.gov.br/values/t/9923/n10/in%20n6%203107000/v/93/p/2022"
+ },
+ "telefones": null
+}

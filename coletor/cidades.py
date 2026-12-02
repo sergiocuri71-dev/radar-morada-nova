@@ -39,8 +39,27 @@ CIDADES = {
         "tilapia": True,
         "vereadores": 11, "min_vereadores": 11, "min_props": 20, "min_projetos": 5,
     },
+    "paineiras": {
+        "nome": "Paineiras",
+        "ibge": "3146404",
+        "camara": "https://paineiras.cam.mg.gov.br",
+        "sem_camara": "O site da Câmara de Paineiras usa um sistema que o Radar ainda não consegue ler. Por enquanto, esta página mostra só as contas e os números da cidade.",
+        "intro": "Município da região central de Minas Gerais, na região da represa de Três Marias.",
+        "tilapia": True,
+    },
+    "biquinhas": {
+        "nome": "Biquinhas",
+        "ibge": "3107000",
+        "camara": "https://camarabiquinhas.mg.gov.br",
+        "sem_camara": "O site da Câmara de Biquinhas bloqueia o acesso automático, então o Radar não consegue ler propostas, votos e atas. Por enquanto, esta página mostra só as contas e os números da cidade.",
+        "intro": "Município da região central de Minas Gerais, na região da represa de Três Marias.",
+        "tilapia": True,
+    },
 }
 PADRAO = "morada-nova-de-minas"
+# ordem e selo no menu de cidades
+MENU = [("morada-nova-de-minas", "completo"), ("abaete", "sem votos nominais"), ("tres-marias", "completo"),
+        ("paineiras", "só contas"), ("biquinhas", "só contas")]
 
 def slug():
     return os.environ.get("CIDADE") or PADRAO

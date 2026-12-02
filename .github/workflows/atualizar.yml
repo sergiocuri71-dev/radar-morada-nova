@@ -62,26 +62,31 @@ jobs:
       - name: Montar a página
         run: python3 coletor/montar.py dados _site/index.html
 
-      - name: Outras cidades em teste (Abaeté e Três Marias) — se falhar, não atrapalha Morada Nova
+      - name: Outras cidades (Abaeté, Três Marias, Paineiras e Biquinhas) — se falhar, não atrapalha Morada Nova
         continue-on-error: true
         timeout-minutes: 40
         env:
           COLETAR: ${{ github.event_name != 'push' }}
         run: |
-          for c in abaete tres-marias; do
+          for c in abaete tres-marias paineiras biquinhas; do
             export CIDADE=$c
             mkdir -p dados/$c novo/$c _site/$c
+            SO_CONTAS=$(python3 -c "import sys; sys.path.insert(0,'coletor'); from cidades import C; print('1' if C.get('sem_camara') else '')")
             if [ "$COLETAR" = "true" ]; then
-              if python3 coletor/coletar.py novo/$c/data.json && python3 coletor/verificar.py dados/$c/data.json novo/$c/data.json; then
-                mv novo/$c/data.json dados/$c/data.json
-              else
-                echo "AVISO: coleta de $c suspeita ou incompleta; mantida a última versão boa"
+              if [ -z "$SO_CONTAS" ]; then
+                if python3 coletor/coletar.py novo/$c/data.json && python3 coletor/verificar.py dados/$c/data.json novo/$c/data.json; then
+                  mv novo/$c/data.json dados/$c/data.json
+                else
+                  echo "AVISO: coleta de $c suspeita ou incompleta; mantida a última versão boa"
+                fi
               fi
               python3 coletor/financas.py dados/$c/financas.json || echo "AVISO: finanças de $c"
               python3 coletor/cidade.py dados/$c/cidade.json || echo "AVISO: IBGE de $c"
             fi
-            [ -f dados/$c/data.json ] || continue
-            python3 coletor/atas.py dados/$c/atas dados/$c/ausencias.json || echo "AVISO: atas de $c"
+            if [ -z "$SO_CONTAS" ]; then
+              [ -f dados/$c/data.json ] || continue
+              python3 coletor/atas.py dados/$c/atas dados/$c/ausencias.json || echo "AVISO: atas de $c"
+            fi
             python3 coletor/montar.py dados/$c _site/$c/index.html || echo "AVISO: página de $c"
           done
 

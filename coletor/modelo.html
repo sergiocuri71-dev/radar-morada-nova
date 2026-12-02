@@ -32,6 +32,20 @@
   .marca .logo{width:clamp(64px,18vw,96px);height:clamp(64px,18vw,96px);flex:none}
   .marca .nome{font-family:var(--titulo);font-weight:700;font-size:clamp(2.4rem,11vw,3.6rem);letter-spacing:.14em;color:var(--amarelo);margin-right:-.14em}
   .marca .cidade{font-weight:700;font-size:clamp(.8rem,3.6vw,1.05rem);letter-spacing:.28em;color:#fff;margin-right:-.28em;white-space:nowrap}
+  .trocar{position:relative;margin-top:6px}
+  .cidade-btn{display:flex;align-items:center;gap:8px;background:transparent;border:1.5px solid var(--amarelo);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;min-height:44px}
+  .cidade-btn svg{width:16px;height:16px;fill:none;stroke:var(--amarelo);stroke-width:3;flex:none;transition:transform .15s}
+  .cidade-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .menu-cidades{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 8px);width:min(320px,90vw);background:#fff;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.3);overflow:hidden;z-index:20;text-align:left}
+  .menu-cidades .tit{padding:12px 16px;font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--suave)}
+  .marca .menu-cidades a{flex-direction:row;line-height:1.2;color:var(--azul)}
+  .menu-cidades a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;border-top:1px solid var(--linha);color:var(--azul);text-decoration:none;font-weight:600;line-height:1.2}
+  .menu-cidades a[aria-current="page"]{background:#fff7df;font-weight:800}
+  .menu-cidades a:hover{background:var(--cinza)}
+  .selo{font-size:.7rem;font-weight:700;border-radius:10px;padding:3px 8px;white-space:nowrap;background:#e8eef8;color:var(--azul)}
+  .selo.completo{background:#e3f3ea;color:#1c6b55}
+  .selo.so-contas{background:#fdf1d8;color:#7a4f00}
+  .aviso-camara{background:#fff7df;border:1.5px solid var(--amarelo);border-radius:16px;padding:14px 16px;margin:14px 0;line-height:1.45}
   .atualizado{font-size:.8rem;color:#C7D2E3;text-align:center;line-height:1.2}
   .barra-abas{background:var(--azul);position:sticky;top:0;z-index:5}
   nav.abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 0 12px}
@@ -167,7 +181,7 @@
 <body>
 <header class="topo">
   <div class="wrap">
-    <div class="marca"><a href="#inicio"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#ffffff"/><circle cx="50" cy="50" r="30" fill="none" stroke="#14213D" stroke-opacity=".35" stroke-width="2.5"/><circle cx="50" cy="50" r="16" fill="none" stroke="#14213D" stroke-opacity=".35" stroke-width="2.5"/><path d="M50 50L50 6A44 44 0 0 1 90 32z" fill="#FCC342"/><path d="M14 64c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 18 0" fill="none" stroke="#FCC342" stroke-width="5" stroke-linecap="round"/><path d="M22 77c6-5 12-5 18 0s12 5 18 0 12-5 18 0" fill="none" stroke="#14213D" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#14213D"/></svg><span class="nome">RADAR</span><span class="cidade">{{CIDADE_UP}}</span></a><div class="atualizado" id="atualizado"></div></div>
+    <div class="marca"><a href="#inicio"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#ffffff"/><circle cx="50" cy="50" r="30" fill="none" stroke="#14213D" stroke-opacity=".35" stroke-width="2.5"/><circle cx="50" cy="50" r="16" fill="none" stroke="#14213D" stroke-opacity=".35" stroke-width="2.5"/><path d="M50 50L50 6A44 44 0 0 1 90 32z" fill="#FCC342"/><path d="M14 64c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 18 0" fill="none" stroke="#FCC342" stroke-width="5" stroke-linecap="round"/><path d="M22 77c6-5 12-5 18 0s12 5 18 0 12-5 18 0" fill="none" stroke="#14213D" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#14213D"/></svg><span class="nome">RADAR</span></a><div class="trocar"><button type="button" class="cidade-btn" id="cidadeBtn" aria-expanded="false" aria-controls="menuCidades"><span class="cidade">{{CIDADE_UP}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu-cidades" id="menuCidades" hidden></div></div><div class="atualizado" id="atualizado"></div></div>
   </div>
 </header>
 <div class="barra-abas">
@@ -280,7 +294,31 @@ function noticias(){
   return html;
 }
 
+function montarMenu(){
+  const btn = document.getElementById('cidadeBtn'), menu = document.getElementById('menuCidades');
+  menu.innerHTML = '<div class="tit">ESCOLHA A CIDADE</div>' + D.cidades.map(c =>
+    `<a href="${esc(c.href)}"${c.atual ? ' aria-current="page"' : ''}><span>${esc(c.nome)}</span><span class="selo ${c.selo === 'completo' ? 'completo' : c.selo === 'só contas' ? 'so-contas' : ''}">${esc(c.selo)}</span></a>`).join('');
+  const abrir = v => { menu.hidden = !v; btn.setAttribute('aria-expanded', v); };
+  btn.addEventListener('click', e => { e.stopPropagation(); abrir(menu.hidden); });
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) abrir(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { abrir(false); btn.focus(); } });
+}
+
+function inicioSemCamara(){
+  $c.innerHTML = `
+    <section class="heroi">
+      <h1>Acompanhe as contas da Prefeitura e da Câmara Municipal de ${esc(D.cidadeNome)}</h1>
+      <p>Receitas e despesas, só com dados oficiais do Tesouro Nacional.</p>
+    </section>
+    <div class="aviso-camara"><b>Sem dados dos vereadores por enquanto.</b><br>${esc(D.semCamara)}</div>
+    <nav class="blocos" aria-label="Atalhos">
+      ${D.fin ? `<a class="bloco largo contas" href="#contas"><div class="ic">${icone('r')}</div><div><b>Contas da Prefeitura e da Câmara</b><span>quanto entrou, quanto saiu e para onde foi o dinheiro</span></div></a>` : ''}
+      <a class="bloco largo" href="#cidade"><div class="ic">${icone('b')}</div><div><b>A cidade</b><span>população, distritos, escolas, saúde e economia</span></div></a>
+    </nav>`;
+}
+
 function inicio(){
+  if (D.semCamara) return inicioSemCamara();
   const vs = [...D.vereadores].sort((a,b) => a.nome.localeCompare(b.nome,'pt'));
   const validas = D.votacoes.filter(x => !x.conflito).length;
   const nLugares = new Set(D.props.flatMap(p => p.lugares || [])).size;
@@ -291,7 +329,7 @@ function inicio(){
     </section>
     <nav class="blocos" aria-label="Atalhos">
       ${D.fin ? `<a class="bloco largo contas" href="#contas"><div class="ic">${icone('r')}</div><div><b>Contas da Prefeitura e da Câmara</b><span>quanto entrou, quanto saiu e para onde foi o dinheiro</span></div></a>` : ''}
-      <a class="bloco" href="#vereadores"><div class="ic">${icone('v')}</div><div><b>Vereadores</b><span>9 pessoas, ${D.props.length} propostas</span></div></a>
+      <a class="bloco" href="#vereadores"><div class="ic">${icone('v')}</div><div><b>Vereadores</b><span>${D.vereadores.length} pessoas, ${D.props.length} propostas</span></div></a>
       <a class="bloco" href="#lugares"><div class="ic">${icone('b')}</div><div><b>Meu bairro</b><span>${nLugares} lugares citados</span></div></a>
       <a class="bloco" href="#votacoes"><div class="ic">${icone('o')}</div><div><b>Votações</b><span>${validas} com o voto de cada um</span></div></a>
       <a class="bloco" href="#presenca"><div class="ic">${icone('a')}</div><div><b>Presença</b><span>lida em ${D.totalAtas} atas</span></div></a>
@@ -745,6 +783,7 @@ function rota(){
   const h = location.hash.replace('#','') || 'inicio';
   const aba = h.startsWith('vereador-') ? 'vereadores' : h.startsWith('lugar-') ? 'lugares' : h.startsWith('gasto-') ? 'contas' : h;
   const SECAO_VEREADORES = ['vereadores', 'lugares', 'votacoes', 'presenca', 'pauta'];
+  if (D.semCamara && (SECAO_VEREADORES.includes(aba) || h.startsWith('vereador-') || h.startsWith('lugar-'))) { location.replace('#inicio'); return; }
   const principal = SECAO_VEREADORES.includes(aba) ? 'vereadores' : aba;
   document.querySelectorAll('nav.abas a').forEach(a => { if (a.dataset.aba === principal) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   const sub = document.getElementById('subnav');
@@ -763,6 +802,11 @@ function rota(){
   else if (h.startsWith('lugar-')) lugaresView(lugarDoSlug(h));
   else inicio();
   window.scrollTo(0,0);
+}
+montarMenu();
+if (D.semCamara) {
+  document.querySelector('nav.abas a[data-aba="vereadores"]').remove();
+  document.querySelector('nav.abas').style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
 }
 window.addEventListener('hashchange', rota);
 rota();
