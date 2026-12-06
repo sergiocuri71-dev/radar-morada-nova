@@ -1,0 +1,218 @@
+{
+ "ifdm_edicao": "IFDM 2025",
+ "ifdm_ano_base": "2023",
+ "fonte_ifdm": "https://www.firjan.com.br/data/files/17/42/40/34/0EFA6910734FAA69D8284EA8/Rankings-IFDM-ano-base-2023.xlsx",
+ "fonte_idhm": "https://www.ipeadata.gov.br (Atlas do Desenvolvimento Humano)",
+ "cidades": [
+  {
+   "nome": "Abaeté",
+   "ibge": "3100203",
+   "idhm_serie": {
+    "1991": 0.417,
+    "2000": 0.587,
+    "2010": 0.698
+   },
+   "idhm": 0.698,
+   "idhm_pos_mg": 234,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.72,
+   "idhm_educacao": 0.556,
+   "idhm_longevidade": 0.848,
+   "ifdm": 0.6848,
+   "ifdm_educacao": 0.6661,
+   "ifdm_saude": 0.6926,
+   "ifdm_renda": 0.6958,
+   "ifdm_pos_mg": 210,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Biquinhas",
+   "ibge": "3107000",
+   "idhm_serie": {
+    "1991": 0.41,
+    "2000": 0.563,
+    "2010": 0.688
+   },
+   "idhm": 0.688,
+   "idhm_pos_mg": 300,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.684,
+   "idhm_educacao": 0.555,
+   "idhm_longevidade": 0.857,
+   "ifdm": 0.6267,
+   "ifdm_educacao": 0.703,
+   "ifdm_saude": 0.6438,
+   "ifdm_renda": 0.5332,
+   "ifdm_pos_mg": 411,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Cedro do Abaeté",
+   "ibge": "3115607",
+   "idhm_serie": {
+    "1991": 0.413,
+    "2000": 0.56,
+    "2010": 0.678
+   },
+   "idhm": 0.678,
+   "idhm_pos_mg": 365,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.641,
+   "idhm_educacao": 0.608,
+   "idhm_longevidade": 0.801,
+   "ifdm": 0.6548,
+   "ifdm_educacao": 0.8273,
+   "ifdm_saude": 0.6021,
+   "ifdm_renda": 0.535,
+   "ifdm_pos_mg": 308,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Felixlândia",
+   "ibge": "3125705",
+   "idhm_serie": {
+    "1991": 0.406,
+    "2000": 0.534,
+    "2010": 0.648
+   },
+   "idhm": 0.648,
+   "idhm_pos_mg": 556,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.651,
+   "idhm_educacao": 0.514,
+   "idhm_longevidade": 0.815,
+   "ifdm": 0.6233,
+   "ifdm_educacao": 0.5335,
+   "ifdm_saude": 0.6867,
+   "ifdm_renda": 0.6497,
+   "ifdm_pos_mg": 429,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Morada Nova de Minas",
+   "ibge": "3143500",
+   "idhm_serie": {
+    "1991": 0.409,
+    "2000": 0.565,
+    "2010": 0.696
+   },
+   "idhm": 0.696,
+   "idhm_pos_mg": 247,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.688,
+   "idhm_educacao": 0.59,
+   "idhm_longevidade": 0.83,
+   "ifdm": 0.7219,
+   "ifdm_educacao": 0.6638,
+   "ifdm_saude": 0.602,
+   "ifdm_renda": 0.8998,
+   "ifdm_pos_mg": 127,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Paineiras",
+   "ibge": "3146404",
+   "idhm_serie": {
+    "1991": 0.405,
+    "2000": 0.564,
+    "2010": 0.669
+   },
+   "idhm": 0.669,
+   "idhm_pos_mg": 432,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.691,
+   "idhm_educacao": 0.526,
+   "idhm_longevidade": 0.824,
+   "ifdm": 0.6275,
+   "ifdm_educacao": 0.6499,
+   "ifdm_saude": 0.6978,
+   "ifdm_renda": 0.5347,
+   "ifdm_pos_mg": 406,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Pompéu",
+   "ibge": "3152006",
+   "idhm_serie": {
+    "1991": 0.426,
+    "2000": 0.546,
+    "2010": 0.689
+   },
+   "idhm": 0.689,
+   "idhm_pos_mg": 292,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.694,
+   "idhm_educacao": 0.564,
+   "idhm_longevidade": 0.834,
+   "ifdm": 0.6232,
+   "ifdm_educacao": 0.6574,
+   "ifdm_saude": 0.4769,
+   "ifdm_renda": 0.7352,
+   "ifdm_pos_mg": 431,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Quartel Geral",
+   "ibge": "3153707",
+   "idhm_serie": {
+    "1991": 0.378,
+    "2000": 0.539,
+    "2010": 0.683
+   },
+   "idhm": 0.683,
+   "idhm_pos_mg": 332,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.677,
+   "idhm_educacao": 0.557,
+   "idhm_longevidade": 0.846,
+   "ifdm": 0.5621,
+   "ifdm_educacao": 0.7736,
+   "ifdm_saude": 0.3752,
+   "ifdm_renda": 0.5376,
+   "ifdm_pos_mg": 654,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "São Gonçalo do Abaeté",
+   "ibge": "3161700",
+   "idhm_serie": {
+    "1991": 0.421,
+    "2000": 0.553,
+    "2010": 0.67
+   },
+   "idhm": 0.67,
+   "idhm_pos_mg": 425,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.665,
+   "idhm_educacao": 0.568,
+   "idhm_longevidade": 0.796,
+   "ifdm": 0.6466,
+   "ifdm_educacao": 0.6403,
+   "ifdm_saude": 0.5259,
+   "ifdm_renda": 0.7736,
+   "ifdm_pos_mg": 332,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Três Marias",
+   "ibge": "3169356",
+   "idhm_serie": {
+    "1991": 0.456,
+    "2000": 0.641,
+    "2010": 0.752
+   },
+   "idhm": 0.752,
+   "idhm_pos_mg": 37,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.706,
+   "idhm_educacao": 0.695,
+   "idhm_longevidade": 0.866,
+   "ifdm": 0.7374,
+   "ifdm_educacao": 0.7848,
+   "ifdm_saude": 0.6635,
+   "ifdm_renda": 0.7638,
+   "ifdm_pos_mg": 97,
+   "ifdm_total_mg": 853
+  }
+ ]
+}

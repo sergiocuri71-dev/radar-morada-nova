@@ -144,7 +144,12 @@ repo = os.environ.get("GITHUB_REPOSITORY", "")
 pre = "" if CFG["slug"] == PADRAO else "../"
 menu = [{"slug": k, "nome": CIDADES[k]["nome"], "selo": selo, "atual": k == CFG["slug"],
          "href": pre + ("" if k == PADRAO else k + "/")} for k, selo in MENU]
-dados = {"semCamara": CFG.get("sem_camara"), "cidades": menu, "slug": CFG["slug"], "cidadeNome": CFG["nome"], "cidadeIntro": CFG["intro"], "guia": CFG.get("guia"), "repo": repo, "atualizado": coletado.strftime("%d/%m/%Y às %H:%M"), "site": SITE,
+aqui = os.path.dirname(os.path.abspath(__file__))
+arq_ind = os.path.join(aqui, "..", "dados", "indices_regiao.json")
+indices = json.load(open(arq_ind, encoding="utf-8")) if os.path.exists(arq_ind) else None
+if indices and not any(c["ibge"] == CFG["ibge"] for c in indices["cidades"]):
+    indices = None
+dados = {"indices": indices, "ibge": CFG["ibge"], "semCamara": CFG.get("sem_camara"), "cidades": menu, "slug": CFG["slug"], "cidadeNome": CFG["nome"], "cidadeIntro": CFG["intro"], "guia": CFG.get("guia"), "repo": repo, "atualizado": coletado.strftime("%d/%m/%Y às %H:%M"), "site": SITE,
          "vereadores": vereadores, "props": props, "votacoes": votacoes, "totalAtas": len(atas), "fin": financas, "pag": pagamentos, "cidade": cidade,
          "lugares": lugares_saida, "repetidos": repetidos,
          "grupos": [{"id": k, "nome": GRUPOS[k], "explica": EXPLICA[k]} for k in GRUPOS]}
