@@ -1,5 +1,5 @@
 {
- "coletado_em": "2026-12-05T15:54:28+00:00",
+ "coletado_em": "2026-12-06T15:32:02+00:00",
  "ano": 2026,
  "fonte": "https://publico.memory.com.br/openknowledge",
  "prefeitura": {
@@ -129,7 +129,8 @@
         "13/02/2026",
         350000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1161/2026",
@@ -146,7 +147,8 @@
         "17/03/2026",
         350000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1886/2026",
@@ -163,7 +165,8 @@
         "08/04/2026",
         350000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2422/2026",
@@ -180,7 +183,8 @@
         "06/05/2026",
         350000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4252/2026",
@@ -197,7 +201,8 @@
         "05/08/2026",
         350000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4939/2026",
@@ -214,7 +219,8 @@
         "04/09/2026",
         350000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5537/2026",
@@ -231,7 +237,8 @@
         "05/10/2026",
         350000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1738/2026",
@@ -248,7 +255,8 @@
         "31/03/2026",
         300000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3255/2026",
@@ -265,7 +273,8 @@
         "23/06/2026",
         264717.25
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6255/2026",
@@ -282,7 +291,8 @@
         "04/11/2026",
         237000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6517/2026",
@@ -294,7 +304,8 @@
       "acao": "AQUIS. DE VEÍCULOS, MÓVEIS E EQUIPAMENTO",
       "lic": "Pregão Eletrônico",
       "unidade": "Secretaria Municipal de Saude",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "3047/2026",
@@ -311,7 +322,8 @@
         "03/06/2026",
         204750.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -440,7 +452,8 @@
         "16/09/2026",
         147407.55
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1885/2026",
@@ -489,7 +502,8 @@
         "29/10/2026",
         42091.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5016/2026",
@@ -501,7 +515,8 @@
       "acao": "CONST./REFOR. DE ESCOLAS/GINASIO POLIES.",
       "lic": "Concorrência Eletrônica 2026/1",
       "unidade": "Secretaria Municipal de Educação",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "1221/2026",
@@ -554,7 +569,8 @@
         "03/11/2026",
         24000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3161/2026",
@@ -575,19 +591,21 @@
         "13/11/2026",
         85156.96
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1339/2026",
       "data": "05/03/2026",
       "quem": "CONSÓRCIO INTERFEDERATIVO MINAS GERAIS - CIMINAS",
-      "valor": 246251.82,
+      "valor": 0.0,
       "pago": 0.0,
       "desc": "AMPLIAÇÃO DE SALAS NA ESCOLA M HELOÍSA DE CAMPOS SANTOS, CONFORME CONVÊNIO MGI - TRANSFERIGOV GESTÃO AGIL 314.3500. PLANO DE AÇÃO 09032025-2-087004/2025. PROGRAMA 09032025-2.EMENDA PARLAMENTAR 202527560002-1",
       "acao": "CONST./REFOR. DE ESCOLAS/GINASIO POLIES.",
       "lic": "Dispensa 2026/40",
       "unidade": "Secretaria Municipal de Educação",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "5082/2026",
@@ -599,7 +617,8 @@
       "acao": "CONST./REFOR. DE ESCOLAS/GINASIO POLIES.",
       "lic": "Concorrência Eletrônica 2026/9",
       "unidade": "Secretaria Municipal de Educação",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "5017/2026",
@@ -611,13 +630,14 @@
       "acao": "CONST./REFOR. DE ESCOLAS/GINASIO POLIES.",
       "lic": "Concorrência Eletrônica 2026/1",
       "unidade": "Secretaria Municipal de Educação",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "5018/2026",
       "data": "24/08/2026",
       "quem": "CONSTRUTORA PLANNER ENGENHARIA LTDA",
-      "valor": 113854.03,
+      "valor": 113854.02,
       "pago": 113854.02,
       "desc": "PRESTAÇÃO DE SERVIÇO NA AMPLIAÇÃO DO CENTRO MUNICIPAL DE ENSINO INFANTIL-CEMEI TIA OTÍLIA. RECURSO SECRETARIA ESTADO EDUCAÇÃO DE MINAS GERAIS. CONVÊNIO DE SAÍDA Nº 1261.00.2854/2025.S.E.E. C/C: 16.928-5.",
       "acao": "MANUTENÇÃO DE CRECHES",
@@ -628,7 +648,8 @@
         "25/09/2026",
         113854.02
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6098/2026",
@@ -645,19 +666,21 @@
         "03/11/2026",
         106754.91
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1340/2026",
       "data": "05/03/2026",
       "quem": "CONSÓRCIO INTERFEDERATIVO MINAS GERAIS - CIMINAS",
-      "valor": 69503.6,
+      "valor": 0.0,
       "pago": 0.0,
       "desc": "AMPLIAÇÃO DE SALAS NA ESCOLA M PROFESSOR ANTÔNIO RIBEIRO, CONFORME CONVÊNIO MGI - TRANSFERIGOV GESTÃO AGIL 314.3500. PLANO DE AÇÃO 09032025-2-087004/2025.PROGRAMA 09032025-2.EMENDA PARLAMENTAR 202527560002-1",
       "acao": "CONST./REFOR. DE ESCOLAS/GINASIO POLIES.",
       "lic": "Dispensa 2026/42",
       "unidade": "Secretaria Municipal de Educação",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "3549/2026",
@@ -674,7 +697,8 @@
         "06/07/2026",
         57261.68
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -803,7 +827,8 @@
         "18/09/2026",
         10540.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2020/2026",
@@ -832,7 +857,8 @@
         "14/10/2026",
         482.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3535/2026",
@@ -849,13 +875,14 @@
         "03/07/2026",
         7537.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4856/2026",
       "data": "17/08/2026",
       "quem": "PRIME CONSULTORIA E ASSESSORIA EMPRESARIAL LTDA",
-      "valor": 7000.0,
+      "valor": 7668.0,
       "pago": 7668.0,
       "desc": "EMPENHO REFERENTE A AQUISIÇÃO DE PEÇAS E ACESSÓRIOS PARA USO NOS VEÍCULOS DA POLÍCIA AMBIENTAL E MILITAR, DESTE MUNICÍPIO. PLACAS: ORC-8576 A / QXW-3D60 A / ZMN-0020 A / ZMN-0021 A / OQM-9092 M / QMV-0013 M / QMV-1H59 M / QXW-3D34 M / QXW-4J88 M.",
       "acao": "CONVÊNIO COM AS POLÍCIAS MILITAR / CIVIL",
@@ -866,7 +893,8 @@
         "14/10/2026",
         7668.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "336/2026",
@@ -878,7 +906,8 @@
       "acao": "CONVÊNIO COM AS POLÍCIAS MILITAR / CIVIL",
       "lic": "Pregão 2021/49",
       "unidade": "Secretaria Municipal de Administracao e",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "5045/2026",
@@ -895,7 +924,8 @@
         "14/09/2026",
         5322.26
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2767/2026",
@@ -912,7 +942,8 @@
         "29/05/2026",
         5057.78
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3286/2026",
@@ -929,7 +960,8 @@
         "02/07/2026",
         5051.06
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4366/2026",
@@ -941,7 +973,8 @@
       "acao": "CONVÊNIO COM AS POLÍCIAS MILITAR / CIVIL",
       "lic": "Pregão 2021/49",
       "unidade": "Secretaria Municipal de Administracao e",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "134/2026",
@@ -958,7 +991,8 @@
         "19/01/2026",
         4642.78
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "646/2026",
@@ -975,7 +1009,8 @@
         "23/02/2026",
         4560.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2185/2026",
@@ -992,7 +1027,8 @@
         "29/04/2026",
         4472.66
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -1121,7 +1157,8 @@
         "04/11/2026",
         103018.23
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "150/2026",
@@ -1178,7 +1215,8 @@
         "23/11/2026",
         15290.41
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4589/2026",
@@ -1190,7 +1228,8 @@
       "acao": "CONSTR/AMPL. ESTRADAS, PONTE MATA-BURROS",
       "lic": "Concorrência Eletrônica 2026/8",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "4592/2026",
@@ -1202,7 +1241,8 @@
       "acao": "CONSTR/AMPL. ESTRADAS, PONTE MATA-BURROS",
       "lic": "Concorrência Eletrônica 2026/8",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "4590/2026",
@@ -1214,7 +1254,8 @@
       "acao": "CONSTR/AMPL. ESTRADAS, PONTE MATA-BURROS",
       "lic": "Concorrência Eletrônica 2026/8",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "4588/2026",
@@ -1226,7 +1267,8 @@
       "acao": "CONSTR/AMPL. ESTRADAS, PONTE MATA-BURROS",
       "lic": "Concorrência Eletrônica 2026/8",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "4455/2026",
@@ -1243,7 +1285,8 @@
         "28/08/2026",
         84500.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5241/2026",
@@ -1255,7 +1298,8 @@
       "acao": "AQUIS. EQUIP., EMBARCAÇÕES E REBOCADORES",
       "lic": "Pregão Eletrônico 2026/24",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "5640/2026",
@@ -1272,7 +1316,8 @@
         "14/10/2026",
         41740.4
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5510/2026",
@@ -1289,7 +1334,8 @@
         "06/10/2026",
         35840.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6233/2026",
@@ -1306,7 +1352,8 @@
         "18/11/2026",
         32609.56
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5729/2026",
@@ -1323,7 +1370,8 @@
         "20/10/2026",
         31843.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -1452,7 +1500,8 @@
         "07/05/2026",
         634900.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4533/2026",
@@ -1469,13 +1518,14 @@
         "21/08/2026",
         310992.08
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1129/2026",
       "data": "27/02/2026",
       "quem": "PRIME CONSULTORIA E ASSESSORIA EMPRESARIAL LTDA",
-      "valor": 300000.0,
+      "valor": 314286.52,
       "pago": 314286.52,
       "desc": "EMPENHO REFERENTE A AQUISIÇÃO DE PEÇAS E ACESSÓRIOS PARA USO NOS VEÍCULOS DA SECRETARIA MUNICIPAL DE INFRAESTRUTURA, DESTE MUNICÍPIO.",
       "acao": "ATIVID. SECRET. DE INFRA-ESTRUTURA",
@@ -1514,7 +1564,8 @@
         "03/09/2026",
         18297.06
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "262/2026",
@@ -1571,7 +1622,8 @@
         "04/11/2026",
         18590.71
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1130/2026",
@@ -1620,7 +1672,8 @@
         "16/11/2026",
         11016.2
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3731/2026",
@@ -1641,7 +1694,8 @@
         "16/11/2026",
         39102.29
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "183/2026",
@@ -1694,116 +1748,8 @@
         "29/10/2026",
         8163.5
        ]
-      ]
-     },
-     {
-      "n": "3/2026",
-      "data": "02/01/2026",
-      "quem": "MINISTÉRIO DA FAZENDA",
-      "valor": 150000.0,
-      "pago": 210247.99,
-      "desc": "EMPENHO REFERENTE A DESCONTO DO PASEP EFETUADO NA COTA DO",
-      "acao": "ATIVID. SECRET. ADMINISTRAÇÃO E FAZENDA",
-      "lic": "Não se Aplica",
-      "unidade": "Secretaria Municipal de Administracao e",
-      "pagamentos": [
-       [
-        "09/01/2026",
-        6494.52
-       ],
-       [
-        "09/01/2026",
-        58.23
-       ],
-       [
-        "09/01/2026",
-        65.12
-       ],
-       [
-        "20/01/2026",
-        4.86
-       ],
-       [
-        "20/01/2026",
-        2818.83
-       ],
-       [
-        "20/01/2026",
-        30.41
-       ],
-       [
-        "30/01/2026",
-        7834.89
-       ],
-       [
-        "30/01/2026",
-        18.69
-       ],
-       [
-        "10/02/2026",
-        9.43
-       ],
-       [
-        "10/02/2026",
-        14406.38
-       ],
-       [
-        "10/02/2026",
-        71.75
-       ],
-       [
-        "20/02/2026",
-        2170.42
-       ],
-       [
-        "20/02/2026",
-        31.88
-       ],
-       [
-        "27/02/2026",
-        1.26
-       ],
-       [
-        "27/02/2026",
-        4983.69
-       ],
-       [
-        "27/02/2026",
-        16.22
-       ],
-       [
-        "10/03/2026",
-        5503.33
-       ],
-       [
-        "10/03/2026",
-        3.31
-       ],
-       [
-        "10/03/2026",
-        60.2
-       ],
-       [
-        "20/03/2026",
-        1473.53
-       ],
-       [
-        "20/03/2026",
-        32.86
-       ],
-       [
-        "30/03/2026",
-        2.35
-       ],
-       [
-        "30/03/2026",
-        6079.3
-       ],
-       [
-        "31/03/2026",
-        25.24
-       ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1062/2026",
@@ -1856,7 +1802,8 @@
         "29/10/2026",
         12000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3101/2026",
@@ -1881,13 +1828,14 @@
         "14/10/2026",
         2725.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "602/2026",
       "data": "19/01/2026",
       "quem": "COPASA MG",
-      "valor": 100000.0,
+      "valor": 92393.13,
       "pago": 92393.13,
       "desc": "EMPENHO REFERENTE A SERVIÇOS DE AGUA E ESGOTO NOS PREDIOS PUBLICOS E PRAÇAS DESTE MUNICIPIO DURANTE O EXERCICIO 2026.",
       "acao": "ATIVID. SECRET. ADMINISTRAÇÃO E FAZENDA",
@@ -1918,7 +1866,8 @@
         "10/07/2026",
         20915.44
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4359/2026",
@@ -1935,7 +1884,26 @@
         "24/08/2026",
         72800.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
+     },
+     {
+      "n": "5616/2026",
+      "data": "21/09/2026",
+      "quem": "POSTO SAO JOAO BOSCO LTDA",
+      "valor": 71737.58,
+      "pago": 71737.58,
+      "desc": "EMPENHO REFERENTE A AQUISIÇÃO DE COMBUSTÍVEIS PARA USO NOS VEÍCULOS E MÁQUINAS DA SECRETARIA MUNICIPAL DE INFRAESTRUTURA, DESTE MUNICÍPIO.",
+      "acao": "ATIVID. SECRET. DE INFRA-ESTRUTURA",
+      "lic": "Pregão Eletrônico 2025/37",
+      "unidade": "Secretaria Municipal de Infra-estrutura",
+      "pagamentos": [
+       [
+        "07/10/2026",
+        71737.58
+       ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -2059,7 +2027,8 @@
       "acao": "ABASTEC. ÁGUAS, ESGOTO E GALERIA PLUVIAL",
       "lic": "Artigo 75 Lei 14133 / 2021",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "6409/2026",
@@ -2076,7 +2045,8 @@
         "18/11/2026",
         59059.14
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "499/2026",
@@ -2093,7 +2063,8 @@
         "12/03/2026",
         15000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2393/2026",
@@ -2110,7 +2081,8 @@
         "05/05/2026",
         6851.32
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3251/2026",
@@ -2127,7 +2099,8 @@
         "23/06/2026",
         5597.98
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5770/2026",
@@ -2144,13 +2117,14 @@
         "15/10/2026",
         5500.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1/2026",
       "data": "02/01/2026",
       "quem": "COPASA MG",
-      "valor": 5000.0,
+      "valor": 5599.78,
       "pago": 5599.78,
       "desc": "EMPENHO REFERENTE A SERVIÇOS DE AGUA/ESGOTO NAS OBRAS DE CONSTRUÇÃO DE CASAS POPULARES NO BAIRRO SAO GERALDO NESTE MUNICIPIO NO EXERCÍCIO 2026.",
       "acao": "ABASTEC. ÁGUAS, ESGOTO E GALERIA PLUVIAL",
@@ -2177,7 +2151,8 @@
         "19/05/2026",
         1408.78
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6385/2026",
@@ -2194,7 +2169,8 @@
         "10/11/2026",
         3733.3
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5799/2026",
@@ -2211,7 +2187,8 @@
         "22/10/2026",
         3432.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4211/2026",
@@ -2228,7 +2205,8 @@
         "31/07/2026",
         2833.69
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5691/2026",
@@ -2245,7 +2223,8 @@
         "13/10/2026",
         2524.44
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4190/2026",
@@ -2266,7 +2245,8 @@
         "05/08/2026",
         2492.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -2384,7 +2364,7 @@
       "n": "1345/2026",
       "data": "05/03/2026",
       "quem": "MAP MOVIMENTO ARTISTICO PRO CIDADANIA",
-      "valor": 150000.0,
+      "valor": 81750.0,
       "pago": 81750.0,
       "desc": "",
       "acao": "",
@@ -2411,7 +2391,8 @@
         "29/10/2026",
         18750.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "70/2026",
@@ -2460,7 +2441,8 @@
         "28/09/2026",
         10991.48
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5180/2026",
@@ -2481,7 +2463,8 @@
         "22/09/2026",
         10674.24
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2588/2026",
@@ -2518,7 +2501,8 @@
         "27/10/2026",
         7038.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3523/2026",
@@ -2535,7 +2519,8 @@
         "10/07/2026",
         49914.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4318/2026",
@@ -2552,7 +2537,8 @@
         "08/09/2026",
         49876.56
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3524/2026",
@@ -2585,7 +2571,8 @@
         "05/11/2026",
         8000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "612/2026",
@@ -2622,7 +2609,8 @@
         "11/06/2026",
         6200.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3521/2026",
@@ -2639,7 +2627,8 @@
         "13/07/2026",
         36650.26
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2109/2026",
@@ -2684,7 +2673,8 @@
         "23/11/2026",
         369.72
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6483/2026",
@@ -2696,7 +2686,8 @@
       "acao": "Proteç. Soc. Especial Méd. e Alta Comple",
       "lic": "Artigo 75 Lei 14133 / 2021",
       "unidade": "Secretaria Municipal de Desenvolvimento",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "6434/2026",
@@ -2713,7 +2704,8 @@
         "23/11/2026",
         21000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -2806,7 +2798,8 @@
         "09/10/2026",
         7102.77
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "160/2026",
@@ -2823,7 +2816,8 @@
         "10/02/2026",
         35096.51
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "740/2026",
@@ -2840,7 +2834,8 @@
         "10/03/2026",
         35096.51
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1968/2026",
@@ -2857,7 +2852,8 @@
         "10/04/2026",
         35096.51
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2168/2026",
@@ -2874,7 +2870,8 @@
         "11/05/2026",
         35096.51
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2787/2026",
@@ -2891,7 +2888,8 @@
         "08/06/2026",
         35096.51
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3336/2026",
@@ -2908,7 +2906,8 @@
         "10/07/2026",
         35096.51
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4243/2026",
@@ -2925,7 +2924,8 @@
         "10/08/2026",
         35096.51
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4986/2026",
@@ -2942,7 +2942,8 @@
         "10/09/2026",
         35096.51
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5316/2026",
@@ -2959,7 +2960,8 @@
         "13/10/2026",
         35096.51
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6411/2026",
@@ -2976,7 +2978,8 @@
         "10/11/2026",
         35096.51
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "161/2026",
@@ -2993,7 +2996,8 @@
         "10/02/2026",
         19271.6
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -3122,7 +3126,8 @@
         "17/07/2026",
         130000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2056/2026",
@@ -3167,7 +3172,8 @@
         "04/11/2026",
         7101.55
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2743/2026",
@@ -3184,7 +3190,8 @@
         "29/05/2026",
         13432.8
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "28/2026",
@@ -3237,7 +3244,8 @@
         "22/10/2026",
         515.77
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "29/2026",
@@ -3282,7 +3290,8 @@
         "20/08/2026",
         719.92
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5051/2026",
@@ -3303,7 +3312,8 @@
         "22/10/2026",
         750.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5752/2026",
@@ -3320,7 +3330,8 @@
         "15/10/2026",
         2587.2
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6473/2026",
@@ -3337,7 +3348,8 @@
         "16/11/2026",
         1080.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6159/2026",
@@ -3349,7 +3361,8 @@
       "acao": "ATIVIDADES DEPARTAMENTO DE AGRICULTURA",
       "lic": "Artigo 75 Lei 14133 / 2021",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "6157/2026",
@@ -3361,7 +3374,8 @@
       "acao": "ATIVIDADES DEPARTAMENTO DE AGRICULTURA",
       "lic": "Artigo 75 Lei 14133 / 2021",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "6158/2026",
@@ -3373,7 +3387,8 @@
       "acao": "ATIVIDADES DEPARTAMENTO DE AGRICULTURA",
       "lic": "Artigo 75 Lei 14133 / 2021",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "4846/2026",
@@ -3390,7 +3405,8 @@
         "03/09/2026",
         392.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -3508,7 +3524,7 @@
       "n": "613/2026",
       "data": "02/02/2026",
       "quem": "ESCOLINHA LAERCIO LUCAS DE SOUZA",
-      "valor": 48000.0,
+      "valor": 27000.0,
       "pago": 27000.0,
       "desc": "",
       "acao": "",
@@ -3551,7 +3567,8 @@
         "15/09/2026",
         3000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2569/2026",
@@ -3568,7 +3585,8 @@
         "25/05/2026",
         27000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6436/2026",
@@ -3585,7 +3603,8 @@
         "18/11/2026",
         21650.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6595/2026",
@@ -3602,7 +3621,8 @@
         "23/11/2026",
         20933.9
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6479/2026",
@@ -3619,7 +3639,8 @@
         "13/11/2026",
         15610.84
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5203/2026",
@@ -3636,7 +3657,8 @@
         "15/10/2026",
         11000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5276/2026",
@@ -3653,7 +3675,8 @@
         "06/10/2026",
         10000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3585/2026",
@@ -3670,7 +3693,8 @@
         "14/07/2026",
         9600.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4397/2026",
@@ -3687,7 +3711,8 @@
         "14/08/2026",
         7200.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4358/2026",
@@ -3704,7 +3729,8 @@
         "17/08/2026",
         3700.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2003/2026",
@@ -3721,7 +3747,8 @@
         "24/04/2026",
         3560.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6119/2026",
@@ -3733,7 +3760,8 @@
       "acao": "ATIVID. ADMINISTRAT. DO ESPORTE E LAZER",
       "lic": "Artigo 75 Lei 14133 / 2021",
       "unidade": "Secretaria de Esporte, Turismo e Cultura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -3866,7 +3894,8 @@
         "30/10/2026",
         348847.81
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5201/2026",
@@ -3878,7 +3907,8 @@
       "acao": "ABERTURA, CALÇAM, PAVIMENT. VIAS URBANAS",
       "lic": "Concorrência Eletrônica 2026/10",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "2421/2026",
@@ -3895,7 +3925,8 @@
         "12/05/2026",
         254267.4
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "49/2026",
@@ -3912,7 +3943,8 @@
         "16/01/2026",
         183468.01
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "486/2026",
@@ -3929,7 +3961,8 @@
         "05/02/2026",
         159223.4
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6016/2026",
@@ -3946,7 +3979,8 @@
         "05/11/2026",
         144580.94
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5452/2026",
@@ -3963,7 +3997,8 @@
         "02/10/2026",
         141798.64
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4191/2026",
@@ -3980,7 +4015,8 @@
         "31/07/2026",
         135512.21
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3495/2026",
@@ -3997,7 +4033,8 @@
         "02/07/2026",
         135184.05
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2941/2026",
@@ -4014,7 +4051,8 @@
         "03/06/2026",
         129500.81
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2381/2026",
@@ -4031,7 +4069,8 @@
         "30/04/2026",
         129366.56
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1652/2026",
@@ -4048,7 +4087,8 @@
         "31/03/2026",
         118370.38
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -4177,7 +4217,8 @@
         "03/11/2026",
         1836.77
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3944/2026",
@@ -4194,7 +4235,8 @@
         "29/07/2026",
         4767.21
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1058/2026",
@@ -4211,19 +4253,21 @@
         "04/03/2026",
         3337.65
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2013/2026",
       "data": "25/03/2026",
       "quem": "AZUL TEC LICITAÇÕES EM INFORMATICA E SUPRIMENTOS LTDA",
-      "valor": 2880.0,
+      "valor": 0.0,
       "pago": 0.0,
       "desc": "EMPENHO REFERENTE A AQUISIÇÃO DE NOTEBOOK PARA USO DO DEPARTAMENTO DE MEIO AMBIENTE DESTE MUNICIPIO. RECURSO MEIO AMBIENTE. C/C: 14.521-1.",
       "acao": "AQUIS. VEÍCULOS, MÁQUINAS E EQUIPAMENTOS",
       "lic": "Pregão Eletrônico 2025/40",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "6488/2026",
@@ -4240,7 +4284,8 @@
         "18/11/2026",
         2550.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6489/2026",
@@ -4257,7 +4302,8 @@
         "18/11/2026",
         900.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6663/2026",
@@ -4269,7 +4315,8 @@
       "acao": "MANUTENÇÃO DO MEIO AMBIENTE",
       "lic": "Artigo 75 Lei 14133 / 2021",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "6661/2026",
@@ -4281,7 +4328,8 @@
       "acao": "MANUTENÇÃO DO MEIO AMBIENTE",
       "lic": "Artigo 75 Lei 14133 / 2021",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "6662/2026",
@@ -4293,7 +4341,8 @@
       "acao": "MANUTENÇÃO DO MEIO AMBIENTE",
       "lic": "Artigo 75 Lei 14133 / 2021",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "6803/2026",
@@ -4305,7 +4354,8 @@
       "acao": "MANUTENÇÃO DO MEIO AMBIENTE",
       "lic": "Dispensa Art. 24",
       "unidade": "Secretaria Municipal de Infra-estrutura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "1229/2026",
@@ -4322,7 +4372,8 @@
         "13/03/2026",
         208.44
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1230/2026",
@@ -4339,7 +4390,8 @@
         "13/03/2026",
         136.5
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -4432,7 +4484,8 @@
         "13/03/2026",
         167696.45
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "156/2026",
@@ -4485,7 +4538,8 @@
         "29/10/2026",
         8341.15
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1322/2026",
@@ -4502,7 +4556,8 @@
         "18/03/2026",
         3089.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3174/2026",
@@ -4519,7 +4574,8 @@
         "23/06/2026",
         2400.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1381/2026",
@@ -4536,7 +4592,8 @@
         "24/03/2026",
         1676.9
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1964/2026",
@@ -4553,7 +4610,8 @@
         "09/04/2026",
         1313.6
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1277/2026",
@@ -4570,7 +4628,8 @@
         "17/03/2026",
         759.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3807/2026",
@@ -4587,7 +4646,8 @@
         "16/07/2026",
         650.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -4633,7 +4693,8 @@
       "acao": "MANUTENÇÃO DOS SERVIÇOS DA PREVIDÊNCIA",
       "lic": "Não se Aplica",
       "unidade": "Secretaria Municipal de Administracao e",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "5531/2026",
@@ -4650,7 +4711,8 @@
         "30/10/2026",
         269120.35
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4866/2026",
@@ -4667,7 +4729,8 @@
         "28/09/2026",
         267821.45
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4251/2026",
@@ -4684,7 +4747,8 @@
         "27/08/2026",
         266528.85
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3533/2026",
@@ -4701,7 +4765,8 @@
         "29/07/2026",
         265242.5
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3021/2026",
@@ -4718,7 +4783,8 @@
         "30/06/2026",
         263962.38
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2423/2026",
@@ -4735,7 +4801,8 @@
         "03/06/2026",
         262688.47
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1899/2026",
@@ -4752,7 +4819,8 @@
         "30/04/2026",
         261420.73
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1162/2026",
@@ -4769,7 +4837,8 @@
         "31/03/2026",
         260159.13
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "609/2026",
@@ -4786,7 +4855,8 @@
         "04/03/2026",
         258903.64
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "260/2026",
@@ -4803,7 +4873,8 @@
         "04/02/2026",
         257654.21
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -4932,7 +5003,8 @@
         "09/06/2026",
         47000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5218/2026",
@@ -4949,7 +5021,8 @@
         "25/09/2026",
         35000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5533/2026",
@@ -4966,7 +5039,8 @@
         "06/10/2026",
         30000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5210/2026",
@@ -4983,7 +5057,8 @@
         "25/09/2026",
         26800.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5208/2026",
@@ -5000,7 +5075,8 @@
         "25/09/2026",
         23130.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1643/2026",
@@ -5017,7 +5093,8 @@
         "06/04/2026",
         21664.8
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1222/2026",
@@ -5066,7 +5143,8 @@
         "12/11/2026",
         2000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5148/2026",
@@ -5083,7 +5161,8 @@
         "24/09/2026",
         20000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3000/2026",
@@ -5100,7 +5179,8 @@
         "09/06/2026",
         14500.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2618/2026",
@@ -5117,7 +5197,8 @@
         "19/05/2026",
         10000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4780/2026",
@@ -5134,7 +5215,8 @@
         "29/09/2026",
         9500.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5800/2026",
@@ -5151,7 +5233,8 @@
         "19/10/2026",
         8757.91
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -5330,7 +5413,8 @@
         "25/09/2026",
         12000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1346/2026",
@@ -5375,7 +5459,8 @@
         "21/10/2026",
         3700.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4940/2026",
@@ -5392,7 +5477,8 @@
         "25/09/2026",
         21150.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6270/2026",
@@ -5409,7 +5495,8 @@
         "16/11/2026",
         18000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6364/2026",
@@ -5426,7 +5513,8 @@
         "17/11/2026",
         2706.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3087/2026",
@@ -5443,19 +5531,21 @@
         "24/06/2026",
         2640.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1672/2026",
       "data": "05/03/2026",
       "quem": "WTRADE DE INTERMEDIAÇÃO DE NEGOCIOS LTDA",
-      "valor": 1671.6,
+      "valor": 0.0,
       "pago": 0.0,
       "desc": "EMPENHO REFERENTE A AQUISIÇÃO DE PRODUTOS DE LIMPEZA PARA ATENDER AS DEMANDAS DAS PRAÇAS DR AGENOR SOARES DOS SANTOS, PADRE BARONE E OLÍMPIO FRANCISCO DA SILVA DESTE MUNICIPIO. C/C: 10.200-8.",
       "acao": "ATIVIDADES DA SECRETARIA DE CULTURA",
       "lic": "Pregão Eletrônico 2025/38",
       "unidade": "Secretaria de Esporte, Turismo e Cultura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "4810/2026",
@@ -5472,7 +5562,8 @@
         "02/09/2026",
         1551.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "982/2026",
@@ -5489,7 +5580,8 @@
         "19/03/2026",
         700.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5827/2026",
@@ -5506,7 +5598,8 @@
         "22/10/2026",
         683.5
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6805/2026",
@@ -5518,7 +5611,8 @@
       "acao": "ATIVIDADES DA SECRETARIA DE CULTURA",
       "lic": "Artigo 75 Lei 14133 / 2021",
       "unidade": "Secretaria de Esporte, Turismo e Cultura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "6801/2026",
@@ -5530,7 +5624,8 @@
       "acao": "ATIVIDADES DA SECRETARIA DE CULTURA",
       "lic": "Dispensa Art. 24",
       "unidade": "Secretaria de Esporte, Turismo e Cultura",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -5624,7 +5719,8 @@
         "29/05/2026",
         599.28
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "601/2026",
@@ -5669,7 +5765,8 @@
         "05/10/2026",
         8000.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6470/2026",
@@ -5686,7 +5783,8 @@
         "16/11/2026",
         45298.35
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2031/2026",
@@ -5703,7 +5801,8 @@
         "15/04/2026",
         43507.91
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2586/2026",
@@ -5720,7 +5819,8 @@
         "15/05/2026",
         43222.79
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3801/2026",
@@ -5737,7 +5837,8 @@
         "13/07/2026",
         43166.25
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "733/2026",
@@ -5754,7 +5855,8 @@
         "24/02/2026",
         43029.85
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5802/2026",
@@ -5771,7 +5873,8 @@
         "19/10/2026",
         42389.36
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "4453/2026",
@@ -5788,7 +5891,8 @@
         "17/08/2026",
         42317.2
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3117/2026",
@@ -5805,7 +5909,8 @@
         "15/06/2026",
         41981.55
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5072/2026",
@@ -5822,7 +5927,8 @@
         "15/09/2026",
         41639.29
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1278/2026",
@@ -5839,7 +5945,8 @@
         "17/03/2026",
         41324.83
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    },
@@ -5945,7 +6052,8 @@
         "09/07/2026",
         244455.43
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6516/2026",
@@ -5962,7 +6070,8 @@
         "24/11/2026",
         239786.43
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5048/2026",
@@ -5979,7 +6088,8 @@
         "25/09/2026",
         233151.26
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2599/2026",
@@ -5996,7 +6106,8 @@
         "28/05/2026",
         24762.68
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2559/2026",
@@ -6013,7 +6124,8 @@
         "13/05/2026",
         10287.12
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3903/2026",
@@ -6030,7 +6142,8 @@
         "21/07/2026",
         5955.57
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "5760/2026",
@@ -6047,7 +6160,8 @@
         "19/10/2026",
         3766.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1887/2026",
@@ -6064,7 +6178,8 @@
         "08/04/2026",
         3436.49
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6414/2026",
@@ -6081,7 +6196,8 @@
         "17/11/2026",
         2317.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "2747/2026",
@@ -6098,7 +6214,8 @@
         "27/05/2026",
         2041.78
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "6531/2026",
@@ -6115,7 +6232,8 @@
         "23/11/2026",
         1695.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "3902/2026",
@@ -6132,7 +6250,8 @@
         "21/07/2026",
         1483.2
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      }
     ]
    }
@@ -6299,7 +6418,8 @@
         "10/11/2026",
         11993.35
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "168/2026",
@@ -6311,7 +6431,8 @@
       "acao": "OBRAS DE CONSTRUÇÃO DA SEDE PRÓPRIA",
       "lic": "Dispensa 2026/34",
       "unidade": "Corpo Legislativo",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      },
      {
       "n": "17/2026",
@@ -6368,7 +6489,8 @@
         "24/11/2026",
         16682.3
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "18/2026",
@@ -6425,7 +6547,8 @@
         "24/11/2026",
         2423.01
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "8/2026",
@@ -6482,7 +6605,8 @@
         "24/11/2026",
         4726.26
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "76/2026",
@@ -6499,7 +6623,8 @@
         "13/07/2026",
         39978.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "1/2026",
@@ -6556,7 +6681,8 @@
         "24/11/2026",
         2139.86
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "9/2026",
@@ -6605,7 +6731,8 @@
         "27/11/2026",
         636.8
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "78/2026",
@@ -6622,7 +6749,8 @@
         "13/07/2026",
         14169.4
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "34/2026",
@@ -6643,7 +6771,8 @@
         "07/10/2026",
         2346.05
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "90/2026",
@@ -6672,7 +6801,8 @@
         "07/10/2026",
         120.0
        ]
-      ]
+      ],
+      "pagamentos_resto": null
      },
      {
       "n": "146/2026",
@@ -6684,7 +6814,8 @@
       "acao": "MANUT. ATIVIDADES SECRETARIA DA CÂMARA",
       "lic": "Dispensa 2026/29",
       "unidade": "Corpo Legislativo",
-      "pagamentos": []
+      "pagamentos": [],
+      "pagamentos_resto": null
      }
     ]
    }

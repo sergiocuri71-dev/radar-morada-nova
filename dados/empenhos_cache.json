@@ -6578,6 +6578,12 @@
 "prefeitura:2026:12026561": {
 "pf": "Motorista (diárias de viagem)"
 },
+"prefeitura:2026:120265616": {
+"acao": "ATIVID. SECRET. DE INFRA-ESTRUTURA",
+"desc": "EMPENHO REFERENTE A AQUISIÇÃO DE COMBUSTÍVEIS PARA USO NOS VEÍCULOS E MÁQUINAS DA SECRETARIA MUNICIPAL DE INFRAESTRUTURA, DESTE MUNICÍPIO.",
+"lic": "Pregão Eletrônico 2025/37",
+"tipo": "Combustíveis Automotivos"
+},
 "prefeitura:2026:12026562": {
 "pf": "Motorista (diárias de viagem)"
 },

@@ -68,6 +68,8 @@ EMPRESA = re.compile(r"\b(LTDA|ME|EPP|EIRELI|S/?A|SA|CIA|COMPANHIA|ASSOC\w*|INST
 def eh_compra(e, nome):
     """Compra ou contrato (fica de fora a folha de pessoal e seus encargos, natureza 3.1)."""
     nat = (e.get("dotacao_orcamentaria") or "").split(".")
+    if len(nat) >= 5 and nat[-2] == "47":   # obrigações tributárias (PASEP, INSS...): imposto, não compra
+        return False
     return not eh_pessoa(e, nome) and not (len(nat) >= 2 and nat[-5:-3] == ["3", "1"]) and "FOLHA" not in (e.get("fornecedor_nome") or "").upper()
 
 NOMES_COMUNS = set("""ADRIANA ALINE ALEX ALEXANDRE ALINE AMANDA ANA ANDERSON ANDRE ANDREIA ANGELA ANTONIO APARECIDA ARTHUR BARBARA BEATRIZ
@@ -243,13 +245,17 @@ def coletar(nome, ano, cache):
         pj = [e for e in lista if eh_compra(e, nome)]
         for e in sorted(pj, key=lambda e: -(e.get("valor_empenho") or 0))[:TOP_COMPRAS]:
             info = cache.get(chave(e["id_empenho"])) or {}
+            # valor reservado de hoje: o empenho original mais os reforços, menos as anulações (muda ao longo do ano)
+            dd = (chamar("/lai/contabilidade/despesa/detalhe/empenho", tenant, ent, ano, {"id_empenho": str(e["id_empenho"])}).get("data") or [{}])[0]
+            reservado = (e.get("valor_empenho") or 0) + (dd.get("valor_reforco") or 0) - (dd.get("valor_anulado") or 0)
             r, _ = rotulo(e)
             pgs = sorted((p for p in pagamentos if p["id_empenho"] == e["id_empenho"]), key=lambda p: p["data_pagamento"][-4:] + p["data_pagamento"][3:5] + p["data_pagamento"][:2])
             compras.append({"n": f'{e.get("numero_empenho")}/{ano}', "data": e.get("data_empenho"), "quem": r,
-                            "valor": round(e.get("valor_empenho") or 0, 2), "pago": round(pago_emp[e["id_empenho"]], 2),
+                            "valor": round(reservado, 2), "pago": round(pago_emp[e["id_empenho"]], 2),
                             "desc": info.get("desc", ""), "acao": info.get("acao", ""), "lic": info.get("lic", ""),
                             "unidade": titulo(conserta(e.get("descricao_unidade") or "")),
-                            "pagamentos": [[p["data_pagamento"], round(p["valor_pago"] or 0, 2)] for p in pgs][:24]})
+                            "pagamentos": [[p["data_pagamento"], round(p["valor_pago"] or 0, 2)] for p in pgs][:24],
+                            "pagamentos_resto": [len(pgs) - 24, round(sum(p["valor_pago"] or 0 for p in pgs[24:]), 2)] if len(pgs) > 24 else None})
         total = sum(v[0] for _, v in receb)
         if not total and not compras:
             continue
