@@ -145,7 +145,7 @@ pre = "" if CFG["slug"] == PADRAO else "../"
 menu = [{"slug": k, "nome": CIDADES[k]["nome"], "selo": selo, "atual": k == CFG["slug"],
          "href": pre + ("" if k == PADRAO else k + "/")} for k, selo in MENU]
 aqui = os.path.dirname(os.path.abspath(__file__))
-arq_ind = os.path.join(aqui, "..", "dados", "indices_regiao.json")
+arq_ind = os.path.join(aqui, "..", "dados", f"indices_{CFG.get('grupo', 'represa')}.json")
 indices = json.load(open(arq_ind, encoding="utf-8")) if os.path.exists(arq_ind) else None
 if indices and not any(c["ibge"] == CFG["ibge"] for c in indices["cidades"]):
     indices = None

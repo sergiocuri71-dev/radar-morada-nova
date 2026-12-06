@@ -555,11 +555,11 @@ function desenvolvimento(){
     </div>
     <div class="item">
       <b>Por área (IFDM ${esc(I.ifdm_ano_base)})</b>
-      <p class="intro" style="margin:4px 0 10px">Barra laranja: ${esc(D.cidadeNome)}. Traço escuro: média das ${cs.length} cidades da região.</p>
+      <p class="intro" style="margin:4px 0 10px">Barra laranja: ${esc(D.cidadeNome)}. Traço escuro: média das ${cs.length} ${esc(I.titulo || 'cidades da região')}.</p>
       ${area('Emprego e renda', 'ifdm_renda')}${area('Educação', 'ifdm_educacao')}${area('Saúde', 'ifdm_saude')}
     </div>
     <div class="item">
-      <b>As ${cs.length} cidades da região</b>
+      <b>As ${cs.length} ${esc(I.titulo || 'cidades da região')}</b>
       <table class="tabela" style="margin-top:8px"><thead><tr><th>Cidade</th><th>IFDM ${esc(I.ifdm_ano_base)}</th><th>IDH 2010</th></tr></thead><tbody>${linhas}</tbody></table>
     </div>
     <p class="intro" style="font-size:.8rem">O IFDM vai de 0 a 1 e mede educação, saúde, emprego e renda. O IDH municipal também vai de 0 a 1 (renda, educação e longevidade), mas o mais recente ainda é o de 2010: o cálculo com o Censo 2022 não saiu. Fontes: ${fonte(I.fonte_ifdm, esc(I.ifdm_edicao) + ', Firjan')} · ${fonte('https://www.ipeadata.gov.br', 'Atlas do Desenvolvimento Humano (PNUD, Ipea e FJP), via Ipeadata')}</p>`;

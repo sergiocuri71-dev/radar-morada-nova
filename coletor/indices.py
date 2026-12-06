@@ -1,15 +1,13 @@
 """Índices de desenvolvimento das cidades da região da represa (roda à mão, uma vez por ano).
 - IFDM (Firjan): planilha de ranking da edição mais recente.
 - IDHM (PNUD, Ipea e FJP): Censos de 1991, 2000 e 2010, pela API do Ipeadata.
-Uso: python3 coletor/indices.py <url da planilha de ranking do IFDM> dados/indices_regiao.json
-Grava as 10 cidades com valores, posição em Minas e as três áreas de cada índice."""
+Uso: python3 coletor/indices.py <grupo> <url da planilha de ranking do IFDM> dados/indices_<grupo>.json
+Grava as cidades do grupo (coletor/cidades.py, GRUPOS) com valores, posição em Minas e as três áreas de cada índice."""
 import json, subprocess, sys, tempfile
 
-REGIAO = {  # código IBGE: nome
-    "3143500": "Morada Nova de Minas", "3169356": "Três Marias", "3100203": "Abaeté", "3125705": "Felixlândia",
-    "3107000": "Biquinhas", "3146404": "Paineiras", "3161700": "São Gonçalo do Abaeté", "3152006": "Pompéu",
-    "3115607": "Cedro do Abaeté", "3153707": "Quartel Geral",
-}
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cidades import GRUPOS
 UA = "Mozilla/5.0 (RadarMG; projeto civico)"
 
 def baixar(url, destino):
@@ -20,7 +18,8 @@ def ipea(serie):
         baixar(f"https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='{serie}')", t.name)
         return json.load(open(t.name))["value"]
 
-def main(url_ifdm, saida):
+def main(grupo, url_ifdm, saida):
+    REGIAO = GRUPOS[grupo]["cidades"]
     import openpyxl
     out = {c: {"nome": n, "ibge": c} for c, n in REGIAO.items()}
     # IDHM
@@ -56,11 +55,11 @@ def main(url_ifdm, saida):
             o["ifdm_total_mg"] = total_mg
     faltando = [o["nome"] for o in out.values() if "ifdm" not in o or "idhm" not in o]
     assert not faltando, f"sem dados para {faltando}"
-    json.dump({"ifdm_edicao": titulo.split("|")[0].strip(), "ifdm_ano_base": ano_base, "fonte_ifdm": url_ifdm,
+    json.dump({"grupo": grupo, "titulo": GRUPOS[grupo]["titulo"], "ifdm_edicao": titulo.split("|")[0].strip(), "ifdm_ano_base": ano_base, "fonte_ifdm": url_ifdm,
                "fonte_idhm": "https://www.ipeadata.gov.br (Atlas do Desenvolvimento Humano)",
                "cidades": sorted(out.values(), key=lambda o: o["nome"])},
               open(saida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"ok: {len(out)} cidades, {titulo.split('|')[0].strip()} (ano-base {ano_base})")
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3])

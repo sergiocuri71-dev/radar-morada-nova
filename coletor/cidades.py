@@ -57,11 +57,31 @@ CIDADES = {
         "intro": "Município da região central de Minas Gerais, na região da represa de Três Marias.",
         "tilapia": True,
     },
+    "brumadinho": {
+        "nome": "Brumadinho",
+        "ibge": "3109006",
+        "camara": "https://www.cmbrumadinho.mg.gov.br",
+        "sem_camara": "O site da Câmara de Brumadinho recusa o acesso de fora do Brasil, e o robô do Radar roda fora do país. Por enquanto, esta página mostra só as contas e os números da cidade.",
+        "intro": "Município da Região Metropolitana de Belo Horizonte, no vale do rio Paraopeba.",
+        "tilapia": False,
+        "grupo": "brumadinho",
+    },
 }
 PADRAO = "morada-nova-de-minas"
+# grupos de comparação (índices de desenvolvimento): código IBGE -> nome
+GRUPOS = {
+    "represa": {"titulo": "cidades da região da represa de Três Marias", "cidades": {
+        "3143500": "Morada Nova de Minas", "3169356": "Três Marias", "3100203": "Abaeté", "3125705": "Felixlândia",
+        "3107000": "Biquinhas", "3146404": "Paineiras", "3161700": "São Gonçalo do Abaeté", "3152006": "Pompéu",
+        "3115607": "Cedro do Abaeté", "3153707": "Quartel Geral"}},
+    "brumadinho": {"titulo": "cidades: Brumadinho e as vizinhas (sem a capital)", "cidades": {
+        "3109006": "Brumadinho", "3106408": "Belo Vale", "3108107": "Bonfim", "3129806": "Ibirité", "3130101": "Igarapé",
+        "3131901": "Itabirito", "3133709": "Itatiaiuçu", "3140159": "Mário Campos", "3142304": "Moeda", "3144805": "Nova Lima",
+        "3155306": "Rio Manso", "3162922": "São Joaquim de Bicas", "3165537": "Sarzedo"}},
+}
 # ordem e selo no menu de cidades
 MENU = [("morada-nova-de-minas", "completo"), ("abaete", "sem votos nominais"), ("tres-marias", "completo"),
-        ("paineiras", "sem votos nominais"), ("biquinhas", "só contas")]
+        ("paineiras", "sem votos nominais"), ("biquinhas", "só contas"), ("brumadinho", "só contas")]
 
 def slug():
     return os.environ.get("CIDADE") or PADRAO

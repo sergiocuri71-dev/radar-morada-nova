@@ -1,0 +1,39 @@
+{
+ "coletado_em": "2026-12-06T20:28:20+00:00",
+ "numeros": {
+  "populacao_2022": 38915.0,
+  "area_km2": 639.434,
+  "densidade": 60.86,
+  "fonte_censo": "https://apisidra.ibge.gov.br/values/t/4714/n6/3109006/v/93,6318,614/p/2022",
+  "populacao_estimada": 41382.0,
+  "ano_estimativa": "2026",
+  "fonte_estimativa": "https://apisidra.ibge.gov.br/values/t/6579/n6/3109006/v/9324/p/last",
+  "pib_mil_reais": 2845330.0,
+  "ano_pib": "2023",
+  "fonte_pib": "https://apisidra.ibge.gov.br/values/t/5938/n6/3109006/v/37/p/last",
+  "distritos": [
+   {
+    "nome": "Brumadinho",
+    "populacao": 22887.0
+   },
+   {
+    "nome": "Aranha",
+    "populacao": 2612.0
+   },
+   {
+    "nome": "Conceição de Itaguá",
+    "populacao": 7104.0
+   },
+   {
+    "nome": "Piedade do Paraopeba",
+    "populacao": 4924.0
+   },
+   {
+    "nome": "São José do Paraopeba",
+    "populacao": 1388.0
+   }
+  ],
+  "fonte_distritos": "https://apisidra.ibge.gov.br/values/t/9923/n10/in%20n6%203109006/v/93/p/2022"
+ },
+ "telefones": null
+}
