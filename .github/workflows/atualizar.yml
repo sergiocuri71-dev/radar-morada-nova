@@ -56,6 +56,11 @@ jobs:
         if: github.event_name != 'push'
         run: python3 coletor/cidade.py dados/cidade.json
 
+      - name: Dengue e chikungunya (InfoDengue)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python3 coletor/saude.py dados/saude.json
+
       - name: Ler as atas (OCR só das atas novas)
         run: python3 coletor/atas.py dados/atas dados/ausencias.json
 
@@ -84,6 +89,7 @@ jobs:
               fi
               python3 coletor/financas.py dados/$c/financas.json || echo "AVISO: finanças de $c"
               python3 coletor/cidade.py dados/$c/cidade.json || echo "AVISO: IBGE de $c"
+              python3 coletor/saude.py dados/$c/saude.json || echo "AVISO: dengue de $c"
             fi
             if [ -z "$SO_CONTAS" ]; then
               [ -f dados/$c/data.json ] || continue

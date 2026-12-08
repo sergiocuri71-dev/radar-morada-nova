@@ -46,6 +46,19 @@
   .selo.completo{background:#e3f3ea;color:#1c6b55}
   .selo.so-contas{background:#fdf1d8;color:#7a4f00}
   .aviso-camara{background:#fff7df;border:1.5px solid var(--amarelo);border-radius:16px;padding:14px 16px;margin:14px 0;line-height:1.45}
+  .alerta-saude{border-radius:18px;padding:16px 18px;margin:8px 0 12px}
+  .alerta-saude.n1{background:#e3f3ea;--c:#1c7a45}.alerta-saude.n2{background:#fdf1c8;--c:#7a5a00}
+  .alerta-saude.n3{background:#fde3cc;--c:#8a4300}.alerta-saude.n4{background:#fbdcd9;--c:#a1221a}
+  .alerta-rot{font-size:.75rem;font-weight:800;letter-spacing:.1em;color:var(--c)}
+  .alerta-linha{display:flex;align-items:center;gap:12px;margin-top:6px}
+  .alerta-linha b{display:block;font-family:var(--titulo);font-size:1.8rem;line-height:1;color:var(--c)}
+  .alerta-linha span{font-size:.85rem}
+  .alerta-bola{width:40px;height:40px;border-radius:50%;background:var(--c);flex:none}
+  .saude-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .saude-grade .item{display:flex;flex-direction:column;gap:2px;margin:0}
+  .saude-num{font-family:var(--titulo);font-size:1.5rem;color:var(--azul)}
+  .saude-barras{width:100%;height:80px;display:block;margin-top:8px}
+  .saude-eixo{display:flex;justify-content:space-between;font-size:.72rem;color:var(--suave)}
   .desenv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--azul);color:#fff;border-radius:18px;padding:18px;margin:8px 0 14px}
   .desenv>div{display:flex;flex-direction:column;gap:2px;font-size:.85rem;line-height:1.35}
   .desenv .desenv-topo{grid-column:1/-1;font-size:.8rem;font-weight:800;letter-spacing:.1em;color:var(--amarelo)}
@@ -533,6 +546,31 @@ function pautaView(){
     }).join('') || '<p class="vazio">Nenhuma proposta marcada para as próximas reuniões.</p>'}`;
 }
 
+function saudeSec(){
+  const S = D.saude && D.saude.doencas;
+  if (!S || !S.dengue) return '';
+  const NIV = {1: ['Verde', 'baixo risco', 'n1'], 2: ['Amarelo', 'atenção', 'n2'], 3: ['Laranja', 'transmissão sustentada', 'n3'], 4: ['Vermelho', 'alta incidência', 'n4']};
+  const d = S.dengue, ch = S.chikungunya, [cor, desc, cls] = NIV[d.nivel] || NIV[1];
+  const n = x => x.toLocaleString('pt-BR');
+  const plural = (x, s) => `${n(x)} caso${x === 1 ? '' : 's'}`;
+  const mx = Math.max(1, ...d.semanas), w = 100 / d.semanas.length;
+  const barras = d.semanas.map((v, i) => `<rect x="${(i * w).toFixed(2)}%" y="${(64 - v / mx * 60).toFixed(1)}" width="${(w * 0.8).toFixed(2)}%" height="${(v / mx * 60).toFixed(1)}" fill="#F29A1F"/>`).join('');
+  const num = (titulo, x) => x ? `<div class="item"><span class="desenv-rot" style="color:var(--suave)">${titulo} em ${x.ano}</span><b class="saude-num">${plural(x.casos_ano)}</b><span style="font-size:.8rem">em ${x.ano - 1}: ${n(x.casos_ano_anterior)}</span></div>` : '';
+  return `
+    <h3>Dengue e chikungunya</h3>
+    <div class="alerta-saude ${cls}">
+      <div class="alerta-rot">ALERTA DESTA SEMANA · DENGUE</div>
+      <div class="alerta-linha"><span class="alerta-bola" aria-hidden="true"></span><div><b>${cor}</b><span>${desc} · semana ${d.semana} de ${d.ano}</span></div></div>
+    </div>
+    <div class="saude-grade">${num('Dengue', d)}${num('Chikungunya', ch)}</div>
+    <div class="item">
+      <b>Dengue, semana a semana (${d.ano})</b>
+      <svg class="saude-barras" viewBox="0 0 100 80" preserveAspectRatio="none" role="img" aria-label="Casos de dengue por semana em ${d.ano}; maior semana: ${n(mx)} casos"><line x1="0" x2="100%" y1="64.5" y2="64.5" stroke="#D1D5DB"/>${barras}</svg>
+      <div class="saude-eixo"><span>semana 1</span><span>maior semana: ${plural(mx)}</span><span>semana ${d.semanas.length}</span></div>
+    </div>
+    <p class="intro" style="font-size:.8rem">Fonte: ${fonte(D.saude.fonte, 'InfoDengue (Fiocruz e FGV)')}, com as notificações do Ministério da Saúde. As últimas semanas ainda podem subir com notificações atrasadas. Cores do alerta: verde (baixo risco), amarelo (atenção), laranja (transmissão sustentada), vermelho (alta incidência).</p>`;
+}
+
 function desenvolvimento(){
   const I = D.indices;
   if (!I) return '';
@@ -588,6 +626,7 @@ function cidadeView(){
       <h2>${milhar(n.tilapia_kg / 1000)} toneladas de tilápia${n.tilapia_pos_br === 1 ? ': a maior produção do Brasil' : n.tilapia_pos_mg === 1 ? ': a maior produção de Minas Gerais' : ''}</h2>
       <p style="margin:0">Segundo a Pesquisa da Pecuária Municipal do IBGE, o município ficou em ${n.tilapia_pos_mg}º lugar em Minas Gerais e em ${n.tilapia_pos_br}º no Brasil na produção de tilápia em ${esc(n.ano_tilapia)}.</p></div>` : ''}
 
+    ${saudeSec()}
     ${desenvolvimento()}
 
     <h3>Distritos e povoados</h3>

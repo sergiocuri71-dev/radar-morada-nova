@@ -149,7 +149,9 @@ arq_ind = os.path.join(aqui, "..", "dados", f"indices_{CFG.get('grupo', 'represa
 indices = json.load(open(arq_ind, encoding="utf-8")) if os.path.exists(arq_ind) else None
 if indices and not any(c["ibge"] == CFG["ibge"] for c in indices["cidades"]):
     indices = None
-dados = {"indices": indices, "ibge": CFG["ibge"], "semCamara": CFG.get("sem_camara"), "cidades": menu, "slug": CFG["slug"], "cidadeNome": CFG["nome"], "cidadeIntro": CFG["intro"], "guia": CFG.get("guia"), "repo": repo, "atualizado": coletado.strftime("%d/%m/%Y às %H:%M"), "site": SITE,
+arq_saude = f"{raiz}/saude.json"
+saude = json.load(open(arq_saude, encoding="utf-8")) if os.path.exists(arq_saude) else None
+dados = {"saude": saude, "indices": indices, "ibge": CFG["ibge"], "semCamara": CFG.get("sem_camara"), "cidades": menu, "slug": CFG["slug"], "cidadeNome": CFG["nome"], "cidadeIntro": CFG["intro"], "guia": CFG.get("guia"), "repo": repo, "atualizado": coletado.strftime("%d/%m/%Y às %H:%M"), "site": SITE,
          "vereadores": vereadores, "props": props, "votacoes": votacoes, "totalAtas": len(atas), "fin": financas, "pag": pagamentos, "cidade": cidade,
          "lugares": lugares_saida, "repetidos": repetidos,
          "grupos": [{"id": k, "nome": GRUPOS[k], "explica": EXPLICA[k]} for k in GRUPOS]}
