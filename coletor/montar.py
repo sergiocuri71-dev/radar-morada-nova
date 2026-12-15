@@ -151,7 +151,8 @@ if indices and not any(c["ibge"] == CFG["ibge"] for c in indices["cidades"]):
     indices = None
 arq_saude = f"{raiz}/saude.json"
 saude = json.load(open(arq_saude, encoding="utf-8")) if os.path.exists(arq_saude) else None
-dados = {"saude": saude, "indices": indices, "ibge": CFG["ibge"], "semCamara": CFG.get("sem_camara"), "cidades": menu, "slug": CFG["slug"], "cidadeNome": CFG["nome"], "cidadeIntro": CFG["intro"], "guia": CFG.get("guia"), "repo": repo, "atualizado": coletado.strftime("%d/%m/%Y às %H:%M"), "site": SITE,
+arte = os.path.join(os.path.dirname(__file__), "arte", CFG["slug"])  # ilustração da abertura, se a cidade tiver
+dados = {"abertura": os.path.isdir(arte), "saude": saude, "indices": indices, "ibge": CFG["ibge"], "semCamara": CFG.get("sem_camara"), "cidades": menu, "slug": CFG["slug"], "cidadeNome": CFG["nome"], "cidadeIntro": CFG["intro"], "guia": CFG.get("guia"), "repo": repo, "atualizado": coletado.strftime("%d/%m/%Y às %H:%M"), "site": SITE,
          "vereadores": vereadores, "props": props, "votacoes": votacoes, "totalAtas": len(atas), "fin": financas, "pag": pagamentos, "cidade": cidade,
          "lugares": lugares_saida, "repetidos": repetidos,
          "grupos": [{"id": k, "nome": GRUPOS[k], "explica": EXPLICA[k]} for k in GRUPOS]}
@@ -160,5 +161,9 @@ tpl = (tpl.replace("{{CIDADE_UP}}", CFG["nome"].upper()).replace("{{CIDADE}}", C
           .replace("{{CAMARA}}", CFG["camara"]))
 js = json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")
 os.makedirs(os.path.dirname(saida) or ".", exist_ok=True)
+if os.path.isdir(arte):
+    import shutil
+    for f in os.listdir(arte):
+        shutil.copy(os.path.join(arte, f), os.path.join(os.path.dirname(saida) or ".", f))
 open(saida, "w", encoding="utf-8").write(tpl.replace("/*DADOS*/null", js))
 print("ok", len(vereadores), len(props), len(votacoes))
