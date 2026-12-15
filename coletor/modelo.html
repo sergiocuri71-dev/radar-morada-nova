@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2244%22%20fill%3D%22%2314213D%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222.5%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%222.5%22/%3E%3Cpath%20d%3D%22M50%2050L50%206A44%2044%200%200%201%2090%2032z%22%20fill%3D%22%23FCC342%22/%3E%3Cpath%20d%3D%22M14%2064c6-5%2012-5%2018%200s12%205%2018%200%2012-5%2018%200%2012%205%2018%200%22%20fill%3D%22none%22%20stroke%3D%22%23FCC342%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M22%2077c6-5%2012-5%2018%200s12%205%2018%200%2012-5%2018%200%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20100%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M5.0%2070A41%2041%200%200%201%2080.8%2048.3%22%20fill%3D%22none%22%20stroke%3D%22%230F3768%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M17.0%2070A29%2029%200%200%201%2070.6%2054.6%22%20fill%3D%22none%22%20stroke%3D%22%231F6FC5%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M28.5%2070A17.5%2017.5%200%200%201%2060.8%2060.7%22%20fill%3D%22none%22%20stroke%3D%22%234BA3E8%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M54%2060L90%2026L97%2068Z%22%20fill%3D%22%237AC943%22%2F%3E%3Cpath%20d%3D%22M4%2092C26%2070%2050%2062%2070%2066C88%2070%20102%2082%20116%2092Z%22%20fill%3D%22%234FA845%22%2F%3E%3Cpath%20d%3D%22M0%2096C24%2080%2052%2073%2078%2076C96%2078%20108%2085%20120%2093C100%2087%2082%2086%2062%2088C40%2090%2020%2093%200%2096Z%22%20fill%3D%22%2323773A%22%2F%3E%3C%2Fsvg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,14 +10,15 @@
 <meta name="description" content="O que cada vereador de {{CIDADE}} faz: propostas e votos, só com dados oficiais da Câmara Municipal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
   :root{
     --texto:#111827; --suave:#4B5563; --linha:#E5E7EB; --fundo:#F3F5F8; --cinza:#F3F4F6; --branco:#FFFFFF;
-    --azul:#14213D; --azul-borda:#33415C; --amarelo:#FCC342; --amarelo-claro:#FFF4D6; --amarelo-texto:#7A4B00;
-    --acento:#0B5CAD; --acento-claro:#E6EFFA;
+    --azul:#0F3768; --azul-borda:#2F578C; --destaque:#7AC943; --destaque-claro:#E8F5DE; --destaque-texto:#2A651D;
+    --azul-vivo:#1F6FC5; --verde:#23773A; --ceu:#CFE4F6; --destaque-fundo:#EEF7E8;
+    --acento:#1A62B0; --acento-claro:#E6EFFA;
     --favor:#1c6b55; --favor-bg:#dff2ea; --contra:#a62c3a; --contra-bg:#fbe3e6; --neutro:#4b5563; --neutro-bg:#eceef1;
-    --titulo:"Space Grotesk", Inter, system-ui, sans-serif;
+    --titulo:"Fira Sans", Inter, system-ui, sans-serif;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -25,27 +26,30 @@
   a{color:var(--acento)}
   h1,h2,h3{font-family:var(--titulo);letter-spacing:-.01em}
   .wrap{max-width:820px;margin:0 auto;padding:0 18px}
-  header.topo{background:var(--azul);color:#fff}
-  .marca{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 0 6px;text-align:center}
-  .marca .atualizado{margin-top:10px}
-  .marca a{display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-decoration:none;line-height:1}
-  .marca .logo{width:clamp(64px,18vw,96px);height:clamp(64px,18vw,96px);flex:none}
-  .marca .nome{font-family:var(--titulo);font-weight:700;font-size:clamp(2.4rem,11vw,3.6rem);letter-spacing:.14em;color:var(--amarelo);margin-right:-.14em}
-  .marca .cidade{font-weight:700;font-size:clamp(.8rem,3.6vw,1.05rem);letter-spacing:.28em;color:#fff;margin-right:-.28em;white-space:nowrap}
-  .trocar{position:relative;margin-top:6px}
-  .cidade-btn{display:flex;align-items:center;gap:8px;background:transparent;border:1.5px solid var(--amarelo);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;min-height:44px}
-  .cidade-btn svg{width:16px;height:16px;fill:none;stroke:var(--amarelo);stroke-width:3;flex:none;transition:transform .15s}
+  header.topo{background:#fff;color:var(--azul);border-bottom:1px solid var(--linha)}
+  .marca{display:grid;grid-template-columns:auto;justify-items:center;gap:6px;padding:20px 0 14px;text-align:center}
+  .marca .atualizado{margin-top:4px;color:var(--suave)}
+  .lema{font-size:clamp(.82rem,3.6vw,1rem);font-weight:500;color:var(--azul);line-height:1.3}
+  .lema i{font-style:normal;color:var(--destaque);font-weight:800;margin:0 .3em}
+  .marca a{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--azul);text-decoration:none;line-height:1}
+  .marca .logo{width:clamp(92px,28vw,124px);height:auto;aspect-ratio:6/5;flex:none}
+  .marca .nome{font-family:var(--titulo);font-weight:800;font-size:clamp(2.6rem,12vw,3.6rem);letter-spacing:.04em;color:var(--azul);margin-right:-.04em}
+  .marca .cidade{font-family:var(--titulo);font-weight:700;font-size:clamp(1.05rem,5.4vw,1.55rem);letter-spacing:.01em;color:var(--azul);white-space:nowrap}
+  .trocar{position:relative;margin-top:0}
+  .cidade-btn{display:flex;align-items:center;gap:8px;background:transparent;border:1.5px solid var(--destaque);border-radius:999px;padding:6px 16px;cursor:pointer;font:inherit;min-height:44px}
+  .cidade-btn:hover{background:var(--destaque-fundo)}
+  .cidade-btn svg{width:16px;height:16px;fill:none;stroke:var(--verde);stroke-width:3;flex:none;transition:transform .15s}
   .cidade-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
   .menu-cidades{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 8px);width:min(320px,90vw);background:#fff;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.3);overflow:hidden;z-index:20;text-align:left}
   .menu-cidades .tit{padding:12px 16px;font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--suave)}
   .marca .menu-cidades a{flex-direction:row;line-height:1.2;color:var(--azul)}
   .menu-cidades a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;border-top:1px solid var(--linha);color:var(--azul);text-decoration:none;font-weight:600;line-height:1.2}
-  .menu-cidades a[aria-current="page"]{background:#fff7df;font-weight:800}
+  .menu-cidades a[aria-current="page"]{background:var(--destaque-fundo);font-weight:800}
   .menu-cidades a:hover{background:var(--cinza)}
   .selo{font-size:.7rem;font-weight:700;border-radius:10px;padding:3px 8px;white-space:nowrap;background:#e8eef8;color:var(--azul)}
   .selo.completo{background:#e3f3ea;color:#1c6b55}
   .selo.so-contas{background:#fdf1d8;color:#7a4f00}
-  .aviso-camara{background:#fff7df;border:1.5px solid var(--amarelo);border-radius:16px;padding:14px 16px;margin:14px 0;line-height:1.45}
+  .aviso-camara{background:var(--destaque-fundo);border:1.5px solid var(--destaque);border-radius:16px;padding:14px 16px;margin:14px 0;line-height:1.45}
   .alerta-saude{border-radius:18px;padding:16px 18px;margin:8px 0 12px}
   .alerta-saude.n1{background:#e3f3ea;--c:#1c7a45}.alerta-saude.n2{background:#fdf1c8;--c:#7a5a00}
   .alerta-saude.n3{background:#fde3cc;--c:#8a4300}.alerta-saude.n4{background:#fbdcd9;--c:#a1221a}
@@ -61,10 +65,10 @@
   .saude-eixo{display:flex;justify-content:space-between;font-size:.72rem;color:var(--suave)}
   .desenv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--azul);color:#fff;border-radius:18px;padding:18px;margin:8px 0 14px}
   .desenv>div{display:flex;flex-direction:column;gap:2px;font-size:.85rem;line-height:1.35}
-  .desenv .desenv-topo{grid-column:1/-1;font-size:.8rem;font-weight:800;letter-spacing:.1em;color:var(--amarelo)}
+  .desenv .desenv-topo{grid-column:1/-1;font-size:.8rem;font-weight:800;letter-spacing:.1em;color:var(--destaque)}
   .desenv-rot{font-size:.75rem;color:#c9d3e6}
   .desenv-num{font-family:var(--titulo);font-size:2rem;line-height:1.1}
-  .desenv-num.amarelo{color:var(--amarelo)}
+  .desenv-num.amarelo{color:var(--destaque)}
   .dim{margin:10px 0}
   .dim-t{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;flex-wrap:wrap}
   .dim-t em{font-style:normal;font-weight:700}
@@ -72,18 +76,32 @@
   .dim-barra{position:relative;height:12px;background:var(--linha);border-radius:6px;margin-top:5px}
   .dim-barra span{position:absolute;left:0;top:0;bottom:0;background:#F29A1F;border-radius:6px}
   .dim-barra i{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--azul)}
-  .tabela tr.eu td{background:#fff7df;font-weight:800}
-  .atualizado{font-size:.8rem;color:#C7D2E3;text-align:center;line-height:1.2}
+  .tabela tr.eu td{background:var(--destaque-fundo);font-weight:800}
+  .atualizado{font-size:.8rem;color:var(--suave);text-align:center;line-height:1.2}
+  .marca .marca-txt{display:none;font-family:var(--titulo);font-weight:800;font-size:3.6rem;letter-spacing:.04em;line-height:.9;color:var(--azul);text-decoration:none}
+  @media (min-width:640px){
+    .marca{grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:24px;row-gap:6px;text-align:left;justify-items:start}
+    .marca>a:first-child{grid-column:1;grid-row:1/5;gap:0}
+    .marca>a:first-child .nome{display:none}
+    .marca>*:not(:first-child){grid-column:2}
+    .marca .marca-txt{display:block}
+    .marca .trocar{margin-left:-17px}
+    .marca .cidade-btn{border-color:transparent}
+    .marca .cidade-btn:hover{border-color:var(--destaque)}
+    .marca .atualizado{text-align:left;margin-top:0}
+    .marca .logo{width:150px}
+    .marca{padding:26px 0 20px}
+  }
   .barra-abas{background:var(--azul);position:sticky;top:0;z-index:5}
   nav.abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 0 12px}
-  nav.abas a{text-align:center;border-color:var(--amarelo) !important;color:var(--amarelo) !important;font-size:clamp(.85rem, 4.1vw, 1rem) !important;font-weight:700 !important;padding:11px 4px !important;white-space:nowrap}
-  nav.abas a[aria-current="page"]{background:var(--amarelo);color:var(--texto) !important}
+  nav.abas a{text-align:center;border-color:var(--destaque) !important;color:var(--destaque) !important;font-size:clamp(.85rem, 4.1vw, 1rem) !important;font-weight:700 !important;padding:11px 4px !important;white-space:nowrap}
+  nav.abas a[aria-current="page"]{background:var(--destaque);color:var(--texto) !important}
   nav.sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 0 12px}
   nav.sub[hidden]{display:none}
   nav.sub a{padding:8px 2px;text-align:center;text-decoration:none;color:#fff;font-weight:600;font-size:clamp(.74rem, 3.4vw, .9rem);border:1px solid var(--azul-borda);border-radius:999px;white-space:nowrap}
   nav.sub a[aria-current="page"]{background:#fff;border-color:#fff;color:var(--texto)}
   nav.abas a{padding:9px 14px;text-decoration:none;color:#fff;font-weight:600;font-size:.92rem;border:1px solid var(--azul-borda);border-radius:999px;white-space:nowrap}
-  nav.abas a[aria-current="page"]{background:var(--amarelo);border-color:var(--amarelo);color:var(--texto)}
+  nav.abas a[aria-current="page"]{background:var(--destaque);border-color:var(--destaque);color:var(--texto)}
   main.wrap{padding-top:22px;padding-bottom:40px}
   body{overflow-x:hidden}
   h2{font-size:1.4rem;margin:6px 0 8px}
@@ -91,17 +109,30 @@
   .intro{color:var(--suave);margin:0 0 16px}
   .caixa{background:var(--branco);border:1px solid var(--linha);border-radius:18px;padding:14px 16px;font-size:.93rem;color:var(--suave);margin:16px 0}
   .caixa strong{color:var(--texto)}
-  .heroi{background:var(--azul);color:#fff;margin:-22px calc(50% - 50vw) 0;padding:8px calc(50vw - 50%) 30px}
-  .heroi h1{margin:0 0 6px;font-size:clamp(1.55rem, 6.6vw, 2.1rem);line-height:1.13}
-  .heroi p{margin:0;color:#C7D2E3}
-  .blocos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-4px;position:relative;top:-14px}
+  .heroi{margin:-22px calc(50% - 50vw) 0;background:linear-gradient(180deg,#B9D8F2 0%,#E4F0FA 62%,#F2F8FD 100%);color:var(--azul)}
+  .heroi-txt{max-width:820px;margin:0 auto;padding:26px 18px 0}
+  .paisagem{display:block;width:100%;height:clamp(112px,22vw,170px);margin-top:-6px}
+  .pilares{background:var(--azul);margin-top:-1px}
+  .pilares-in{max-width:820px;margin:0 auto;padding:4px 18px 18px;display:grid;gap:4px}
+  .pilar{display:flex;align-items:center;gap:16px;padding:12px 6px;color:#fff;text-decoration:none;font-size:1rem;line-height:1.3;border-radius:14px}
+  .pilar:hover,.pilar:focus-visible{background:rgba(255,255,255,.07)}
+  .pilar svg{width:42px;height:42px;flex:none;stroke-width:1.6}
+  @media (min-width:640px){
+    .pilares-in{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:12px 18px 26px}
+    .pilar{flex-direction:column;text-align:center;gap:10px;padding:10px 14px;font-size:1.02rem}
+    .pilar+.pilar{border-left:1px solid rgba(255,255,255,.3);border-radius:0}
+    .pilar svg{width:48px;height:48px}
+  }
+  .heroi h1{margin:0 0 6px;font-size:clamp(1.5rem, 6.2vw, 2.1rem);line-height:1.15;color:var(--azul)}
+  .heroi p{margin:0;color:#2B4A72}
+  .blocos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 16px;position:relative}
   .bloco{display:flex;flex-direction:column;justify-content:flex-start;gap:14px;min-height:136px;background:var(--branco);border-radius:22px;padding:16px;text-decoration:none;color:var(--texto);box-shadow:0 1px 3px rgba(17,24,39,.10)}
-  .bloco .ic{width:46px;height:46px;border-radius:14px;background:var(--amarelo);color:var(--azul);display:flex;align-items:center;justify-content:center}
+  .bloco .ic{width:46px;height:46px;border-radius:14px;background:var(--destaque-claro);color:var(--verde);display:flex;align-items:center;justify-content:center}
   .bloco b{display:block;font-family:var(--titulo);font-size:1.12rem}
   .bloco span{font-size:.85rem;color:var(--suave)}
   .bloco:active{transform:scale(.98)}
   .noticia{background:var(--branco);border-radius:22px;padding:18px;box-shadow:0 1px 3px rgba(17,24,39,.08)}
-  .rotulo{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amarelo-texto);background:var(--amarelo-claro);padding:3px 10px;border-radius:999px}
+  .rotulo{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--destaque-texto);background:var(--destaque-claro);padding:3px 10px;border-radius:999px}
   .noticia h2{font-size:1.45rem;line-height:1.18;margin:10px 0 8px}
   .noticia ul{margin:8px 0 10px;padding-left:18px}.noticia li{margin:6px 0}
   .notas{display:flex;flex-direction:column;gap:10px}
@@ -110,7 +141,7 @@
   .nota span{font-size:.95rem;line-height:1.45}
   .grade-ver{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .mini{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--branco);border-radius:18px;padding:14px 8px;text-decoration:none;color:var(--texto)}
-  .avatar{width:52px;height:52px;border-radius:50%;background:var(--azul);color:var(--amarelo);font-family:var(--titulo);font-weight:700;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .avatar{width:52px;height:52px;border-radius:50%;background:var(--azul);color:var(--destaque);font-family:var(--titulo);font-weight:700;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .mini b{font-size:.88rem;line-height:1.2}
   .mini span{font-size:.78rem;color:var(--suave)}
   .lista-ver{display:grid;gap:12px}
@@ -123,7 +154,7 @@
   .num{background:var(--cinza);border-radius:14px;padding:10px}
   .num b{display:block;font-family:var(--titulo);font-size:1.4rem;line-height:1.2}
   .num span{font-size:.78rem;color:var(--suave);display:block;line-height:1.25}
-  .sigla{display:inline-block;background:var(--amarelo-claro);color:var(--amarelo-texto);font-size:.75rem;font-weight:800;padding:1px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
+  .sigla{display:inline-block;background:var(--destaque-claro);color:var(--destaque-texto);font-size:.75rem;font-weight:800;padding:1px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
   .voltar{display:inline-block;margin-bottom:10px;text-decoration:none;font-weight:600}
   .fonte{font-size:.82rem;white-space:nowrap}
   .tipos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -139,7 +170,7 @@
   .item-pauta .ler{display:inline-block;margin-top:4px;font-weight:700;font-size:.88rem;color:var(--azul);text-decoration:underline}
   .item-pauta[open] .ler{display:none}
   .item-pauta .integra{white-space:pre-line;background:var(--cinza);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:.95rem;line-height:1.6}
-  .pauta{display:inline-block;background:var(--amarelo-claro);color:var(--amarelo-texto);font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px}
+  .pauta{display:inline-block;background:var(--destaque-claro);color:var(--destaque-texto);font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px}
   .voto{display:inline-block;white-space:nowrap;flex-shrink:0;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px}
   .v-favor{background:var(--favor-bg);color:var(--favor)}
   .v-contra{background:var(--contra-bg);color:var(--contra)}
@@ -165,13 +196,13 @@
   .tabela th,.tabela td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--linha)}
   .tabela th{font-size:.8rem;color:var(--suave);font-weight:600}
   .tabela td.n{text-align:center;font-family:var(--titulo);font-weight:700;white-space:nowrap}
-  footer{background:var(--azul);color:var(--amarelo);font-weight:700;padding:22px 0 40px;font-size:.88rem;line-height:1.55}
-  footer a{color:var(--amarelo);text-decoration:underline}
+  footer{background:var(--azul);color:var(--destaque);font-weight:700;padding:22px 0 40px;font-size:.88rem;line-height:1.55}
+  footer a{color:var(--destaque);text-decoration:underline}
   .rodape{display:flex;flex-direction:column;gap:12px}
   .rod-box{border-radius:16px;padding:14px 16px}
-  .rod-destaque{background:var(--amarelo);color:var(--azul)}
+  .rod-destaque{background:var(--destaque);color:var(--azul)}
   .rod-destaque a{color:var(--azul)}
-  .rod-centro{border:1.5px solid rgba(252,195,66,.55);text-align:center}
+  .rod-centro{border:1.5px solid rgba(122,201,67,.55);text-align:center}
   .rod-indep{margin:4px 0;text-align:center;font-weight:800;font-size:1rem;color:#fff}
   .rod-direitos{margin:6px 0 0;text-align:center;font-weight:500;font-size:.78rem;color:rgba(255,255,255,.7)}
   dl.glossario dt{font-weight:700;color:var(--texto);margin-top:8px}
@@ -185,10 +216,10 @@
   .tel{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--linha);font-size:.93rem}
   .tel:last-child{border-bottom:0}
   .tel a, .tel b{font-weight:700;font-size:1rem;text-decoration:none}
-  .bloco.contas{background:var(--amarelo);box-shadow:0 2px 8px rgba(17,24,39,.18)}
-  .bloco.contas .ic{background:var(--azul);color:var(--amarelo)}
+  .bloco.contas{background:var(--destaque);box-shadow:0 2px 8px rgba(17,24,39,.18)}
+  .bloco.contas .ic{background:var(--azul);color:var(--destaque)}
   .bloco.contas b{font-size:1.25rem}
-  .bloco.contas span{color:#3b2a00}
+  .bloco.contas span{color:#173512}
   .barra.grossa{height:14px;margin:10px 0 2px}
   b.grande{font-family:var(--titulo);font-size:1.5rem}
   .area-link{display:block;color:inherit;text-decoration:none;border-radius:10px;padding:6px 8px;margin:4px -8px}
@@ -197,7 +228,7 @@
   .area small{color:var(--suave);font-weight:600}
   .area-topo b{white-space:nowrap;flex:none}
   .pf{font-style:normal;font-size:.72rem;font-weight:700;color:var(--suave);background:var(--cinza);border-radius:999px;padding:1px 7px;white-space:nowrap}
-  .caixa.aviso{background:#FFF4D6;border-color:#E8C35A}
+  .caixa.aviso{background:var(--destaque-claro);border-color:#A9D98C}
   .compra .tabela{margin-top:6px}
   .ver-detalhe{display:inline-block;margin-top:10px;font-weight:700;color:var(--azul)}
   .voltar{display:inline-block;margin:6px 0 2px;font-weight:700;color:var(--azul);text-decoration:none}
@@ -208,7 +239,7 @@
 <body>
 <header class="topo">
   <div class="wrap">
-    <div class="marca"><a href="#inicio"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#ffffff"/><circle cx="50" cy="50" r="30" fill="none" stroke="#14213D" stroke-opacity=".35" stroke-width="2.5"/><circle cx="50" cy="50" r="16" fill="none" stroke="#14213D" stroke-opacity=".35" stroke-width="2.5"/><path d="M50 50L50 6A44 44 0 0 1 90 32z" fill="#FCC342"/><path d="M14 64c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 18 0" fill="none" stroke="#FCC342" stroke-width="5" stroke-linecap="round"/><path d="M22 77c6-5 12-5 18 0s12 5 18 0 12-5 18 0" fill="none" stroke="#14213D" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#14213D"/></svg><span class="nome">RADAR</span></a><div class="trocar"><button type="button" class="cidade-btn" id="cidadeBtn" aria-expanded="false" aria-controls="menuCidades"><span class="cidade">{{CIDADE_UP}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu-cidades" id="menuCidades" hidden></div></div><div class="atualizado" id="atualizado"></div></div>
+    <div class="marca"><a href="#inicio"><svg class="logo" viewBox="0 0 120 100" aria-hidden="true"><path d="M5.0 70A41 41 0 0 1 80.8 48.3" fill="none" stroke="#0F3768" stroke-width="10"/><path d="M17.0 70A29 29 0 0 1 70.6 54.6" fill="none" stroke="#1F6FC5" stroke-width="9"/><path d="M28.5 70A17.5 17.5 0 0 1 60.8 60.7" fill="none" stroke="#4BA3E8" stroke-width="8"/><path d="M54 60L90 26L97 68Z" fill="#7AC943"/><path d="M4 92C26 70 50 62 70 66C88 70 102 82 116 92Z" fill="#4FA845"/><path d="M0 96C24 80 52 73 78 76C96 78 108 85 120 93C100 87 82 86 62 88C40 90 20 93 0 96Z" fill="#23773A"/></svg><span class="nome">RADAR</span></a><a class="marca-txt" href="#inicio" aria-label="Radar: página inicial">RADAR</a><div class="trocar"><button type="button" class="cidade-btn" id="cidadeBtn" aria-expanded="false" aria-controls="menuCidades"><span class="cidade">{{CIDADE_UP}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu-cidades" id="menuCidades" hidden></div></div><div class="lema">Transparência<i>•</i>Informação<i>•</i>Participação Cidadã</div><div class="atualizado" id="atualizado"></div></div>
   </div>
 </header>
 <div class="barra-abas">
@@ -276,6 +307,11 @@ const TIPO_EXPLICA = {
 };
 
 const ICO = {"v": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5\"/><circle cx=\"17.5\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14.5c2.4.2 4 1.8 4.5 4.5\"/>", "b": "<path d=\"M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>", "o": "<path d=\"M5 12l4 4 10-10\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/>", "a": "<path d=\"M7 3h7l5 5v13H7z\"/><path d=\"M14 3v5h5\"/><path d=\"M10 13h6M10 17h6\"/>", "r": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M6 12h.01M18 12h.01\"/>", "g": "<path d=\"M4 9l1.5-5h13L20 9\"/><path d=\"M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11z\"/><path d=\"M5 13v8h14v-8\"/><path d=\"M10 21v-5h4v5\"/>", "c": "<path d=\"M3 21h18\"/><path d=\"M5 21V10l7-5 7 5v11\"/><path d=\"M10 21v-6h4v6\"/>"};
+ICO.grupo = '<circle cx="12" cy="7.5" r="3"/><circle cx="5.5" cy="9" r="2.3"/><circle cx="18.5" cy="9" r="2.3"/><path d="M6.5 20v-1.5a5.5 5.5 0 0 1 11 0V20z"/><path d="M1.5 19.5v-.8c0-2.2 1.8-4 4-4 .9 0 1.7.3 2.4.8M22.5 19.5v-.8c0-2.2-1.8-4-4-4-.9 0-1.7.3-2.4.8"/>';
+ICO.doc = '<path d="M6 2.5h8.5l4 4V21.5H6z"/><path d="M14.5 2.5v4h4"/><path d="M9 11h7M9 14h7M9 17h5"/>';
+ICO.lupa = '<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>';
+const PAISAGEM = `<svg class="paisagem" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 86C140 52 260 70 380 56C500 42 620 76 760 54C880 36 1010 62 1200 46V170H0Z" fill="#AFCCE6"/><path d="M0 102C120 80 260 96 400 84C560 70 700 98 860 82C1000 68 1100 88 1200 78V170H0Z" fill="#86B3D6"/><path d="M0 118C160 98 300 114 460 105C620 96 760 118 940 104C1060 94 1140 104 1200 100V170H0Z" fill="#5E9F57"/><rect x="600" y="84" width="14" height="34" fill="#EDE8DE"/><path d="M598 84L607 70L616 84Z" fill="#8C8C8C"/><rect x="604.5" y="90" width="5" height="7" fill="#6E7F95"/><rect x="512" y="106" width="20" height="12" fill="#F7F4EE"/><path d="M510 106L522.0 100L534 106Z" fill="#B66A4C"/><rect x="540" y="103" width="26" height="15" fill="#F7F4EE"/><path d="M538 103L553.0 97L568 103Z" fill="#B66A4C"/><rect x="574" y="108" width="18" height="10" fill="#F7F4EE"/><path d="M572 108L583.0 102L594 108Z" fill="#B66A4C"/><rect x="628" y="104" width="24" height="14" fill="#F7F4EE"/><path d="M626 104L640.0 98L654 104Z" fill="#B66A4C"/><rect x="660" y="107" width="20" height="11" fill="#F7F4EE"/><path d="M658 107L670.0 101L682 107Z" fill="#B66A4C"/><rect x="690" y="105" width="26" height="13" fill="#F7F4EE"/><path d="M688 105L703.0 99L718 105Z" fill="#B66A4C"/><g fill="#3E8A43"><circle cx="10" cy="116" r="8"/><circle cx="29" cy="115" r="12"/><circle cx="48" cy="118" r="7"/><circle cx="67" cy="112" r="11"/><circle cx="86" cy="118" r="9"/><circle cx="105" cy="114" r="7"/><circle cx="124" cy="114" r="8"/><circle cx="143" cy="118" r="7"/><circle cx="162" cy="115" r="10"/><circle cx="181" cy="118" r="8"/><circle cx="200" cy="118" r="11"/><circle cx="219" cy="115" r="7"/><circle cx="238" cy="112" r="11"/><circle cx="257" cy="118" r="8"/><circle cx="276" cy="113" r="12"/><circle cx="295" cy="114" r="7"/><circle cx="314" cy="114" r="11"/><circle cx="333" cy="115" r="7"/><circle cx="352" cy="117" r="7"/><circle cx="371" cy="114" r="13"/><circle cx="390" cy="117" r="9"/><circle cx="409" cy="115" r="8"/><circle cx="428" cy="114" r="7"/><circle cx="447" cy="114" r="9"/><circle cx="466" cy="114" r="13"/><circle cx="735" cy="113" r="8"/><circle cx="756" cy="118" r="11"/><circle cx="777" cy="114" r="12"/><circle cx="798" cy="117" r="9"/><circle cx="819" cy="118" r="11"/><circle cx="840" cy="113" r="7"/><circle cx="861" cy="114" r="7"/><circle cx="882" cy="114" r="8"/><circle cx="903" cy="115" r="12"/><circle cx="924" cy="114" r="10"/><circle cx="945" cy="112" r="9"/><circle cx="966" cy="115" r="11"/><circle cx="987" cy="115" r="9"/><circle cx="1008" cy="116" r="8"/><circle cx="1029" cy="112" r="8"/><circle cx="1050" cy="113" r="13"/><circle cx="1071" cy="117" r="7"/><circle cx="1092" cy="114" r="9"/><circle cx="1113" cy="114" r="10"/><circle cx="1134" cy="116" r="12"/><circle cx="1155" cy="115" r="9"/><circle cx="1176" cy="114" r="7"/><circle cx="1197" cy="118" r="11"/></g><path d="M0 132C160 120 300 128 470 124C640 120 760 130 940 122C1060 117 1140 120 1200 118V170H0Z" fill="#4C9748"/><path d="M0 150C260 122 560 158 860 136C1010 126 1120 128 1200 122V170H0Z" fill="#7AC943"/><path d="M0 162C260 136 560 170 860 148C1010 138 1120 140 1200 134V170H0Z" fill="#0F3768"/></svg>`;
+const heroi = (titulo, texto, pilares) => `<section class="heroi"><div class="heroi-txt"><h1>${titulo}</h1><p>${texto}</p></div>${PAISAGEM}<nav class="pilares" aria-label="O que você encontra aqui"><div class="pilares-in">${pilares.map(([h, ic, t]) => `<a class="pilar" href="${h}">${icone(ic)}<span>${t}</span></a>`).join('')}</div></nav></section>`;
 const icone = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const mesAno = d => { const [,m,a] = d.split('/'); return `${MESES[+m-1]}/${a}`; };
@@ -333,10 +369,8 @@ function montarMenu(){
 
 function inicioSemCamara(){
   $c.innerHTML = `
-    <section class="heroi">
-      <h1>Acompanhe as contas da Prefeitura e da Câmara Municipal de ${esc(D.cidadeNome)}</h1>
-      <p>Receitas e despesas, só com dados oficiais do Tesouro Nacional.</p>
-    </section>
+    ${heroi(`Acompanhe as contas da Prefeitura e da Câmara Municipal de ${esc(D.cidadeNome)}`, 'Receitas e despesas, só com dados oficiais do Tesouro Nacional.',
+      [['#contas', 'doc', 'Consulte dados<br>da gestão pública'], ['#cidade', 'lupa', 'Conheça e fiscalize<br>a vida da nossa cidade']])}
     <div class="aviso-camara"><b>Sem dados dos vereadores por enquanto.</b><br>${esc(D.semCamara)}</div>
     <nav class="blocos" aria-label="Atalhos">
       ${D.fin ? `<a class="bloco largo contas" href="#contas"><div class="ic">${icone('r')}</div><div><b>Contas da Prefeitura e da Câmara</b><span>quanto entrou, quanto saiu e para onde foi o dinheiro</span></div></a>` : ''}
@@ -350,10 +384,8 @@ function inicio(){
   const validas = D.votacoes.filter(x => !x.conflito).length;
   const nLugares = new Set(D.props.flatMap(p => p.lugares || [])).size;
   $c.innerHTML = `
-    <section class="heroi">
-      <h1>Acompanhe o trabalho dos vereadores e as contas da Prefeitura e da Câmara Municipal</h1>
-      <p>Propostas, votos, presença, receitas e despesas, só com dados oficiais. Escolha por onde começar.</p>
-    </section>
+    ${heroi('Acompanhe o trabalho dos vereadores e as contas da Prefeitura e da Câmara Municipal', 'Propostas, votos, presença, receitas e despesas, só com dados oficiais. Escolha por onde começar.',
+      [['#vereadores', 'grupo', 'Acompanhe o trabalho<br>dos nossos representantes'], ['#contas', 'doc', 'Consulte dados<br>da gestão pública'], ['#lugares', 'lupa', 'Fiscalize e participe<br>da vida da nossa cidade']])}
     <nav class="blocos" aria-label="Atalhos">
       ${D.fin ? `<a class="bloco largo contas" href="#contas"><div class="ic">${icone('r')}</div><div><b>Contas da Prefeitura e da Câmara</b><span>quanto entrou, quanto saiu e para onde foi o dinheiro</span></div></a>` : ''}
       <a class="bloco" href="#vereadores"><div class="ic">${icone('v')}</div><div><b>Vereadores</b><span>${D.vereadores.length} pessoas, ${D.props.length} propostas</span></div></a>
@@ -391,8 +423,8 @@ function gastoView(slug){
     <div class="item"><div class="meta">Gasto de janeiro a ${esc(det.ate)} de ${det.ano} (despesa liquidada)</div>
       <p style="margin:4px 0"><b class="grande">${reais(A.total)}</b></p></div>
     <h3>Em que o dinheiro foi gasto</h3>
-    ${lista(A.tipos, camara ? 'var(--amarelo)' : 'var(--azul)')}
-    ${!camara && A.setores.length > 1 ? `<h3>Por setor</h3>${lista(A.setores, 'var(--amarelo)')}` : ''}
+    ${lista(A.tipos, camara ? 'var(--destaque)' : 'var(--azul)')}
+    ${!camara && A.setores.length > 1 ? `<h3>Por setor</h3>${lista(A.setores, 'var(--destaque)')}` : ''}
     ${camara ? difCamara(A, det) : ''}
     <div class="caixa">${camara ? 'Inclui o subsídio dos vereadores e o salário dos servidores da Câmara. ' : ''}Estes valores vêm do relatório contábil mensal que o município envia ao Tesouro Nacional, sem os repasses entre órgãos do próprio município.</div>
     <p class="meta">Fonte oficial: <a href="${esc(det.fonte)}" rel="noopener" target="_blank">Matriz de Saldos Contábeis de ${esc(det.ate)}/${det.ano} (Siconfi)</a>.</p>
@@ -478,7 +510,7 @@ function contasView(){
     ${det ? '<p class="meta">Toque numa área para ver em que o dinheiro foi gasto.</p>' : ''}
     <div class="item">${m.funcoes.filter(f => f.liquidado).map(f => {
       const temDet = det && det.areas[f.funcao];
-      const corpo = `<div class="area-topo"><span>${esc(NOMES_AREA[f.funcao] || f.funcao)}</span><b>${reais(f.liquidado)}${temDet ? ' <span class="seta" aria-hidden="true">›</span>' : ''}</b></div>${barraValor(f.liquidado, maxF, f.funcao === 'Legislativa' ? 'var(--amarelo)' : 'var(--azul)')}`;
+      const corpo = `<div class="area-topo"><span>${esc(NOMES_AREA[f.funcao] || f.funcao)}</span><b>${reais(f.liquidado)}${temDet ? ' <span class="seta" aria-hidden="true">›</span>' : ''}</b></div>${barraValor(f.liquidado, maxF, f.funcao === 'Legislativa' ? 'var(--destaque)' : 'var(--azul)')}`;
       return temDet ? `<a class="area area-link${f.funcao === 'Legislativa' ? ' destaque' : ''}" href="#gasto-${slugArea(f.funcao)}">${corpo}</a>` : `<div class="area${f.funcao === 'Legislativa' ? ' destaque' : ''}">${corpo}</div>`;
     }).join('')}
     </div>
@@ -491,13 +523,13 @@ function contasView(){
     <div class="item">
       <div class="meta">Gastos da Câmara em ${m.ano} (área Legislativa)</div>
       <p style="margin:4px 0"><b class="grande">${reais(leg.liquidado)}</b> já gastos de ${reais(leg.dotacao)} autorizados para o ano. Reservados (empenhados): ${reais(leg.empenhado)}.</p>
-      ${barraValor(leg.liquidado, leg.dotacao, 'var(--amarelo)')}
+      ${barraValor(leg.liquidado, leg.dotacao, 'var(--destaque)')}
       ${det && det.poderes.camara ? `<a class="ver-detalhe" href="#gasto-camara">Ver em que a Câmara gastou →</a>` : ''}
       ${legAnt.liquidado ? `<p class="meta" style="margin-top:8px">Em ${ant.ano} inteiro, a Câmara gastou ${reais(legAnt.liquidado)} (${esc(ant.tipo || 'balanço')}).</p>` : ''}
     </div>
     ${cp ? `<div class="item"><div class="meta">Gasto da Câmara com pessoal (12 meses até ${cp.semestre === 1 ? 'junho' : 'dezembro'} de ${cp.ano})</div>
       <p style="margin:4px 0"><b class="grande">${reais(cp.pessoal_12m)}</b>, o que equivale a ${String(cp.pessoal_pct).replace('.', ',')}% da receita corrente líquida do município. O limite legal para a Câmara é ${cp.limite_pct}%.</p>
-      ${barraValor(cp.pessoal_pct, cp.limite_pct, 'var(--amarelo)')}</div>` : ''}
+      ${barraValor(cp.pessoal_pct, cp.limite_pct, 'var(--destaque)')}</div>` : ''}
 
     ${ant ? `<h3>${ant.ano} completo</h3><p class="intro">Do ${esc(ant.tipo || 'balanço anual')} de ${ant.ano}, o documento definitivo do ano.</p>
     <table class="tabela"><tbody>
