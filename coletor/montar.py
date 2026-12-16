@@ -152,7 +152,8 @@ if indices and not any(c["ibge"] == CFG["ibge"] for c in indices["cidades"]):
 arq_saude = f"{raiz}/saude.json"
 saude = json.load(open(arq_saude, encoding="utf-8")) if os.path.exists(arq_saude) else None
 arte = os.path.join(os.path.dirname(__file__), "arte", CFG["slug"])  # ilustração da abertura, se a cidade tiver
-dados = {"abertura": os.path.isdir(arte), "saude": saude, "indices": indices, "ibge": CFG["ibge"], "semCamara": CFG.get("sem_camara"), "cidades": menu, "slug": CFG["slug"], "cidadeNome": CFG["nome"], "cidadeIntro": CFG["intro"], "guia": CFG.get("guia"), "repo": repo, "atualizado": coletado.strftime("%d/%m/%Y às %H:%M"), "site": SITE,
+atraso = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(d["coletado_em"])).days
+dados = {"camaraAtraso": atraso if atraso >= 2 and not CFG.get("sem_camara") else 0, "abertura": os.path.isdir(arte), "saude": saude, "indices": indices, "ibge": CFG["ibge"], "semCamara": CFG.get("sem_camara"), "cidades": menu, "slug": CFG["slug"], "cidadeNome": CFG["nome"], "cidadeIntro": CFG["intro"], "guia": CFG.get("guia"), "repo": repo, "atualizado": coletado.strftime("%d/%m/%Y às %H:%M"), "site": SITE,
          "vereadores": vereadores, "props": props, "votacoes": votacoes, "totalAtas": len(atas), "fin": financas, "pag": pagamentos, "cidade": cidade,
          "lugares": lugares_saida, "repetidos": repetidos,
          "grupos": [{"id": k, "nome": GRUPOS[k], "explica": EXPLICA[k]} for k in GRUPOS]}

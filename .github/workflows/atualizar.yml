@@ -31,15 +31,12 @@ jobs:
       - name: Instalar leitor de PDF e OCR
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-por
 
-      - name: Coletar dados na Câmara
+      - name: Coletar e conferir os dados da Câmara (se falhar, mantém a última coleta boa e segue)
         if: github.event_name != 'push'
+        continue-on-error: true
         run: |
           mkdir -p novo
           python3 coletor/coletar.py novo/data.json
-
-      - name: Conferir a coleta (se vier estranha, para aqui e não publica)
-        if: github.event_name != 'push'
-        run: |
           python3 coletor/verificar.py dados/data.json novo/data.json
           mv novo/data.json dados/data.json
 
