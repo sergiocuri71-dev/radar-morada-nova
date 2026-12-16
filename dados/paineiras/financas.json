@@ -1,5 +1,5 @@
 {
- "coletado_em": "2026-12-15T02:47:37+00:00",
+ "coletado_em": "2026-12-16T18:07:19+00:00",
  "municipio": {
   "atual": {
    "ano": 2026,
@@ -143,12 +143,12 @@
       ]
      },
      "Administração": {
-      "total": 3116350.42,
-      "pago_tesouro": 7721364.64,
+      "total": 3118619.28,
+      "pago_tesouro": 7726475.57,
       "setores": [
        {
         "nome": "Administração geral",
-        "valor": 2297533.48
+        "valor": 2299802.34
        },
        {
         "nome": "Previdência especial",
@@ -174,11 +174,11 @@
        },
        {
         "nome": "Consultoria",
-        "valor": 340848.0
+        "valor": 340000.0
        },
        {
         "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
-        "valor": 281157.66
+        "valor": 282063.13
        },
        {
         "nome": "Indenizações e restituições",
@@ -222,7 +222,7 @@
        },
        {
         "nome": "Contribuições (a consórcios públicos)",
-        "valor": 10907.12
+        "valor": 12270.51
        },
        {
         "nome": "Equipamentos e material permanente",
@@ -238,7 +238,7 @@
        },
        {
         "nome": "Passagens e transporte",
-        "valor": 2554.72
+        "valor": 3402.72
        }
       ]
      },
@@ -280,15 +280,15 @@
      },
      "Assistência Social": {
       "total": 1129087.93,
-      "pago_tesouro": 1120189.55,
+      "pago_tesouro": 1125491.01,
       "setores": [
        {
         "nome": "Serviços socioassistenciais",
-        "valor": 409246.65
+        "valor": 406750.65
        },
        {
         "nome": "Assistência ao portador de deficiência",
-        "valor": 385766.29
+        "valor": 388262.29
        },
        {
         "nome": "Administração geral",
@@ -367,12 +367,12 @@
       ]
      },
      "Saúde": {
-      "total": 9430770.44,
-      "pago_tesouro": 9177386.78,
+      "total": 9355651.6,
+      "pago_tesouro": 9214355.87,
       "setores": [
        {
         "nome": "Atenção básica",
-        "valor": 6498588.11
+        "valor": 6423469.27
        },
        {
         "nome": "Assistência hospitalar e ambulatorial",
@@ -413,12 +413,12 @@
         "valor": 1497171.7
        },
        {
-        "nome": "A classificar",
-        "valor": 909736.38
-       },
-       {
         "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
         "valor": 847334.1
+       },
+       {
+        "nome": "A classificar",
+        "valor": 834736.38
        },
        {
         "nome": "Equipamentos e material permanente",
@@ -434,7 +434,7 @@
        },
        {
         "nome": "Auxílio financeiro a pessoas físicas",
-        "valor": 104951.72
+        "valor": 104832.88
        },
        {
         "nome": "Contribuições (repasse ao Estado)",
@@ -468,7 +468,7 @@
      },
      "Educação": {
       "total": 5788546.23,
-      "pago_tesouro": 5950935.99,
+      "pago_tesouro": 5979861.07,
       "setores": [
        {
         "nome": "Educação infantil",
@@ -595,12 +595,12 @@
       ]
      },
      "Urbanismo": {
-      "total": 2064408.03,
-      "pago_tesouro": 2031940.04,
+      "total": 2064482.94,
+      "pago_tesouro": 2031958.65,
       "setores": [
        {
         "nome": "Administração geral",
-        "valor": 1617389.94
+        "valor": 1617464.85
        },
        {
         "nome": "Serviços urbanos",
@@ -626,7 +626,7 @@
        },
        {
         "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
-        "valor": 180306.0
+        "valor": 180380.91
        },
        {
         "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
@@ -832,7 +832,7 @@
      },
      "Encargos Especiais": {
       "total": 578334.45,
-      "pago_tesouro": 537936.28,
+      "pago_tesouro": 578334.45,
       "setores": [
        {
         "nome": "Outros encargos especiais",
@@ -965,8 +965,8 @@
     },
     "poderes": {
      "prefeitura": {
-      "total": 26773607.5,
-      "pago_tesouro": 30571252.64,
+      "total": 26700832.43,
+      "pago_tesouro": 30687975.98,
       "tipos": [
        {
         "nome": "Salários e subsídios (servidores e agentes políticos)",
@@ -974,7 +974,7 @@
        },
        {
         "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
-        "valor": 5511854.08
+        "valor": 5512834.46
        },
        {
         "nome": "Contratos temporários (pessoal)",
@@ -994,7 +994,7 @@
        },
        {
         "nome": "A classificar",
-        "valor": 909736.38
+        "valor": 834736.38
        },
        {
         "nome": "Aposentadorias e reformas",
@@ -1006,7 +1006,7 @@
        },
        {
         "nome": "Consultoria",
-        "valor": 420848.0
+        "valor": 420000.0
        },
        {
         "nome": "Impostos e taxas pagos",
@@ -1034,7 +1034,7 @@
        },
        {
         "nome": "Auxílio financeiro a pessoas físicas",
-        "valor": 207233.01
+        "valor": 207114.17
        },
        {
         "nome": "Sentenças judiciais",
@@ -1070,7 +1070,7 @@
        },
        {
         "nome": "Contribuições (a consórcios públicos)",
-        "valor": 10907.12
+        "valor": 12270.51
        },
        {
         "nome": "Contribuições (a entidades sem fins lucrativos)",
@@ -1082,7 +1082,7 @@
        },
        {
         "nome": "Passagens e transporte",
-        "valor": 2554.72
+        "valor": 3402.72
        }
       ]
      },
