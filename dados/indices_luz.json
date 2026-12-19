@@ -1,0 +1,241 @@
+{
+ "grupo": "luz",
+ "titulo": "cidades: Luz e as vizinhas",
+ "ifdm_edicao": "IFDM 2025",
+ "ifdm_ano_base": "2023",
+ "fonte_ifdm": "https://portal.firjan.com.br/data/files/17/42/40/34/0EFA6910734FAA69D8284EA8/Rankings-IFDM-ano-base-2023.xlsx",
+ "fonte_idhm": "https://www.ipeadata.gov.br (Atlas do Desenvolvimento Humano)",
+ "cidades": [
+  {
+   "nome": "Arcos",
+   "ibge": "3104205",
+   "idhm_serie": {
+    "1991": 0.478,
+    "2000": 0.669,
+    "2010": 0.749
+   },
+   "idhm": 0.749,
+   "idhm_pos_mg": 42,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.717,
+   "idhm_educacao": 0.671,
+   "idhm_longevidade": 0.874,
+   "ifdm": 0.7743,
+   "ifdm_educacao": 0.7591,
+   "ifdm_saude": 0.6249,
+   "ifdm_renda": 0.9388,
+   "ifdm_pos_mg": 36,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Bambuí",
+   "ibge": "3105103",
+   "idhm_serie": {
+    "1991": 0.498,
+    "2000": 0.645,
+    "2010": 0.741
+   },
+   "idhm": 0.741,
+   "idhm_pos_mg": 54,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.735,
+   "idhm_educacao": 0.636,
+   "idhm_longevidade": 0.87,
+   "ifdm": 0.7418,
+   "ifdm_educacao": 0.7534,
+   "ifdm_saude": 0.7359,
+   "ifdm_renda": 0.7362,
+   "ifdm_pos_mg": 84,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Bom Despacho",
+   "ibge": "3107406",
+   "idhm_serie": {
+    "1991": 0.492,
+    "2000": 0.665,
+    "2010": 0.75
+   },
+   "idhm": 0.75,
+   "idhm_pos_mg": 41,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.742,
+   "idhm_educacao": 0.661,
+   "idhm_longevidade": 0.861,
+   "ifdm": 0.7709,
+   "ifdm_educacao": 0.7614,
+   "ifdm_saude": 0.709,
+   "ifdm_renda": 0.8423,
+   "ifdm_pos_mg": 40,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Córrego Danta",
+   "ibge": "3119807",
+   "idhm_serie": {
+    "1991": 0.424,
+    "2000": 0.596,
+    "2010": 0.692
+   },
+   "idhm": 0.692,
+   "idhm_pos_mg": 272,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.683,
+   "idhm_educacao": 0.575,
+   "idhm_longevidade": 0.844,
+   "ifdm": 0.6931,
+   "ifdm_educacao": 0.6168,
+   "ifdm_saude": 0.6268,
+   "ifdm_renda": 0.8358,
+   "ifdm_pos_mg": 186,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Dores do Indaiá",
+   "ibge": "3123205",
+   "idhm_serie": {
+    "1991": 0.518,
+    "2000": 0.603,
+    "2010": 0.719
+   },
+   "idhm": 0.719,
+   "idhm_pos_mg": 133,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.71,
+   "idhm_educacao": 0.623,
+   "idhm_longevidade": 0.84,
+   "ifdm": 0.6947,
+   "ifdm_educacao": 0.6885,
+   "ifdm_saude": 0.7296,
+   "ifdm_renda": 0.666,
+   "ifdm_pos_mg": 181,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Estrela do Indaiá",
+   "ibge": "3124708",
+   "idhm_serie": {
+    "1991": 0.472,
+    "2000": 0.543,
+    "2010": 0.676
+   },
+   "idhm": 0.676,
+   "idhm_pos_mg": 379,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.679,
+   "idhm_educacao": 0.521,
+   "idhm_longevidade": 0.875,
+   "ifdm": 0.681,
+   "ifdm_educacao": 0.7387,
+   "ifdm_saude": 0.7087,
+   "ifdm_renda": 0.5955,
+   "ifdm_pos_mg": 227,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Iguatama",
+   "ibge": "3130309",
+   "idhm_serie": {
+    "1991": 0.453,
+    "2000": 0.639,
+    "2010": 0.707
+   },
+   "idhm": 0.707,
+   "idhm_pos_mg": 188,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.695,
+   "idhm_educacao": 0.616,
+   "idhm_longevidade": 0.825,
+   "ifdm": 0.634,
+   "ifdm_educacao": 0.5045,
+   "ifdm_saude": 0.6604,
+   "ifdm_renda": 0.737,
+   "ifdm_pos_mg": 384,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Japaraíba",
+   "ibge": "3135308",
+   "idhm_serie": {
+    "1991": 0.386,
+    "2000": 0.644,
+    "2010": 0.721
+   },
+   "idhm": 0.721,
+   "idhm_pos_mg": 124,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.677,
+   "idhm_educacao": 0.656,
+   "idhm_longevidade": 0.844,
+   "ifdm": 0.6806,
+   "ifdm_educacao": 0.7129,
+   "ifdm_saude": 0.5877,
+   "ifdm_renda": 0.7411,
+   "ifdm_pos_mg": 231,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Lagoa da Prata",
+   "ibge": "3137205",
+   "idhm_serie": {
+    "1991": 0.479,
+    "2000": 0.623,
+    "2010": 0.732
+   },
+   "idhm": 0.732,
+   "idhm_pos_mg": 75,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.72,
+   "idhm_educacao": 0.655,
+   "idhm_longevidade": 0.832,
+   "ifdm": 0.7257,
+   "ifdm_educacao": 0.7168,
+   "ifdm_saude": 0.594,
+   "ifdm_renda": 0.8663,
+   "ifdm_pos_mg": 117,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Luz",
+   "ibge": "3138807",
+   "idhm_serie": {
+    "1991": 0.511,
+    "2000": 0.662,
+    "2010": 0.724
+   },
+   "idhm": 0.724,
+   "idhm_pos_mg": 107,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.723,
+   "idhm_educacao": 0.63,
+   "idhm_longevidade": 0.833,
+   "ifdm": 0.6994,
+   "ifdm_educacao": 0.7668,
+   "ifdm_saude": 0.5482,
+   "ifdm_renda": 0.7833,
+   "ifdm_pos_mg": 175,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Moema",
+   "ibge": "3142403",
+   "idhm_serie": {
+    "1991": 0.516,
+    "2000": 0.645,
+    "2010": 0.721
+   },
+   "idhm": 0.721,
+   "idhm_pos_mg": 124,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.703,
+   "idhm_educacao": 0.629,
+   "idhm_longevidade": 0.848,
+   "ifdm": 0.6356,
+   "ifdm_educacao": 0.6617,
+   "ifdm_saude": 0.6746,
+   "ifdm_renda": 0.5705,
+   "ifdm_pos_mg": 375,
+   "ifdm_total_mg": 853
+  }
+ ]
+}

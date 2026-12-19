@@ -98,7 +98,7 @@ for x in d["votacoes"]:
         "resultado": x.get("resultado"), "totais": x["totais"],
         "ementa": pedido_por_id.get(x["id"]) or resumo(x.get("ementa") or "") if x["link"] == "proposicao" else re.sub(r'\s+', ' ', re.sub(r'["“”]', '', x.get("ementa") or "")).strip(),
         "votos": [{"v": y["vereador"], "voto": y["voto"]} for y in x["votos"]],
-        "url": f"{SITE}/{'Proposicao' if x['link']=='proposicao' else 'Projeto'}/{x['id']}",
+        "url": x.get("url") or f"{SITE}/{'Proposicao' if x['link']=='proposicao' else 'Projeto'}/{x['id']}",
         "repeticoes": 1,
     })
     vistos[chave] = votacoes[-1]
@@ -121,7 +121,7 @@ for x in votacoes:
     ausentes = set().union(*[a["ausentes"].keys() for a in do_dia])
     m = re.match(r"\D+?\s*(\d+)/(\d+)", x["titulo"])
     problemas = []
-    if m and not re.search(r"\b0*" + m.group(1) + r"\s*/\s*" + m.group(2), texto):
+    if m and texto.strip() and not re.search(r"\b0*" + m.group(1) + r"\s*/\s*" + m.group(2), texto):
         problemas.append("a ata desta reunião não cita esta proposta")
     votou_ausente = [nome_por_id.get(y["v"], "") for y in x["votos"] if y["voto"] not in ("ausente",) and nome_por_id.get(y["v"]) in ausentes]
     if votou_ausente:
@@ -153,7 +153,7 @@ arq_saude = f"{raiz}/saude.json"
 saude = json.load(open(arq_saude, encoding="utf-8")) if os.path.exists(arq_saude) else None
 arte = os.path.join(os.path.dirname(__file__), "arte", CFG["slug"])  # ilustração da abertura, se a cidade tiver
 atraso = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(d["coletado_em"])).days
-dados = {"camaraAtraso": atraso if atraso >= 2 and not CFG.get("sem_camara") else 0, "abertura": os.path.isdir(arte), "saude": saude, "indices": indices, "ibge": CFG["ibge"], "semCamara": CFG.get("sem_camara"), "cidades": menu, "slug": CFG["slug"], "cidadeNome": CFG["nome"], "cidadeIntro": CFG["intro"], "guia": CFG.get("guia"), "repo": repo, "atualizado": coletado.strftime("%d/%m/%Y às %H:%M"), "site": SITE,
+dados = {"presencaLista": CFG.get("coletor") == "sapl", "camaraAtraso": atraso if atraso >= 2 and not CFG.get("sem_camara") else 0, "abertura": os.path.isdir(arte), "saude": saude, "indices": indices, "ibge": CFG["ibge"], "semCamara": CFG.get("sem_camara"), "cidades": menu, "slug": CFG["slug"], "cidadeNome": CFG["nome"], "cidadeIntro": CFG["intro"], "guia": CFG.get("guia"), "repo": repo, "atualizado": coletado.strftime("%d/%m/%Y às %H:%M"), "site": SITE,
          "vereadores": vereadores, "props": props, "votacoes": votacoes, "totalAtas": len(atas), "fin": financas, "pag": pagamentos, "cidade": cidade,
          "lugares": lugares_saida, "repetidos": repetidos,
          "grupos": [{"id": k, "nome": GRUPOS[k], "explica": EXPLICA[k]} for k in GRUPOS]}

@@ -66,6 +66,17 @@ CIDADES = {
         "tilapia": False,
         "grupo": "brumadinho",
     },
+    "luz": {
+        "nome": "Luz",
+        "ibge": "3138807",
+        "camara": "https://sapl.luz.mg.leg.br",
+        "coletor": "sapl",
+        "desde": 2025,
+        "intro": "Município do Centro-Oeste de Minas Gerais, no vale do rio São Francisco.",
+        "tilapia": False,
+        "grupo": "luz",
+        "vereadores": 9, "min_vereadores": 9, "min_props": 20, "min_projetos": 5,
+    },
 }
 PADRAO = "morada-nova-de-minas"
 # grupos de comparação (índices de desenvolvimento): código IBGE -> nome
@@ -74,6 +85,10 @@ GRUPOS = {
         "3143500": "Morada Nova de Minas", "3169356": "Três Marias", "3100203": "Abaeté", "3125705": "Felixlândia",
         "3107000": "Biquinhas", "3146404": "Paineiras", "3161700": "São Gonçalo do Abaeté", "3152006": "Pompéu",
         "3115607": "Cedro do Abaeté", "3153707": "Quartel Geral"}},
+    "luz": {"titulo": "cidades: Luz e as vizinhas", "cidades": {
+        "3138807": "Luz", "3104205": "Arcos", "3105103": "Bambuí", "3107406": "Bom Despacho", "3119807": "Córrego Danta",
+        "3123205": "Dores do Indaiá", "3124708": "Estrela do Indaiá", "3130309": "Iguatama", "3135308": "Japaraíba",
+        "3137205": "Lagoa da Prata", "3142403": "Moema"}},
     "brumadinho": {"titulo": "cidades: Brumadinho e as vizinhas (sem a capital)", "cidades": {
         "3109006": "Brumadinho", "3106408": "Belo Vale", "3108107": "Bonfim", "3129806": "Ibirité", "3130101": "Igarapé",
         "3131901": "Itabirito", "3133709": "Itatiaiuçu", "3140159": "Mário Campos", "3142304": "Moeda", "3144805": "Nova Lima",
@@ -81,7 +96,7 @@ GRUPOS = {
 }
 # ordem e selo no menu de cidades
 MENU = [("morada-nova-de-minas", "completo"), ("abaete", "sem votos nominais"), ("tres-marias", "completo"),
-        ("paineiras", "sem votos nominais"), ("biquinhas", "só contas"), ("brumadinho", "só contas")]
+        ("paineiras", "sem votos nominais"), ("biquinhas", "só contas"), ("brumadinho", "só contas"), ("luz", "completo")]
 
 def slug():
     return os.environ.get("CIDADE") or PADRAO
