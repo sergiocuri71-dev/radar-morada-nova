@@ -66,7 +66,7 @@ jobs:
 
       - name: Outras cidades (Abaeté, Três Marias, Paineiras, Biquinhas, Brumadinho e Luz) — se falhar, não atrapalha Morada Nova
         continue-on-error: true
-        timeout-minutes: 40
+        timeout-minutes: 70   # se estourar, as cidades que faltam saem do site; por isso a folga
         env:
           COLETAR: ${{ github.event_name != 'push' }}
         run: |
