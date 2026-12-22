@@ -1,5 +1,5 @@
 {
- "coletado_em": "2026-12-21T15:43:20+00:00",
+ "coletado_em": "2026-12-22T14:19:51+00:00",
  "ano": 2026,
  "fonte": "https://publico.memory.com.br/openknowledge",
  "prefeitura": {
@@ -6262,7 +6262,7 @@
  "camara": {
   "areas": {
    "Câmara": {
-    "pago": 1999924.18,
+    "pago": 2170632.43,
     "por_mes": {
      "1": 130266.59,
      "2": 154322.57,
@@ -6275,44 +6275,44 @@
      "9": 168330.82,
      "10": 168902.99,
      "11": 189570.24,
-     "12": 20655.24
+     "12": 191363.49
     },
     "recebedores": [
      {
       "nome": "Folha de pagamento (salários e subsídios, em bloco)",
       "pf": false,
-      "valor": 1110061.14,
-      "n": 80
+      "valor": 1163604.9,
+      "n": 84
      },
      {
       "nome": "Advogado(a) (sociedade individual)",
       "pf": true,
-      "valor": 142175.0,
-      "n": 22
+      "valor": 151100.0,
+      "n": 23
      },
      {
       "nome": "INSTITUTO NACIONAL DO SEGURO SOCIAL -INSS",
       "pf": false,
-      "valor": 112419.88,
-      "n": 11
+      "valor": 134865.48,
+      "n": 13
      },
      {
       "nome": "SYSSOLUTION",
       "pf": false,
-      "valor": 103993.35,
-      "n": 9
+      "valor": 127980.05,
+      "n": 11
      },
      {
       "nome": "PUBLICUS CONTABILIDADE E SISTEMAS S/C LTDA",
       "pf": false,
-      "valor": 100093.8,
-      "n": 11
+      "valor": 108434.95,
+      "n": 12
      },
      {
       "nome": "INSTITUTO MUNICIPAL DE PREVIDENCIA E ASSISTENCIA SOCIAL - IM",
       "pf": false,
-      "valor": 96525.23,
-      "n": 22
+      "valor": 100681.55,
+      "n": 23
      },
      {
       "nome": "LIDER SOM - A CASA DA MÚSICA",
@@ -6321,28 +6321,34 @@
       "n": 3
      },
      {
-      "nome": "Microempreendedor(a) individual (serviços)",
-      "pf": true,
-      "valor": 27453.46,
-      "n": 27
-     },
-     {
       "nome": "Servidor(a) (acerto ou indenização)",
       "pf": true,
-      "valor": 27344.79,
-      "n": 27
+      "valor": 30006.29,
+      "n": 30
      },
      {
       "nome": "MEMORY PROJETOS E DESENVOLVIMENTO DE SISTEMAS LTDA.",
       "pf": false,
-      "valor": 26065.11,
-      "n": 11
+      "valor": 28488.12,
+      "n": 12
+     },
+     {
+      "nome": "Microempreendedor(a) individual (serviços)",
+      "pf": true,
+      "valor": 27698.31,
+      "n": 29
      },
      {
       "nome": "CEMIG DISTRIBUIÇÃO S/A",
       "pf": false,
-      "valor": 21297.01,
-      "n": 11
+      "valor": 24172.36,
+      "n": 12
+     },
+     {
+      "nome": "WLS DISTRIBUIDORA LTDA",
+      "pf": false,
+      "valor": 22246.96,
+      "n": 7
      },
      {
       "nome": "FUNDO DE ASSIST. SAUDE SERV. PUBLICOS MUNIC. MORADA NOVA-FAS",
@@ -6357,27 +6363,21 @@
       "n": 11
      },
      {
-      "nome": "WLS DISTRIBUIDORA LTDA",
-      "pf": false,
-      "valor": 18529.1,
-      "n": 6
-     },
-     {
       "nome": "Microempreendedor(a) individual (móveis e equipamentos)",
       "pf": true,
       "valor": 17933.0,
       "n": 2
      }
     ],
-    "outros": 97054.87,
-    "n_outros": 22,
+    "outros": 134442.02,
+    "n_outros": 25,
     "compras": [
      {
       "n": "19/2026",
       "data": "19/01/2026",
       "quem": "SYSSOLUTION",
       "valor": 138000.0,
-      "pago": 103993.35,
+      "pago": 127980.05,
       "desc": "VALOR REFERE-SE A PREST. SERV. E LOCAÇÃO DE LICENCIAMENTO, NÃO VITALÍCIO, DO DIREITO DE USO DE SISTEMA DE GESTÃO LEGISLATIVA, APOIO PARLAMENTAR, HOSPEDAGEM DE PORTAL WEB E MÓDULOS DE CONTROLE E VOTAÇÃO DAS SESSÕES LEGISLATIVAS, NO EXERCÍCIO DE 2026.",
       "acao": "MANUT. ATIVIDADES SECRETARIA DA CÂMARA",
       "lic": "PREGÃO ELETRONICO 2025/1",
@@ -6418,6 +6418,14 @@
        [
         "10/11/2026",
         11993.35
+       ],
+       [
+        "02/12/2026",
+        11993.35
+       ],
+       [
+        "16/12/2026",
+        11993.35
        ]
       ],
       "pagamentos_resto": null
@@ -6439,8 +6447,8 @@
       "n": "17/2026",
       "data": "12/01/2026",
       "quem": "PUBLICUS CONTABILIDADE E SISTEMAS S/C LTDA",
-      "valor": 104000.0,
-      "pago": 100093.8,
+      "valor": 108434.95,
+      "pago": 108434.95,
       "desc": "VALOR QUE SE EMPENHA REFERE-SE A SERVIÇOS PRESTADOS EM ASSESSORIA E CONSULTORIA CONTÁBIL À CÂMARA MUNICIPAL DE MORADA NOVA DE MINAS, NO EXERCÍCIO DE 2026.",
       "acao": "MANUT. ATIVIDADES SECRETARIA DA CÂMARA",
       "lic": "Inexigibilidade 2025/2",
@@ -6489,6 +6497,10 @@
        [
         "24/11/2026",
         16682.3
+       ],
+       [
+        "14/12/2026",
+        8341.15
        ]
       ],
       "pagamentos_resto": null
@@ -6498,7 +6510,7 @@
       "data": "17/01/2026",
       "quem": "MEMORY PROJETOS E DESENVOLVIMENTO DE SISTEMAS LTDA.",
       "valor": 71307.55,
-      "pago": 26065.11,
+      "pago": 28488.12,
       "desc": "VALOR REFERE-SE A LOCAÇÃO DE SOFTWARES DE SISTEMA DE CONTABILIDADE, COMPRAS, LICITAÇÃO, RECURSOS HUMANOS E OUTROS À CÂMARA MUNICIPAL DE MORADA NOVA DE MINAS, PARA O EXERCICIO DE 2026.",
       "acao": "MANUT. ATIVIDADES SECRETARIA DA CÂMARA",
       "lic": "ADESÃO PREGÃO ELETRONICO 2025/1",
@@ -6546,6 +6558,10 @@
        ],
        [
         "24/11/2026",
+        2423.01
+       ],
+       [
+        "04/12/2026",
         2423.01
        ]
       ],
@@ -6628,11 +6644,24 @@
       "pagamentos_resto": null
      },
      {
+      "n": "196/2026",
+      "data": "17/12/2026",
+      "quem": "ANTECH ANTENAS E TECNOLOGIA EM GERAL LTDA",
+      "valor": 31080.0,
+      "pago": 0.0,
+      "desc": "VALOR QUE SE EMPENHA REFERE-SE À AQUISIÇÃO DE EQUIPAMENTOS DE INFORMATICA, REFENTE AO CONTRATO Nº 22/2026, PREGÃO ELETRÔNICO 01/2026, PROCESSO LICITATÓRIO 003/2026.",
+      "acao": "AQUISIÇÃO VEÍCULO, MÓVEIS E EQUIPAMENTOS",
+      "lic": "PREGÃO ELETRONICO 2026/1",
+      "unidade": "Corpo Legislativo",
+      "pagamentos": [],
+      "pagamentos_resto": null
+     },
+     {
       "n": "1/2026",
       "data": "02/01/2026",
       "quem": "CEMIG DISTRIBUIÇÃO S/A",
       "valor": 30000.0,
-      "pago": 21297.01,
+      "pago": 24172.36,
       "desc": "VALOR REFERE-SE A SERVIÇOS PRESTADOS EM FORNECIMENTO DE ENERGIA ELETRICA PARA USO NAS DEPEDÊNCIAS DO LEGISLATIVO MUNICIPAL NO EXERCÍCIO 2026",
       "acao": "MANUT. ATIVIDADES SECRETARIA DA CÂMARA",
       "lic": "Não se Aplica",
@@ -6681,8 +6710,25 @@
        [
         "24/11/2026",
         2139.86
+       ],
+       [
+        "17/12/2026",
+        2875.35
        ]
       ],
+      "pagamentos_resto": null
+     },
+     {
+      "n": "198/2026",
+      "data": "17/12/2026",
+      "quem": "UFFICIO MOVEIS",
+      "valor": 17591.0,
+      "pago": 0.0,
+      "desc": "VALOR QUE SE EMPENHA REFERE-SE À AQUISIÇÃO DE MOBILIÁRIOS (CADEIRAS E LONGARINAS), REFENTE AO CONTRATO Nº 24/2026, PREGÃO ELETRÔNICO 01/2026, PROCESSO LICITATÓRIO 003/2026.",
+      "acao": "AQUISIÇÃO VEÍCULO, MÓVEIS E EQUIPAMENTOS",
+      "lic": "PREGÃO ELETRONICO 2026/1",
+      "unidade": "Corpo Legislativo",
+      "pagamentos": [],
       "pagamentos_resto": null
      },
      {
@@ -6690,7 +6736,7 @@
       "data": "12/01/2026",
       "quem": "CENTERMÍDIA PUBLICAÇÕES LTDA",
       "valor": 15972.0,
-      "pago": 6240.2,
+      "pago": 6919.4,
       "desc": "VALOR REFERE-SE A SERVIÇOS PRESTADOS DE PUBLICAÇÃO DE ATOS DO LEGISLATIVO EM JORNAIS DE GRANDE CIRCULAÇÃO E NO DOE/MG, NO EXERCÍO DE 2026.",
       "acao": "MANUT. ATIVIDADES SECRETARIA DA CÂMARA",
       "lic": "Dispensa 2026/1",
@@ -6731,6 +6777,10 @@
        [
         "27/11/2026",
         636.8
+       ],
+       [
+        "07/12/2026",
+        679.2
        ]
       ],
       "pagamentos_resto": null
@@ -6758,7 +6808,7 @@
       "data": "12/02/2026",
       "quem": "VANDERLUCIO RESTAURANTE E PIZZARIA LTDA-ME",
       "valor": 12475.0,
-      "pago": 2627.49,
+      "pago": 11627.49,
       "desc": "VALOR QUE SE EMPENHA REFERE-SE À AQUISIÇÃO DE REFEIÇÃO SELF-SERVICE PARA ATENDER A DEMANDA DO LEGISLATIVO DO MUNICÍPIO DE MORADA NOVA DE MINAS-MG",
       "acao": "MANUT. ATIVIDADES SECRETARIA DA CÂMARA",
       "lic": "Dispensa 2026/5",
@@ -6771,57 +6821,18 @@
        [
         "07/10/2026",
         2346.05
+       ],
+       [
+        "07/12/2026",
+        9000.0
        ]
       ],
-      "pagamentos_resto": null
-     },
-     {
-      "n": "90/2026",
-      "data": "29/05/2026",
-      "quem": "BR SUPER",
-      "valor": 12000.0,
-      "pago": 1579.5,
-      "desc": "VALOR QUE SE EMPENHA REFERE-SE À CONTRATAÇÃO DE PESSOA JURÍDICA PARA PRESTAÇÃO DE SERVIÇOS DE INFORMÁTICA (MANUTENÇÃO COMPUTADORES, IMPRESSORAS, INTERNET E TELEFONIA FIXA).",
-      "acao": "MANUT. ATIVIDADES SECRETARIA DA CÂMARA",
-      "lic": "Dispensa 2026/17",
-      "unidade": "Corpo Legislativo",
-      "pagamentos": [
-       [
-        "08/06/2026",
-        749.5
-       ],
-       [
-        "13/07/2026",
-        110.0
-       ],
-       [
-        "09/09/2026",
-        600.0
-       ],
-       [
-        "07/10/2026",
-        120.0
-       ]
-      ],
-      "pagamentos_resto": null
-     },
-     {
-      "n": "146/2026",
-      "data": "23/09/2026",
-      "quem": "REGULARIZE ENGENHARIA",
-      "valor": 12000.0,
-      "pago": 0.0,
-      "desc": "VALOR QUE SE EMPENHA REFERE-SE À CONTRATAÇÃO DE EMPRESA OU PROFISSIONAL ESPECIALIZADO PARA ELABORAÇÃO DE PROJETO DE REQUALIFICAÇÃO E DESIGN DE INTERIORES DO ANTIGO PLENÁRIO DA CÂMARA MUNICIPAL DE MORADA NOVA DE MINAS/MG",
-      "acao": "MANUT. ATIVIDADES SECRETARIA DA CÂMARA",
-      "lic": "Dispensa 2026/29",
-      "unidade": "Corpo Legislativo",
-      "pagamentos": [],
       "pagamentos_resto": null
      }
     ]
    }
   },
-  "ultima": "2026-12-04",
+  "ultima": "2026-12-17",
   "portal": "https://ilai.memory.com.br/#/entidades/login/9BP6DY/2/"
  }
 }

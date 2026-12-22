@@ -128,6 +128,36 @@
 "camara:2026:22026194": {
 "pf": "Servidor(a) (acerto ou indenização)"
 },
+"camara:2026:22026195": {
+"pf": "Servidor(a) (acerto ou indenização)"
+},
+"camara:2026:22026196": {
+"acao": "AQUISIÇÃO VEÍCULO, MÓVEIS E EQUIPAMENTOS",
+"desc": "VALOR QUE SE EMPENHA REFERE-SE À AQUISIÇÃO DE EQUIPAMENTOS DE INFORMATICA, REFENTE AO CONTRATO Nº 22/2026, PREGÃO ELETRÔNICO 01/2026, PROCESSO LICITATÓRIO 003/2026.",
+"lic": "PREGÃO ELETRONICO 2026/1",
+"tipo": "Equipamentos de Processamento de Dados"
+},
+"camara:2026:22026197": {
+"pf": "Microempreendedor(a) individual (móveis e equipamentos)"
+},
+"camara:2026:22026198": {
+"acao": "AQUISIÇÃO VEÍCULO, MÓVEIS E EQUIPAMENTOS",
+"desc": "VALOR QUE SE EMPENHA REFERE-SE À AQUISIÇÃO DE MOBILIÁRIOS (CADEIRAS E LONGARINAS), REFENTE AO CONTRATO Nº 24/2026, PREGÃO ELETRÔNICO 01/2026, PROCESSO LICITATÓRIO 003/2026.",
+"lic": "PREGÃO ELETRONICO 2026/1",
+"tipo": "Mobiliário em Geral"
+},
+"camara:2026:22026199": {
+"pf": "Servidor(a) (acerto ou indenização)"
+},
+"camara:2026:22026210": {
+"pf": "Servidor(a) (acerto ou indenização)"
+},
+"camara:2026:22026211": {
+"pf": "Servidor(a) (acerto ou indenização)"
+},
+"camara:2026:22026212": {
+"pf": "Servidor(a) (acerto ou indenização)"
+},
 "camara:2026:2202628": {
 "pf": "Produtor(a) rural (alimentos)"
 },
