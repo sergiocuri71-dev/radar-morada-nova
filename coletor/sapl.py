@@ -26,12 +26,18 @@ def get(caminho):
             time.sleep(5 * (i + 1))
 
 def todos(caminho):
-    sep = "&" if "?" in caminho else "?"
+    # o=id é obrigatório: sem ordem fixa, o SAPL repete e perde registros entre uma página e outra
+    # (foi assim que presenças sumiram e viraram faltas que não existiram)
+    sep = ("&" if "?" in caminho else "?") + "o=id&"
     itens, pg = [], 1
     while True:
         d = get(f"{caminho}{sep}page_size=100&page={pg}")
         itens += d.get("results", [])
-        if not (d.get("pagination") or {}).get("next_page"):
+        pag = d.get("pagination") or {}
+        if not pag.get("next_page"):
+            unicos = {x["id"] for x in itens}
+            if len(unicos) != len(itens) or len(itens) != pag.get("total_entries", len(itens)):
+                raise SystemExit(f"leitura incompleta de {caminho}: {len(unicos)} registros de {pag.get('total_entries')}")
             return itens
         pg += 1
 
@@ -50,6 +56,10 @@ PROPOSICOES = {"IND": "INDICAÇÃO", "MOC": "MOÇÃO", "REQ": "REQUERIMENTO"}
 PROJETOS = {"PLC": "Projeto de Lei Complementar", "PR": "Projeto de Resolução", "PLO": "Projeto de Lei",
             "PDL": "Projeto de Decreto Legislativo", "PELOM": "Proposta de Emenda à Lei Orgânica",
             "PLLM": "Projeto de Lei", "PLCLM": "Projeto de Lei Complementar"}
+# cada Câmara cadastra as próprias siglas e tipos de sessão no SAPL: as diferenças ficam em cidades.py
+PROPOSICOES.update(C.get("sapl_proposicoes", {}))
+PROJETOS.update(C.get("sapl_projetos", {}))
+SESSOES = C.get("sapl_sessoes", (3, 4))  # ordinária e extraordinária
 VOTO = {"Sim": "favor", "Não": "contra", "Abstenção": "abstencao", "Não Votou": "naoVotou"}
 
 def main(saida, saida_aus=None):
@@ -85,13 +95,22 @@ def main(saida, saida_aus=None):
             return f"Prefeito {titulo_cap(a.get('nome') or '')}".strip()
         return re.sub(r"\s+-\s+[A-Z]+$", "", titulo_cap(a.get("nome") or ""))
 
+    por_apelido = {limpa(a["nome"]).lower(): por_id[a["object_id"]]["nome"] for a in autores.values()
+                   if a.get("tipo") == 2 and a.get("object_id") in por_id}
+    def nomes_autor(aid):
+        """Autoria conjunta cadastrada como um autor só ("Fulano, Beltrana e Sicrano"): conta para cada um."""
+        partes = [limpa(p).lower() for p in re.split(r",|\s+e\s+", (autores.get(aid) or {}).get("nome") or "", flags=re.I)]
+        if len(partes) > 1 and all(p in por_apelido for p in partes):
+            return [por_apelido[p] for p in partes]
+        return [nome_autor(aid)]
+
     # ---------- matérias ----------
     tipos = {t["id"]: t for t in todos("/materia/tipomaterialegislativa/")}
     resultados = {t["id"]: t for t in todos("/sessao/tiporesultadovotacao/")}
     registros = todos("/sessao/registrovotacao/")
     resultado_materia = {}
     for r in sorted(registros, key=lambda r: r["data_hora"]):
-        resultado_materia[r["materia"]] = resultados.get(r["tipo_resultado_votacao"], {}).get("nome", "")
+        resultado_materia[r["materia"]] = re.sub(r"\s*-\s*(Presidente não vota.*|ART\. 42 RI)$", "", resultados.get(r["tipo_resultado_votacao"], {}).get("nome", ""), flags=re.I).strip()
     props, projs, materias = [], [], {}
     for ano in range(DESDE, datetime.date.today().year + 1):
         for m in todos(f"/materia/materialegislativa/?ano={ano}"):
@@ -102,7 +121,7 @@ def main(saida, saida_aus=None):
         autorias.setdefault(a["materia"], []).append(a)
     for mid, (m, t) in materias.items():
         aut = sorted(autorias.get(mid, []), key=lambda a: not a["primeiro_autor"])
-        nomes = [nome_autor(a["autor"]) for a in aut]
+        nomes = [n for a in aut for n in nomes_autor(a["autor"])]
         data = br(m["data_apresentacao"] or f"{m['ano']}-01-01")
         ementa = limpa(m["ementa"])
         url = f"{SITE}/materia/{mid}"
@@ -117,6 +136,36 @@ def main(saida, saida_aus=None):
                           "ano": str(m["ano"]), "autoria": nomes[0] if nomes else "", "coautores": nomes[1:],
                           "assunto": ementa, "situacao": situ, "url": url})
     # ---------- votações com voto de cada vereador ----------
+    def resultado(r):
+        nome = resultados.get(r["tipo_resultado_votacao"], {}).get("nome", "")
+        return re.sub(r"\s*-\s*(Presidente não vota.*|ART\. 42 RI)$", "", nome, flags=re.I).strip()
+    # quem presidia a Câmara em cada data (só onde a Câmara informa que o presidente não vota)
+    presidentes = []
+    if C.get("sapl_presidente_nao_vota"):
+        mesas = {m["id"]: m for m in todos("/parlamentares/mesadiretora/")}
+        cargos = {c["id"]: c for c in todos("/parlamentares/cargomesa/")}
+        sessoes_leg = {x["id"]: x for x in todos("/parlamentares/sessaolegislativa/")}
+        for x in todos("/parlamentares/composicaomesa/"):
+            if limpa(cargos.get(x["cargo"], {}).get("descricao")).lower() != "presidente":
+                continue
+            mesa = mesas.get(x["mesa_diretora"], {})
+            sl = sessoes_leg.get(mesa.get("sessao_legislativa"), {})
+            ini, fim = mesa.get("data_inicio") or sl.get("data_inicio"), mesa.get("data_fim") or sl.get("data_fim")
+            if ini and fim:
+                presidentes.append((ini, fim, x["parlamentar"]))
+    def presidia(pid, dia):
+        return any(i <= dia <= f and p == pid for i, f, p in presidentes)
+    presencas = {}
+    for p in todos("/sessao/sessaoplenariapresenca/"):
+        presencas.setdefault(p["sessao_plenaria"], set()).add(p["parlamentar"])
+    def tipo_voto(v, r, dia, sid):
+        k = VOTO.get(v["voto"], "naoVotou")
+        nome = resultados.get(r["tipo_resultado_votacao"], {}).get("nome", "")
+        if k == "naoVotou" and "presidente não vota" in nome.lower() and presidia(v["parlamentar"], dia):
+            return "naoExigido"
+        if k == "naoVotou" and C.get("sapl_presidente_nao_vota") and sid in presencas and v["parlamentar"] not in presencas[sid]:
+            return "ausente"  # fora da lista de presença e sem voto
+        return k
     votos_por_reg = {}
     for v in todos("/sessao/votoparlamentar/"):
         votos_por_reg.setdefault(v["votacao"], []).append(v)
@@ -133,7 +182,8 @@ def main(saida, saida_aus=None):
         m, t = materias[r["materia"]]
         item = ordens.get(r["ordem"]) or expedientes.get(r["expediente"]) or {}
         s = sessoes.get(item.get("sessao_plenaria"), {})
-        votos = [{"vereador": str(v["parlamentar"]), "voto": VOTO.get(v["voto"], "naoVotou")} for v in vs if v["parlamentar"] in por_id]
+        dia = s.get("data_inicio") if C.get("sapl_data_da_sessao") and s.get("data_inicio") else r["data_hora"][:10]
+        votos = [{"vereador": str(v["parlamentar"]), "voto": tipo_voto(v, r, dia, item.get("sessao_plenaria"))} for v in vs if v["parlamentar"] in por_id]
         tot = {"favor": 0, "contra": 0, "abstencao": 0, "impedido": 0, "naoExigido": 0, "naoVotou": 0, "ausente": 0}
         for v in votos:
             tot[v["voto"]] += 1
@@ -142,18 +192,18 @@ def main(saida, saida_aus=None):
         votacoes.append({"id": r["materia"], "link": "proposicao" if sigla in PROPOSICOES else "projeto",
                          "titulo": f"{nome_tipo} {m['numero']}/{m['ano']}", "ementa": limpa(m["ementa"]),
                          "sessao": tipos_sessao.get(s.get("tipo"), "").replace("Sessão ", ""),
-                         "data": br(r["data_hora"][:10]), "turno": None,
-                         "resultado": resultados.get(r["tipo_resultado_votacao"], {}).get("nome", ""),
+                         "data": br(dia), "turno": None,
+                         "resultado": resultado(r),
                          "observacao": limpa(r.get("observacao")) or None, "secreta": False,
                          "totais": tot, "votos": votos, "url": f"{SITE}/materia/{r['materia']}"})
     # ---------- presença oficial de cada sessão ----------
-    presencas = {}
-    for p in todos("/sessao/sessaoplenariapresenca/"):
-        presencas.setdefault(p["sessao_plenaria"], set()).add(p["parlamentar"])
     justificadas = {(j["sessao_plenaria"], j["parlamentar"]) for j in todos("/sessao/justificativaausencia/")}
+    justificadas |= set(C.get("sapl_justificadas_em_ata", ()))
     reunioes, contagem = [], {v["id"]: [0, 0] for v in vereadores}
     for sid, s in sorted(sessoes.items(), key=lambda kv: kv[1]["data_inicio"]):
-        if s["tipo"] not in (3, 4) or not s.get("finalizada") or sid not in presencas:
+        # algumas Câmaras não marcam a sessão como encerrada: nelas vale a sessão de dia anterior
+        encerrada = s.get("finalizada") or (C.get("sapl_encerra_por_data") and s["data_inicio"] < datetime.date.today().isoformat())
+        if s["tipo"] not in SESSOES or not encerrada or sid not in presencas:
             continue  # só ordinárias e extraordinárias já encerradas e com presença registrada
         dia = s["data_inicio"]
         no_cargo = [v for v in vereadores if v["_inicio"] <= dia <= v["_fim"]]

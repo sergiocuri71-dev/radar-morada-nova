@@ -38,7 +38,8 @@ for p in d["proposicoes"]:
         "grupo": classificar_proposicao(p["tipo"], pedido(p.get("texto_completo") or p.get("texto") or "", 3000)),
         "id": p["id"], "tipo": p["tipo"].strip().capitalize().replace("Indicação", "Indicação"),
         "numero": p["numero"], "ano": p["ano"], "data": p["data"], "autor": p["autoria"],
-        "autores": autores(p.get("texto_completo") or "", lista_nomes, p["autoria"]),
+        "autores": ([n for n in [p["autoria"]] + p["coautores"] if n in nomes] or [p["autoria"]]) if CFG.get("sapl_conta_coautores")
+                   else autores(p.get("texto_completo") or "", lista_nomes, p["autoria"]),
         "dest": (p.get("destinatario") or "").strip(), "pedido": resumo(p.get("texto_completo") or p.get("texto")),
         "url": p.get("url") or f"{SITE}/Proposicao/{p['id']}",
     })
@@ -123,9 +124,10 @@ for x in votacoes:
     problemas = []
     if m and texto.strip() and not re.search(r"\b0*" + m.group(1) + r"\s*/\s*" + m.group(2), texto):
         problemas.append("a ata desta reunião não cita esta proposta")
+    fonte_aus = "a lista de presença" if CFG.get("coletor") == "sapl" else "a ata"
     votou_ausente = [nome_por_id.get(y["v"], "") for y in x["votos"] if y["voto"] not in ("ausente",) and nome_por_id.get(y["v"]) in ausentes]
     if votou_ausente:
-        problemas.append("a ata registra como ausente quem aparece votando: " + ", ".join(votou_ausente))
+        problemas.append(fonte_aus + " registra como ausente quem aparece votando: " + ", ".join(votou_ausente))
     if m and int(m.group(2)) < 2025:
         problemas.insert(0, f"o projeto é de {m.group(2)}, da legislatura anterior, mas a votação aparece com data de {x['data']} e com os votos dos vereadores atuais, vários dos quais não eram vereadores em {m.group(2)}")
     if problemas:

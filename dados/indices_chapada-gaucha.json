@@ -1,0 +1,157 @@
+{
+ "grupo": "chapada-gaucha",
+ "titulo": "cidades: Chapada Gaúcha e as vizinhas de Minas",
+ "ifdm_edicao": "IFDM 2025",
+ "ifdm_ano_base": "2023",
+ "fonte_ifdm": "https://portal.firjan.com.br/data/files/17/42/40/34/0EFA6910734FAA69D8284EA8/Rankings-IFDM-ano-base-2023.xlsx",
+ "fonte_idhm": "https://www.ipeadata.gov.br (Atlas do Desenvolvimento Humano)",
+ "cidades": [
+  {
+   "nome": "Arinos",
+   "ibge": "3104502",
+   "idhm_serie": {
+    "1991": 0.349,
+    "2000": 0.514,
+    "2010": 0.656
+   },
+   "idhm": 0.656,
+   "idhm_pos_mg": 508,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.607,
+   "idhm_educacao": 0.57,
+   "idhm_longevidade": 0.815,
+   "ifdm": 0.6959,
+   "ifdm_educacao": 0.7383,
+   "ifdm_saude": 0.6612,
+   "ifdm_renda": 0.6882,
+   "ifdm_pos_mg": 179,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Chapada Gaúcha",
+   "ibge": "3116159",
+   "idhm_serie": {
+    "1991": 0.208,
+    "2000": 0.484,
+    "2010": 0.635
+   },
+   "idhm": 0.635,
+   "idhm_pos_mg": 623,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.573,
+   "idhm_educacao": 0.546,
+   "idhm_longevidade": 0.82,
+   "ifdm": 0.5375,
+   "ifdm_educacao": 0.6557,
+   "ifdm_saude": 0.4467,
+   "ifdm_renda": 0.5102,
+   "ifdm_pos_mg": 722,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Formoso",
+   "ibge": "3126208",
+   "idhm_serie": {
+    "1991": 0.333,
+    "2000": 0.503,
+    "2010": 0.64
+   },
+   "idhm": 0.64,
+   "idhm_pos_mg": 595,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.616,
+   "idhm_educacao": 0.51,
+   "idhm_longevidade": 0.834,
+   "ifdm": 0.5729,
+   "ifdm_educacao": 0.5708,
+   "ifdm_saude": 0.6519,
+   "ifdm_renda": 0.496,
+   "ifdm_pos_mg": 610,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Januária",
+   "ibge": "3135209",
+   "idhm_serie": {
+    "1991": 0.391,
+    "2000": 0.541,
+    "2010": 0.658
+   },
+   "idhm": 0.658,
+   "idhm_pos_mg": 496,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.611,
+   "idhm_educacao": 0.568,
+   "idhm_longevidade": 0.82,
+   "ifdm": 0.5221,
+   "ifdm_educacao": 0.6337,
+   "ifdm_saude": 0.4077,
+   "ifdm_renda": 0.5248,
+   "ifdm_pos_mg": 755,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Pintópolis",
+   "ibge": "3150570",
+   "idhm_serie": {
+    "1991": 0.207,
+    "2000": 0.451,
+    "2010": 0.594
+   },
+   "idhm": 0.594,
+   "idhm_pos_mg": 791,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.56,
+   "idhm_educacao": 0.469,
+   "idhm_longevidade": 0.799,
+   "ifdm": 0.5105,
+   "ifdm_educacao": 0.6276,
+   "ifdm_saude": 0.5184,
+   "ifdm_renda": 0.3854,
+   "ifdm_pos_mg": 777,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "São Francisco",
+   "ibge": "3161106",
+   "idhm_serie": {
+    "1991": 0.342,
+    "2000": 0.485,
+    "2010": 0.638
+   },
+   "idhm": 0.638,
+   "idhm_pos_mg": 605,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.595,
+   "idhm_educacao": 0.542,
+   "idhm_longevidade": 0.804,
+   "ifdm": 0.5387,
+   "ifdm_educacao": 0.5714,
+   "ifdm_saude": 0.6281,
+   "ifdm_renda": 0.4165,
+   "ifdm_pos_mg": 717,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Urucuia",
+   "ibge": "3170529",
+   "idhm_serie": {
+    "1991": 0.263,
+    "2000": 0.459,
+    "2010": 0.619
+   },
+   "idhm": 0.619,
+   "idhm_pos_mg": 719,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.559,
+   "idhm_educacao": 0.543,
+   "idhm_longevidade": 0.781,
+   "ifdm": 0.5304,
+   "ifdm_educacao": 0.6221,
+   "ifdm_saude": 0.5923,
+   "ifdm_renda": 0.3767,
+   "ifdm_pos_mg": 735,
+   "ifdm_total_mg": 853
+  }
+ ]
+}

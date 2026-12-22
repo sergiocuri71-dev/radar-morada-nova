@@ -75,7 +75,30 @@ CIDADES = {
         "intro": "Município do Centro-Oeste de Minas Gerais, no vale do rio São Francisco.",
         "tilapia": False,
         "grupo": "luz",
+        "sapl_data_da_sessao": True,  # o voto costuma ser digitado no dia seguinte: vale a data da sessão
         "vereadores": 9, "min_vereadores": 9, "min_props": 20, "min_projetos": 5,
+    },
+    "chapada-gaucha": {
+        "nome": "Chapada Gaúcha",
+        "ibge": "3116159",
+        "camara": "https://sapl.chapadagaucha.mg.leg.br",
+        "coletor": "sapl",
+        "desde": 2025,
+        "intro": "Município do Norte de Minas Gerais.",
+        "tilapia": False,
+        "grupo": "chapada-gaucha",
+        "vereadores": 9, "min_vereadores": 9, "min_props": 20, "min_projetos": 5,
+        # cadastro próprio desta Câmara no SAPL
+        "sapl_proposicoes": {"INDIC": "INDICAÇÃO", "MOÇÃO": "MOÇÃO", "REQUE": "REQUERIMENTO"},
+        "sapl_projetos": {"PLORD": "Projeto de Lei", "PLCOM": "Projeto de Lei Complementar", "PRERS": "Projeto de Resolução",
+                          "PDLEG": "Projeto de Decreto Legislativo"},
+        "sapl_sessoes": (1, 2),
+        "sapl_encerra_por_data": True,
+        "sapl_presidente_nao_vota": True,
+        "sapl_conta_coautores": True,  # proposta assinada por vários conta para cada um
+        "sapl_data_da_sessao": True,  # votos são digitados dias depois: vale a data da sessão
+        # justificativas lidas em plenário (conferidas na ata) que a Câmara não lançou no SAPL: (sessão, vereador)
+        "sapl_justificadas_em_ata": {(114, 4), (122, 17), (134, 7)},
     },
 }
 PADRAO = "morada-nova-de-minas"
@@ -89,6 +112,9 @@ GRUPOS = {
         "3138807": "Luz", "3104205": "Arcos", "3105103": "Bambuí", "3107406": "Bom Despacho", "3119807": "Córrego Danta",
         "3123205": "Dores do Indaiá", "3124708": "Estrela do Indaiá", "3130309": "Iguatama", "3135308": "Japaraíba",
         "3137205": "Lagoa da Prata", "3142403": "Moema"}},
+    "chapada-gaucha": {"titulo": "cidades: Chapada Gaúcha e as vizinhas de Minas", "cidades": {
+        "3116159": "Chapada Gaúcha", "3104502": "Arinos", "3126208": "Formoso", "3135209": "Januária",
+        "3150570": "Pintópolis", "3161106": "São Francisco", "3170529": "Urucuia"}},
     "brumadinho": {"titulo": "cidades: Brumadinho e as vizinhas (sem a capital)", "cidades": {
         "3109006": "Brumadinho", "3106408": "Belo Vale", "3108107": "Bonfim", "3129806": "Ibirité", "3130101": "Igarapé",
         "3131901": "Itabirito", "3133709": "Itatiaiuçu", "3140159": "Mário Campos", "3142304": "Moeda", "3144805": "Nova Lima",
@@ -96,7 +122,8 @@ GRUPOS = {
 }
 # ordem e selo no menu de cidades
 MENU = [("morada-nova-de-minas", "completo"), ("abaete", "sem votos nominais"), ("tres-marias", "completo"),
-        ("paineiras", "sem votos nominais"), ("biquinhas", "só contas"), ("brumadinho", "só contas"), ("luz", "completo")]
+        ("paineiras", "sem votos nominais"), ("biquinhas", "só contas"), ("brumadinho", "só contas"), ("luz", "completo"),
+        ("chapada-gaucha", "completo")]
 
 def slug():
     return os.environ.get("CIDADE") or PADRAO

@@ -1,0 +1,35 @@
+{
+ "coletado_em": "2026-12-22T23:02:38+00:00",
+ "numeros": {
+  "populacao_2022": 12355.0,
+  "area_km2": 3255.189,
+  "densidade": 3.8,
+  "fonte_censo": "https://apisidra.ibge.gov.br/values/t/4714/n6/3116159/v/93,6318,614/p/2022",
+  "populacao_estimada": 12992.0,
+  "ano_estimativa": "2026",
+  "fonte_estimativa": "https://apisidra.ibge.gov.br/values/t/6579/n6/3116159/v/9324/p/last",
+  "pib_mil_reais": 581137.0,
+  "ano_pib": "2023",
+  "fonte_pib": "https://apisidra.ibge.gov.br/values/t/5938/n6/3116159/v/37/p/last",
+  "distritos": [
+   {
+    "nome": "Chapada Gaúcha",
+    "populacao": 8882.0
+   },
+   {
+    "nome": "Serra das Araras",
+    "populacao": 2813.0
+   },
+   {
+    "nome": "Vila Bom Jesus de Minas",
+    "populacao": 264.0
+   },
+   {
+    "nome": "Vila Retiro Velho",
+    "populacao": 396.0
+   }
+  ],
+  "fonte_distritos": "https://apisidra.ibge.gov.br/values/t/9923/n10/in%20n6%203116159/v/93/p/2022"
+ },
+ "telefones": null
+}

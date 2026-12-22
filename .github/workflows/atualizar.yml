@@ -64,13 +64,13 @@ jobs:
       - name: Montar a página
         run: python3 coletor/montar.py dados _site/index.html
 
-      - name: Outras cidades (Abaeté, Três Marias, Paineiras, Biquinhas, Brumadinho e Luz) — se falhar, não atrapalha Morada Nova
+      - name: Outras cidades (Abaeté, Três Marias, Paineiras, Biquinhas, Brumadinho, Luz e Chapada Gaúcha) — se falhar, não atrapalha Morada Nova
         continue-on-error: true
         timeout-minutes: 70   # se estourar, as cidades que faltam saem do site; por isso a folga
         env:
           COLETAR: ${{ github.event_name != 'push' }}
         run: |
-          for c in abaete tres-marias paineiras biquinhas brumadinho luz; do
+          for c in abaete tres-marias paineiras biquinhas brumadinho luz chapada-gaucha; do
             export CIDADE=$c
             mkdir -p dados/$c novo/$c _site/$c
             TIPO="$(python3 -c "import sys; sys.path.insert(0,'coletor'); from cidades import C; print(C.get('coletor',''))")"
