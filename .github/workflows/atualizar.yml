@@ -64,13 +64,13 @@ jobs:
       - name: Montar a página
         run: python3 coletor/montar.py dados _site/index.html
 
-      - name: Outras cidades (Abaeté, Três Marias, Paineiras, Biquinhas, Brumadinho, Luz e Chapada Gaúcha) — se falhar, não atrapalha Morada Nova
+      - name: Outras cidades (Abaeté, Três Marias, Paineiras, Biquinhas, Brumadinho, Luz, Chapada Gaúcha e Mariana) — se falhar, não atrapalha Morada Nova
         continue-on-error: true
         timeout-minutes: 70   # se estourar, as cidades que faltam saem do site; por isso a folga
         env:
           COLETAR: ${{ github.event_name != 'push' }}
         run: |
-          for c in abaete tres-marias paineiras biquinhas brumadinho luz chapada-gaucha; do
+          for c in abaete tres-marias paineiras biquinhas brumadinho luz chapada-gaucha mariana; do
             export CIDADE=$c
             mkdir -p dados/$c novo/$c _site/$c
             TIPO="$(python3 -c "import sys; sys.path.insert(0,'coletor'); from cidades import C; print(C.get('coletor',''))")"
@@ -80,9 +80,10 @@ jobs:
                 COLETOR=coletor/coletar.py
                 [ "$TIPO" = "upfiles" ] && COLETOR=coletor/paineiras.py
                 [ "$TIPO" = "sapl" ] && COLETOR=coletor/sapl.py
+                [ "$TIPO" = "mariana" ] && COLETOR=coletor/mariana.py
                 if python3 $COLETOR novo/$c/data.json && python3 coletor/verificar.py dados/$c/data.json novo/$c/data.json; then
                   mv novo/$c/data.json dados/$c/data.json
-                  if [ -f novo/$c/ausencias.json ]; then mv novo/$c/ausencias.json dados/$c/ausencias.json; fi   # SAPL: presença oficial
+                  if [ -f novo/$c/ausencias.json ]; then mv novo/$c/ausencias.json dados/$c/ausencias.json; fi   # SAPL e Mariana: o próprio coletor grava a presença
                 else
                   echo "AVISO: coleta de $c suspeita ou incompleta; mantida a última versão boa"
                 fi
@@ -93,7 +94,7 @@ jobs:
             fi
             if [ -z "$SO_CONTAS" ]; then
               [ -f dados/$c/data.json ] || continue
-              if [ "$TIPO" != "sapl" ]; then
+              if [ "$TIPO" != "sapl" ] && [ "$TIPO" != "mariana" ]; then
                 python3 coletor/atas.py dados/$c/atas dados/$c/ausencias.json || echo "AVISO: atas de $c"
               fi
             fi
