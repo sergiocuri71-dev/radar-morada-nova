@@ -162,7 +162,7 @@
   .num span{font-size:.78rem;color:var(--suave);display:block;line-height:1.25}
   .sigla{display:inline-block;background:var(--destaque-claro);color:var(--destaque-texto);font-size:.75rem;font-weight:800;padding:1px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
   .voltar{display:inline-block;margin-bottom:10px;text-decoration:none;font-weight:600}
-  .fonte{font-size:.82rem;white-space:nowrap}
+  .fonte{font-size:.82rem;white-space:nowrap}.intro .fonte{white-space:normal}
   .tipos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
   .tipos button{border:1px solid var(--linha);background:var(--branco);border-radius:999px;padding:8px 13px;font-size:.88rem;color:var(--texto);cursor:pointer;font-family:inherit}
   .tipos button[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
@@ -170,7 +170,7 @@
   .item{background:var(--branco);border-radius:18px;padding:14px 16px;margin:10px 0}
   .item .meta{font-size:.85rem;color:var(--suave)}
   .item .meta b{color:var(--texto)}
-  .item p{margin:6px 0}
+  .item p{margin:6px 0;overflow-wrap:anywhere}
   .item-pauta summary{list-style:none;cursor:pointer;color:var(--texto);font-size:1rem;font-weight:400;margin-top:0}
   .item-pauta summary::-webkit-details-marker{display:none}
   .item-pauta .ler{display:inline-block;margin-top:4px;font-weight:700;font-size:.88rem;color:var(--azul);text-decoration:underline}
@@ -284,7 +284,17 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const porId = Object.fromEntries(D.vereadores.map(v => [v.id, v]));
 const dataNum = s => { const [d,m,a] = s.split('/'); return +a*10000 + +m*100 + +d; };
 const hoje = (() => { const [d] = D.atualizado.split(' '); return dataNum(d); })();
-const ordemData = (a,b) => dataNum(b.data) - dataNum(a.data) || b.numero - a.numero;
+// data futura: em geral é proposta já pautada; onde a data vem de um cadastro com erros (Mariana), é só data incerta
+const futura = p => dataNum(p.data) > hoje;
+const pautada = p => futura(p) && !D.votosDasAtas;
+const dataOrd = p => futura(p) && D.votosDasAtas ? p.ano * 10000 : dataNum(p.data);
+const ordemData = (a,b) => dataOrd(b) - dataOrd(a) || b.numero - a.numero;
+const dataIncerta = p => `data no cadastro da Câmara: ${esc(p.data)}`;
+// cidades com milhares de propostas: os textos ficam em arquivos à parte (textos-<n>.js) e só são baixados quando preciso
+const partesOk = {};
+window.__TEXTOS = (k, itens) => { partesOk[k] = true; for (const [id, pedido, url, integra] of itens) { const p = propPorId[id]; if (p){ p.pedido = pedido; p.busca = pedido; p.url = D.baseUrl + url; if (integra) p.integra = integra; } } };
+const baixarParte = k => partesOk[k] ? Promise.resolve() : new Promise((ok, erro) => { const s = document.createElement('script'); s.src = `textos-${k}.js?v=${encodeURIComponent(D.versao)}`; s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
+const partesDaRota = h => { if (!D.partes) return []; const ps = h.startsWith('vereador-') ? D.props.filter(p => p.autores.includes((porId[h.slice(9)] || {}).nome)) : h === 'lugares' || h.startsWith('lugar-') ? D.props : h === 'pauta' ? D.props.filter(pautada) : []; return [...new Set(ps.map(p => p.k))].filter(k => !partesOk[k]); };
 const fonte = (url, txt='ver na Câmara') => `<a class="fonte" href="${esc(url)}" rel="noopener" target="_blank">${txt} ↗</a>`;
 const nomeCurto = v => v.apelido && v.apelido.toUpperCase() !== v.nome.split(' ')[0].toUpperCase()
   ? `${esc(v.nome)} <span class="sub">(${esc(cap(v.apelido))})</span>` : esc(v.nome);
@@ -295,7 +305,7 @@ const apelido = v => v.apelido ? cap(v.apelido) : v.nome.split(' ')[0];
 const VOTO = {
   favor:['A favor','v-favor'], contra:['Contra','v-contra'], abstencao:['Abstenção','v-outro'],
   impedido:['Impedido','v-outro'], naoExigido:['Presidente, sem voto','v-outro'],
-  naoVotou:['Presente, sem registro de voto','v-outro'], ausente:['Ausente','v-outro']
+  presidiu:['Presidia a sessão','v-outro'], naoVotou:['Presente, sem registro de voto','v-outro'], ausente:['Ausente','v-outro']
 };
 const badge = voto => { const [t,c] = VOTO[voto] || [voto,'v-outro']; return `<span class="voto ${c}">${esc(t)}</span>`; };
 
@@ -341,7 +351,7 @@ function noticias(){
       <a href="#votacoes">Ver como cada um votou →</a></article>`;
   }
   const notas = [];
-  const futuras = D.props.filter(p => !p.projeto && dataNum(p.data) > hoje);
+  const futuras = D.props.filter(p => !p.projeto && pautada(p));
   if (futuras.length){
     const prox = esc(futuras.reduce((m, p) => dataNum(p.data) < dataNum(m) ? p.data : m, futuras[0].data));
     const n = futuras.filter(p => p.data === prox).length;
@@ -496,6 +506,8 @@ function contasView(){
   const maxF = Math.max(...m.funcoes.map(f => f.liquidado || 0));
   const periodo = `${m.meses.replace('–', ' a ')} de ${m.ano}`;
   const det = m.detalhe;
+  // algumas Câmaras lançam os próprios gastos em outras áreas do orçamento (ex.: Mariana, em Administração)
+  const foraLeg = det && det.poderes.camara && det.poderes.camara.total > 1.5 * (leg.liquidado || 0);
   $c.innerHTML = `
     <h2>Contas da Prefeitura e da Câmara</h2>
     <p class="intro">Quanto o município arrecadou e gastou, segundo os relatórios oficiais que a Prefeitura e a Câmara enviam ao Tesouro Nacional. Os números de ${m.ano} vão de ${periodo}: são do relatório bimestral mais recente e ainda podem ser revisados no balanço anual.</p>
@@ -521,20 +533,21 @@ function contasView(){
       return temDet ? `<a class="area area-link${f.funcao === 'Legislativa' ? ' destaque' : ''}" href="#gasto-${slugArea(f.funcao)}">${corpo}</a>` : `<div class="area${f.funcao === 'Legislativa' ? ' destaque' : ''}">${corpo}</div>`;
     }).join('')}
     </div>
-    ${pp ? `<div class="item"><div class="meta">Gasto da Prefeitura com pessoal (12 meses até ${pp.semestre === 1 ? 'junho' : 'dezembro'} de ${pp.ano})</div>
+    ${pp ? `<div class="item"><div class="meta">Gasto da Prefeitura com pessoal (12 meses até ${pp.ate || (pp.semestre === 1 ? 'junho' : 'dezembro')} de ${pp.ano})</div>
       <p style="margin:4px 0"><b class="grande">${String(pp.pessoal_pct).replace('.', ',')}%</b> da receita corrente líquida. O limite da Lei de Responsabilidade Fiscal é ${pp.limite_pct}%.</p>
       ${barraValor(pp.pessoal_pct, pp.limite_pct)}</div>` : ''}
 
     <h3>Câmara Municipal</h3>
     <div class="caixa">A Câmara não cobra impostos. Ela recebe da Prefeitura, todo mês, uma parte do orçamento (o chamado duodécimo) para pagar vereadores, servidores e as despesas da Casa.</div>
     <div class="item">
-      <div class="meta">Gastos da Câmara em ${m.ano} (área Legislativa)</div>
+      ${foraLeg ? `<div class="meta">Gastos da Câmara em ${m.ano} (todas as áreas)</div>
+      <p style="margin:4px 0"><b class="grande">${reais(det.poderes.camara.total)}</b> já gastos de janeiro a ${esc(det.ate)}. Só ${reais(leg.liquidado)} foram registrados na área Legislativa: a maior parte está lançada em Administração, por isso a área Legislativa aparece pequena na lista acima.</p>` : `<div class="meta">Gastos da Câmara em ${m.ano} (área Legislativa)</div>
       <p style="margin:4px 0"><b class="grande">${reais(leg.liquidado)}</b> já gastos de ${reais(leg.dotacao)} autorizados para o ano. Reservados (empenhados): ${reais(leg.empenhado)}.</p>
-      ${barraValor(leg.liquidado, leg.dotacao, 'var(--destaque)')}
+      ${barraValor(leg.liquidado, leg.dotacao, 'var(--destaque)')}`}
       ${det && det.poderes.camara ? `<a class="ver-detalhe" href="#gasto-camara">Ver em que a Câmara gastou →</a>` : ''}
       ${legAnt.liquidado ? `<p class="meta" style="margin-top:8px">Em ${ant.ano} inteiro, a Câmara gastou ${reais(legAnt.liquidado)} (${esc(ant.tipo || 'balanço')}).</p>` : ''}
     </div>
-    ${cp ? `<div class="item"><div class="meta">Gasto da Câmara com pessoal (12 meses até ${cp.semestre === 1 ? 'junho' : 'dezembro'} de ${cp.ano})</div>
+    ${cp ? `<div class="item"><div class="meta">Gasto da Câmara com pessoal (12 meses até ${cp.ate || (cp.semestre === 1 ? 'junho' : 'dezembro')} de ${cp.ano})</div>
       <p style="margin:4px 0"><b class="grande">${reais(cp.pessoal_12m)}</b>, o que equivale a ${String(cp.pessoal_pct).replace('.', ',')}% da receita corrente líquida do município. O limite legal para a Câmara é ${cp.limite_pct}%.</p>
       ${barraValor(cp.pessoal_pct, cp.limite_pct, 'var(--destaque)')}</div>` : ''}
 
@@ -555,7 +568,7 @@ function contasView(){
       <dt>Pago</dt><dd>O dinheiro saiu do caixa.</dd>
       <dt>Receita corrente líquida</dt><dd>A receita do município usada pela Lei de Responsabilidade Fiscal para calcular os limites de gasto com pessoal.</dd>
     </dl></div>
-    <p class="meta">Fontes oficiais: relatórios enviados pelo município ao Tesouro Nacional (Siconfi) — <a href="${esc(m.fonte)}" rel="noopener" target="_blank">execução do orçamento ${m.ano}</a>${ant ? `, <a href="${esc(ant.fonte)}" rel="noopener" target="_blank">${ant.ano}</a>` : ''}${cp ? `, <a href="${esc(cp.fonte)}" rel="noopener" target="_blank">pessoal da Câmara</a>` : ''}${pp ? `, <a href="${esc(pp.fonte)}" rel="noopener" target="_blank">pessoal da Prefeitura</a>` : ''}. Os links abrem os dados brutos. Os detalhes de cada gasto, como contratos e fornecedores, ficam nos portais de transparência da <a href="https://ilai.memory.com.br/#/entidades/login/9BP6DY/2/" rel="noopener" target="_blank">Câmara</a> e da <a href="https://www.moradanova.mg.gov.br/" rel="noopener" target="_blank">Prefeitura</a>.</p>`;
+    <p class="meta">Fontes oficiais: relatórios enviados pelo município ao Tesouro Nacional (Siconfi) — <a href="${esc(m.fonte)}" rel="noopener" target="_blank">execução do orçamento ${m.ano}</a>${ant ? `, <a href="${esc(ant.fonte)}" rel="noopener" target="_blank">${ant.ano}</a>` : ''}${cp ? `, <a href="${esc(cp.fonte)}" rel="noopener" target="_blank">pessoal da Câmara</a>` : ''}${pp ? `, <a href="${esc(pp.fonte)}" rel="noopener" target="_blank">pessoal da Prefeitura</a>` : ''}. Os links abrem os dados brutos. Os detalhes de cada gasto, como contratos e fornecedores, ficam ${D.slug !== 'morada-nova-de-minas' ? 'nos portais de transparência da Câmara e da Prefeitura' : `nos portais de transparência da <a href="https://ilai.memory.com.br/#/entidades/login/9BP6DY/2/" rel="noopener" target="_blank">Câmara</a> e da <a href="https://www.moradanova.mg.gov.br/" rel="noopener" target="_blank">Prefeitura</a>`}.</p>`;
 }
 
 const milhar = v => v == null ? '—' : Math.round(v).toLocaleString('pt-BR');
@@ -564,7 +577,7 @@ const lugarDoSlug = sl => Object.keys(D.lugares).find(k => slugLugar(k) === sl);
 const telLink = f => { const m = f.match(/(\(?\d{2}\)?\s?)?\d{4,5}-?\d{4}/); if (!m) return ''; let n = m[0].replace(/\D/g, ''); if (n.length <= 9) n = '37' + n; return `tel:+55${n}`; };
 
 function pautaView(){
-  const fut = D.props.filter(p => !p.projeto && dataNum(p.data) > hoje).sort((a,b) => dataNum(a.data) - dataNum(b.data) || a.tipo.localeCompare(b.tipo) || a.numero - b.numero);
+  const fut = D.props.filter(p => !p.projeto && pautada(p)).sort((a,b) => dataNum(a.data) - dataNum(b.data) || a.tipo.localeCompare(b.tipo) || a.numero - b.numero);
   const datas = [...new Set(fut.map(p => p.data))];
   $c.innerHTML = `
     <h2>Próximas reuniões da Câmara</h2>
@@ -701,7 +714,7 @@ function presencaView(){
     <table class="tabela"><thead><tr><th>Vereador</th>${temFicha ? (D.presencaLista ? '<th>Presença</th>' : '<th>Ficha oficial</th>') : ''}<th>${D.presencaLista ? 'Ausências' : 'Ausências nas atas'}</th><th>${D.presencaLista ? 'Sem justificativa registrada' : 'Sem justificativa na ata'}</th></tr></thead><tbody>
       ${vs.map(v => `<tr><td><a href="#vereador-${v.id}">${esc(apelido(v))}</a></td>${temFicha ? `<td class="n">${esc(v.presenca ?? '—')}%</td>` : ''}<td class="n">${v.ausencias.length}</td><td class="n">${v.ausencias.filter(a => !a.justificada).length}</td></tr>`).join('')}
     </tbody></table>
-    <div class="caixa">${D.presencaLista ? 'Só entram as sessões em que a Câmara registrou a lista de presença; as outras ficam de fora, sem contar como falta. Cada ausência tem o link da fonte na página do vereador. Ordem alfabética.' : 'Faltas justificadas ou abonadas podem ser o motivo de a ficha mostrar 100%. As atas são documentos escaneados, lidos por reconhecimento de texto, e podem ter erro: cada ausência tem o link para a ata na página do vereador. Ordem alfabética.'}</div>`;
+    <div class="caixa">${D.presencaLista ? 'Só entram as sessões em que a Câmara registrou a lista de presença; as outras ficam de fora, sem contar como falta. Cada ausência tem o link da fonte na página do vereador. Ordem alfabética.' : (temFicha ? 'Faltas justificadas ou abonadas podem ser o motivo de a ficha mostrar 100%. ' : '') + 'As atas são documentos escaneados, lidos por reconhecimento de texto, e podem ter erro: cada ausência tem o link para a ata na página do vereador. Ordem alfabética.'}</div>`;
 }
 
 function vereadoresView(){
@@ -761,20 +774,21 @@ function vereador(id){
     <h3>Como votou</h3>
     <p class="intro">${vts.length ? `A favor: <b>${cont('favor')}</b> · Contra: <b>${cont('contra')}</b> · Abstenção: <b>${cont('abstencao')}</b>${cont('naoExigido') ? ` · Como presidente, sem voto exigido: <b>${cont('naoExigido')}</b>` : ''}.` : ''}
       ${desdeVotos()}</p>
-    <div>${vts.sort((a,b)=>dataNum(b.x.data)-dataNum(a.x.data)).map(({x,voto}) => `
-      <div class="item">
+    ${D.votosDasAtas ? '<p class="intro">Contra e abstenção vêm do nome escrito na ata; a favor, da lista de presentes nas votações unânimes. <a href="#votacoes">Como os votos são lidos</a></p>' : ''}
+    <div id="votosV">${vts.sort((a,b)=>dataNum(b.x.data)-dataNum(a.x.data)).map(({x,voto}, i) => `
+      <div class="item"${D.partes && i >= 15 ? ' hidden' : ''}>
         <div class="meta"><b>${esc(x.titulo)}</b> · ${esc(x.data)}</div>
         <p>${esc(x.ementa)}</p>
-        <div>${badge(voto)} <span class="meta">Resultado: ${esc(x.resultado || 'não informado')}</span> · ${fonte(x.url)}</div>
-      </div>`).join('') || '<p class="vazio">Nenhuma votação nominal registrada.</p>'}</div>`;
+        <div>${badge(voto)} <span class="meta">Resultado: ${esc(x.resultado || 'não informado')}</span> · ${D.votosDasAtas ? fonte(x.url, 'ver a ata') : fonte(x.url)}</div>
+      </div>`).join('') + (D.partes && vts.length > 15 ? `<button class="mais" onclick="document.querySelectorAll('#votosV .item[hidden]').forEach(e => e.hidden = false); this.remove()">Mostrar todas (${vts.length - 15} restantes)</button>` : '') || '<p class="vazio">Nenhuma votação nominal registrada.</p>'}</div>`;
 
   const desenhar = () => {
     const q = busca.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
     const lista = ps.filter(p => (!filtroGrupo || p.grupo === filtroGrupo) &&
-      (!q || (p.pedido + ' ' + p.dest).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().includes(q)));
+      (!q || (p.pedido + ' ' + (p.dest || '')).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().includes(q)));
     document.getElementById('lista').innerHTML = (lista.slice(0, mostrar).map(p => `
       <div class="item">
-        <div class="meta"><span class="grupo g-${p.grupo}">${esc(GRUPO[p.grupo].nome)}</span> <b>${esc(p.tipo)} nº ${p.numero}/${p.ano}</b> · ${p.projeto ? 'apresentado em ' + esc(p.data) : dataNum(p.data) > hoje ? `<span class="pauta">pautada para ${esc(p.data)}</span>` : 'reunião de ' + esc(p.data)}${p.dest ? ' · para: ' + esc(p.dest) : ''}</div>
+        <div class="meta"><span class="grupo g-${p.grupo}">${esc(GRUPO[p.grupo].nome)}</span> <b>${esc(p.tipo)} nº ${p.numero}/${p.ano}</b> · ${futura(p) && D.votosDasAtas ? dataIncerta(p) : p.projeto || D.votosDasAtas ? (p.projeto ? 'apresentado em ' : 'apresentada em ') + esc(p.data) : pautada(p) ? `<span class="pauta">pautada para ${esc(p.data)}</span>` : 'reunião de ' + esc(p.data)}${p.dest ? ' · para: ' + esc(p.dest) : ''}</div>
         <p>${esc(p.pedido)}</p>${p.autores.length > 1 ? `<p class="nota-autor">Proposta conjunta: ${esc(p.autores.join(', '))}.</p>` : ''}${notaAutoria(p)}
         ${fonte(p.url,'texto completo na Câmara')}
       </div>`).join('') || '<p class="vazio">Nada encontrado com esse filtro.</p>') +
@@ -792,13 +806,17 @@ function vereador(id){
   desenhar();
 }
 
-function votacoes(){
+function votacoes(so = false, mostrar = D.partes ? 30 : Infinity){
   const ord = [...D.votacoes].sort((a,b) => dataNum(b.data) - dataNum(a.data));
+  const dividida = x => (x.totais.contra || 0) + (x.totais.abstencao || 0) > 0;
+  const visiveis = so ? ord.filter(dividida) : ord;
   const cores = {favor:'var(--favor)', contra:'var(--contra)', abstencao:'#c28a1e'};
   $c.innerHTML = `
     <h2>Votações no plenário</h2>
-    <p class="intro">${ord.length} votações com o voto de cada vereador. ${desdeVotos()}${D.votacoes.length ? ' Votações mais antigas aparecem apenas nas atas das reuniões.' : ''}</p>
-    ${ord.map(x => {
+    <p class="intro">${ord.length} votações com o voto de cada vereador. ${desdeVotos()}${D.votacoes.length && !D.votosDasAtas ? ' Votações mais antigas aparecem apenas nas atas das reuniões.' : ''}</p>
+    ${D.votosDasAtas ? AVISO_ATAS() : ''}
+    ${D.votosDasAtas ? `<div class="tipos"><button aria-pressed="${!so}" data-so="">Todas (${ord.length})</button><button aria-pressed="${so}" data-so="1">Só com voto contrário ou abstenção (${ord.filter(dividida).length})</button></div>` : ''}
+    ${visiveis.slice(0, mostrar).map(x => {
       const t = x.totais, tot = (t.favor||0)+(t.contra||0)+(t.abstencao||0)+(t.impedido||0);
       const seg = ['favor','contra','abstencao'].map(k => t[k] ? `<i style="width:${100*t[k]/(tot||1)}%;background:${cores[k]}"></i>` : '').join('');
       return `<div class="item">
@@ -806,11 +824,15 @@ function votacoes(){
         <div class="meta"><b>${esc(x.titulo)}</b> · ${esc(x.data)} · ${esc(x.resultado || 'resultado não informado')}${x.repeticoes > 1 ? ` · <span class="pauta">aparece ${x.repeticoes} vezes no site da Câmara, com os mesmos votos</span>` : ''}</div>
         <p>${esc(x.ementa)}</p>
         <div class="barra" aria-hidden="true">${seg}</div>
-        <div class="meta">A favor ${t.favor||0} · Contra ${t.contra||0} · Abstenção ${t.abstencao||0}${t.ausente ? ' · Ausentes ' + t.ausente : ''} · ${fonte(x.url)}</div>
+        <div class="meta">A favor ${t.favor||0} · Contra ${t.contra||0} · Abstenção ${t.abstencao||0}${t.ausente ? ' · Ausentes ' + t.ausente : ''} · ${D.votosDasAtas ? fonte(x.url, 'ver a ata') : fonte(x.url)}</div>
+        ${x.obs ? `<p class="nota-autor">Atenção: ${esc(x.obs)}.</p>` : ''}
         <details><summary>Ver o voto de cada vereador</summary><ul>
-          ${x.votos.map(y => `<li><a href="#vereador-${y.v}">${esc((porId[y.v]||{}).nome || y.v)}</a>${badge(y.voto)}</li>`).join('')}
+          ${x.votos.map(y => `<li>${porId[y.v] ? `<a href="#vereador-${y.v}">${esc(porId[y.v].nome)}</a>` : `<span>${esc(y.v)}</span>`}${badge(y.voto)}</li>`).join('')}
         </ul></details>
-      </div>`;}).join('')}`;
+      </div>`;}).join('')}
+    ${visiveis.length > mostrar ? `<button class="mais" id="maisV">Mostrar mais (${visiveis.length - mostrar} restantes)</button>` : ''}`;
+  const mv = document.getElementById('maisV'); if (mv) mv.onclick = () => { const y = scrollY; votacoes(so, mostrar + 40); window.scrollTo(0, y); };
+  $c.querySelectorAll('button[data-so]').forEach(b => b.onclick = () => votacoes(!!b.dataset.so));
 }
 
 const porNome = Object.fromEntries(D.vereadores.map(v => [v.nome, v]));
@@ -821,19 +843,20 @@ const artigo = k => { const l = D.lugares[k]; return l && /^(Rua|Avenida|Praça|
 const autorLink = nome => { const v = porNome[nome]; return v ? `<a href="#vereador-${v.id}">${esc(v.nome)}</a>` : esc(nome); };
 const itemProp = p => `
       <div class="item">
-        <div class="meta"><span class="grupo g-${p.grupo}">${esc(GRUPO[p.grupo].nome)}</span> <b>${esc(p.tipo)} nº ${p.numero}/${p.ano}</b> · ${dataNum(p.data) > hoje ? `<span class="pauta">pautada para ${esc(p.data)}</span>` : esc(p.data)} · por ${p.autores.map(autorLink).join(', ')}</div>
+        <div class="meta"><span class="grupo g-${p.grupo}">${esc(GRUPO[p.grupo].nome)}</span> <b>${esc(p.tipo)} nº ${p.numero}/${p.ano}</b> · ${pautada(p) ? `<span class="pauta">pautada para ${esc(p.data)}</span>` : futura(p) ? dataIncerta(p) : esc(p.data)} · por ${p.autores.map(autorLink).join(', ')}</div>
         <p>${esc(p.pedido)}</p>${notaAutoria(p)}
         ${fonte(p.url,'texto completo na Câmara')}
       </div>`;
 const AVISO_REPETIDO = `<div class="caixa"><strong>Atenção:</strong> pedido repetido não prova que a Prefeitura ignorou. O mesmo assunto pode voltar porque o problema é grande, porque surgiram novos pontos na mesma rua, ou porque foi resolvido e voltou a acontecer. A resposta a cada pedido, quando existe, fica na página dele no site da Câmara.</div>`;
 
 function lugaresView(inicial){
-  const contagem = Object.keys(D.lugares).map(k => [k, D.props.filter(p => (p.lugares||[]).includes(k)).length]).filter(([,n]) => n).sort((a,b) => b[1]-a[1] || nomeLugar(a[0]).localeCompare(nomeLugar(b[0]),'pt'));
-  let q = '', sel = inicial || '', mostrar = 20;
+  const porLugar = {}; D.props.forEach(p => (p.lugares||[]).forEach(k => porLugar[k] = (porLugar[k]||0) + 1));
+  const contagem = Object.keys(D.lugares).map(k => [k, porLugar[k] || 0]).filter(([,n]) => n).sort((a,b) => b[1]-a[1] || nomeLugar(a[0]).localeCompare(nomeLugar(b[0]),'pt'));
+  let q = '', sel = inicial || '', mostrar = 20, mostrarRep = D.partes ? 20 : Infinity;
   $c.innerHTML = `
     <h2>Bairros e ruas</h2>
     <p class="intro">Digite o nome de um bairro, povoado ou rua para ver tudo o que os vereadores pediram para lá, e quem pediu.</p>
-    <input class="busca" id="buscaLugar" type="search" placeholder="Ex.: São Geraldo, Cacimbas, Rua Frei Orlando" aria-label="Buscar bairro, povoado ou rua">
+    <input class="busca" id="buscaLugar" type="search" placeholder="${D.partes ? `Ex.: ${contagem.slice(0,2).map(([k]) => D.lugares[k].nome).join(', ')}` : 'Ex.: São Geraldo, Cacimbas, Rua Frei Orlando'}" aria-label="Buscar bairro, povoado ou rua">
     <div id="resLugar"></div>`;
   const desenhar = () => {
     const nq = semAcento(q).trim();
@@ -842,11 +865,11 @@ function lugaresView(inicial){
       html += `<h3>Lugares mais citados</h3><div class="tipos">${contagem.slice(0,24).map(([k,n]) => `<button data-l="${esc(k)}">${esc(nomeLugar(k))} (${n})</button>`).join('')}</div>`;
       html += `<h3 id="voltam">Pedidos que voltam</h3>
         <p class="intro">Quando o mesmo tipo de pedido aparece mais de uma vez para o mesmo lugar, desde 2025. Toque para ver cada pedido.</p>${AVISO_REPETIDO}
-        ${D.repetidos.map(([k,t,ids]) => { const ps = ids.map(i => propPorId[i]).sort((a,b) => dataNum(a.data)-dataNum(b.data));
+        ${D.repetidos.slice(0, mostrarRep).map(([k,t,ids], ri) => { const ps = ids.map(i => propPorId[i]).sort((a,b) => dataNum(a.data)-dataNum(b.data));
           const autores = [...new Set(ps.flatMap(p => p.autores))];
           return `<div class="item"><div><b>${esc(t[0].toUpperCase()+t.slice(1))}</b> · ${esc(nomeLugar(k))}</div>
             <div class="meta"><b>${ps.length} pedidos</b>, de ${esc(ps[0].data)} a ${esc(ps[ps.length-1].data)} · ${autores.length === 1 ? '1 vereador' : autores.length + ' vereadores'}</div>
-            <details><summary>Ver os ${ps.length} pedidos</summary>${ps.map(itemProp).join('')}</details></div>`; }).join('')}`;
+            <details${D.partes ? ` data-rep="${ri}"` : ''}><summary>Ver os ${ps.length} pedidos</summary>${D.partes ? '' : ps.map(itemProp).join('')}</details></div>`; }).join('')}${D.repetidos.length > mostrarRep ? `<button class="mais" id="maisRep">Mostrar mais (${D.repetidos.length - mostrarRep} restantes)</button>` : ''}`;
     } else {
       const lugaresAchados = sel ? [sel] : contagem.map(([k]) => k).filter(k => semAcento(nomeLugar(k)).includes(nq));
       const lista = D.props.filter(p => !p.projeto && (sel ? (p.lugares||[]).includes(sel)
@@ -861,6 +884,8 @@ function lugaresView(inicial){
     }
     const r = document.getElementById('resLugar'); r.innerHTML = html;
     r.querySelectorAll('button[data-l]').forEach(b => b.onclick = () => { sel = b.dataset.l; q = ''; mostrar = 20; document.getElementById('buscaLugar').value = ''; desenhar(); window.scrollTo(0,0); });
+    r.querySelectorAll('details[data-rep]').forEach(d => d.ontoggle = () => { if (d.open && d.children.length === 1) d.insertAdjacentHTML('beforeend', D.repetidos[+d.dataset.rep][2].map(i => propPorId[i]).sort((a,b) => dataNum(a.data)-dataNum(b.data)).map(itemProp).join('')); });
+    const mr = document.getElementById('maisRep'); if (mr) mr.onclick = () => { mostrarRep += 40; desenhar(); };
     const l = document.getElementById('limpa'); if (l) l.onclick = e => { e.preventDefault(); sel = ''; desenhar(); };
     const m = document.getElementById('maisL'); if (m) m.onclick = () => { mostrar += 30; desenhar(); };
   };
@@ -868,7 +893,9 @@ function lugaresView(inicial){
   desenhar();
 }
 
+const AVISO_ATAS = () => `<div class="caixa"><strong>Como estes votos foram lidos.</strong> A Câmara de ${esc(D.cidadeNome)} não publica uma lista com o voto de cada vereador. O site lê as atas. Quando a ata diz "aprovado por unanimidade por todos presentes", conta voto a favor de quem a ata lista como presente, menos quem presidia a sessão. Quando há voto contrário ou abstenção, vale o nome escrito na ata, e essas votações são conferidas à mão. Se alguém saiu antes da votação e a ata não registrou, o site não tem como saber.</div>`;
 function desdeVotos(){
+  if (D.votosDasAtas) return `Votos lidos nas atas das reuniões desde 2025.`;
   if (!D.votacoes.length) return 'A Câmara ainda não publica no site o voto de cada vereador.';
   const p = D.votacoes.map(x => x.data.split('/')).map(([d, m, a]) => [+a, +m]).sort((x, y) => x[0] - y[0] || x[1] - y[1])[0];
   const M = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -888,10 +915,10 @@ function sobre(){
     </div>
     <h3>O que você precisa saber</h3>
     <div class="caixa">
-      <p><strong>Propostas:</strong> contamos cada requerimento, indicação, moção e projeto apresentado desde 2025. O autor é quem assina o documento: uma proposta assinada por dois vereadores conta para os dois. Quando o cadastro da Câmara aponta outro autor, o site mostra o aviso na própria proposta. Por isso a ficha oficial de alguns vereadores pode mostrar um número um pouco diferente. Propostas já pautadas para a próxima reunião também entram. Projetos do Prefeito e da Mesa Diretora não entram na conta de nenhum vereador.</p>
-      ${D.presencaLista ? '<p><strong>Presença:</strong> o site lê a lista de presença que a Câmara registra em cada sessão ordinária e extraordinária. Sessões sem lista ficam de fora e não contam como falta. Cada ausência tem o link da fonte.</p>' : `<p><strong>Presença:</strong> a ficha da Câmara mostra 100% para todos. O site também lê as atas das reuniões (ordinárias, extraordinárias e audiências; não entram comissões, posse e sessões solenes) e lista cada ausência registrada, dizendo se a ata fala em justificativa ou falta abonada. As atas são escaneadas e lidas por reconhecimento de texto, por isso cada ausência tem o link para a ata.</p>`}
-      <p><strong>Votações em conflito:</strong> quando uma votação publicada não aparece na ata da reunião, ou mostra votando alguém que a ata dá como ausente, o site avisa e não conta essa votação para nenhum vereador.</p>
-      <p><strong>Votos:</strong> ${desdeVotos()} O presidente só vota em caso de empate ou quando o Regimento exige; nas outras votações aparece como "Presidente, sem voto".</p>
+      <p><strong>Propostas:</strong> contamos cada requerimento, indicação, moção e projeto apresentado desde 2025. O autor é quem assina o documento: uma proposta assinada por dois vereadores conta para os dois. Quando o cadastro da Câmara aponta outro autor, o site mostra o aviso na própria proposta. Por isso a ficha oficial de alguns vereadores pode mostrar um número um pouco diferente. ${D.votosDasAtas ? 'A data é a do cadastro da Câmara, que às vezes tem erro de digitação. ' : 'Propostas já pautadas para a próxima reunião também entram. '}Projetos do Prefeito e da Mesa Diretora não entram na conta de nenhum vereador.</p>
+      ${D.presencaLista ? '<p><strong>Presença:</strong> o site lê a lista de presença que a Câmara registra em cada sessão ordinária e extraordinária. Sessões sem lista ficam de fora e não contam como falta. Cada ausência tem o link da fonte.</p>' : `<p><strong>Presença:</strong> ${D.vereadores.some(v => v.presenca != null) ? 'a ficha da Câmara mostra 100% para todos. O site também lê' : 'o site lê'} as atas das reuniões (ordinárias, extraordinárias e audiências; não entram comissões, posse e sessões solenes) e lista cada ausência registrada, dizendo se a ata fala em justificativa ou falta abonada. As atas são escaneadas e lidas por reconhecimento de texto, por isso cada ausência tem o link para a ata.</p>`}
+      ${D.votosDasAtas ? `${AVISO_ATAS()}${D.avisosFonte ? `<p><strong>Falhas na fonte:</strong> ${esc(D.avisosFonte)}</p>` : ''}` : `<p><strong>Votações em conflito:</strong> quando uma votação publicada não aparece na ata da reunião, ou mostra votando alguém que a ata dá como ausente, o site avisa e não conta essa votação para nenhum vereador.</p>
+      <p><strong>Votos:</strong> ${desdeVotos()} O presidente só vota em caso de empate ou quando o Regimento exige; nas outras votações aparece como "Presidente, sem voto".</p>`}
       <p><strong>Partido:</strong> é o do cadastro atual na Câmara, que pode ser diferente do partido na época de uma votação.</p>
       <p><strong>Resumo do pedido:</strong> o texto de cada proposta é um trecho do documento oficial, encurtado. Para ler tudo, toque em "texto completo na Câmara".</p>
     </div>
@@ -926,7 +953,14 @@ function rota(){
   const sub = document.getElementById('subnav');
   sub.hidden = principal !== 'vereadores';
   sub.querySelectorAll('a').forEach(a => { if (a.dataset.sub === aba && !h.startsWith('vereador-')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  if (h.startsWith('vereador-')) vereador(+h.slice(9));
+  const faltam = partesDaRota(h);
+  if (faltam.length){
+    $c.innerHTML = '<p class="vazio">Carregando as propostas…</p>'; window.scrollTo(0,0);
+    Promise.all(faltam.map(baixarParte)).then(() => { if ((location.hash.replace('#','') || 'inicio') === h) rota(); })
+      .catch(() => { $c.innerHTML = '<p class="vazio">Não foi possível carregar as propostas. Confira a conexão e recarregue a página.</p>'; });
+    return;
+  }
+  if (h.startsWith('vereador-')) vereador(D.partes ? h.slice(9) : +h.slice(9));
   else if (h === 'votacoes') votacoes();
   else if (h === 'lugares') lugaresView();
   else if (h === 'sobre') sobre();

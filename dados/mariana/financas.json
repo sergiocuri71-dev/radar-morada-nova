@@ -1,0 +1,2059 @@
+{
+ "coletado_em": "2026-12-25T04:42:48+00:00",
+ "municipio": {
+  "atual": {
+   "ano": 2026,
+   "bimestre": 5,
+   "meses": "jan–out",
+   "fonte": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2026&nr_periodo=5&co_tipo_demonstrativo=RREO&id_ente=3140001",
+   "receita_prevista": 925107900,
+   "receita_realizada": 1219779984.78,
+   "despesa_autorizada": 1295755183.4,
+   "despesa_empenhada": 971065702.41,
+   "despesa_liquidada": 772508636.78,
+   "despesa_paga": 741723132.59,
+   "funcoes": [
+    {
+     "funcao": "Saúde",
+     "dotacao": 335382487.22,
+     "empenhado": 244708538.49,
+     "liquidado": 206809225.63
+    },
+    {
+     "funcao": "Educação",
+     "dotacao": 209856478.99,
+     "empenhado": 156937215.79,
+     "liquidado": 138556347.85
+    },
+    {
+     "funcao": "Urbanismo",
+     "dotacao": 202527618.63,
+     "empenhado": 164068256.93,
+     "liquidado": 102127608.31
+    },
+    {
+     "funcao": "Administração",
+     "dotacao": 102969102.76,
+     "empenhado": 91327630.63,
+     "liquidado": 81189226.01
+    },
+    {
+     "funcao": "Previdência Social",
+     "dotacao": 47265000,
+     "empenhado": 45748952.31,
+     "liquidado": 37441692.24
+    },
+    {
+     "funcao": "Assistência Social",
+     "dotacao": 43195285.64,
+     "empenhado": 39373508.25,
+     "liquidado": 33020860.52
+    },
+    {
+     "funcao": "Transporte",
+     "dotacao": 53001380.38,
+     "empenhado": 42138178.77,
+     "liquidado": 31543617.93
+    },
+    {
+     "funcao": "Segurança Pública",
+     "dotacao": 34831391.99,
+     "empenhado": 29391195.23,
+     "liquidado": 25970166.03
+    },
+    {
+     "funcao": "Saneamento",
+     "dotacao": 89632228.83,
+     "empenhado": 28876906.71,
+     "liquidado": 24794218.56
+    },
+    {
+     "funcao": "Habitação",
+     "dotacao": 33739843.93,
+     "empenhado": 31790926.74,
+     "liquidado": 15203646.22
+    },
+    {
+     "funcao": "Agricultura",
+     "dotacao": 17128232.84,
+     "empenhado": 15951127.3,
+     "liquidado": 13521005.86
+    },
+    {
+     "funcao": "Gestão Ambiental",
+     "dotacao": 23394272.61,
+     "empenhado": 16159493.13,
+     "liquidado": 12781950.49
+    },
+    {
+     "funcao": "Cultura",
+     "dotacao": 41468615.91,
+     "empenhado": 15594144.2,
+     "liquidado": 10658452.55
+    },
+    {
+     "funcao": "Encargos Especiais",
+     "dotacao": 13296190.74,
+     "empenhado": 13043080.86,
+     "liquidado": 10362763.33
+    },
+    {
+     "funcao": "Desporto e Lazer",
+     "dotacao": 19085352.54,
+     "empenhado": 10119408.88,
+     "liquidado": 9757864.32
+    },
+    {
+     "funcao": "Energia",
+     "dotacao": 12798615.72,
+     "empenhado": 12603329.11,
+     "liquidado": 7386838.42
+    },
+    {
+     "funcao": "Comércio e Serviços",
+     "dotacao": 6621215.74,
+     "empenhado": 6306405.46,
+     "liquidado": 4912501.08
+    },
+    {
+     "funcao": "Legislativa",
+     "dotacao": 4660500,
+     "empenhado": 2888111.5,
+     "liquidado": 2745603.83
+    },
+    {
+     "funcao": "Judiciária",
+     "dotacao": 3256068.72,
+     "empenhado": 2719892.12,
+     "liquidado": 2646525.71
+    },
+    {
+     "funcao": "Comunicações",
+     "dotacao": 1038300,
+     "empenhado": 1038300,
+     "liquidado": 853569.17
+    },
+    {
+     "funcao": "Trabalho",
+     "dotacao": 329220.08,
+     "empenhado": 271100,
+     "liquidado": 222079.76
+    },
+    {
+     "funcao": "Direitos da Cidadania",
+     "dotacao": 277780.13,
+     "empenhado": 10000,
+     "liquidado": 2872.96
+    }
+   ],
+   "detalhe": {
+    "areas": {
+     "Legislativa": {
+      "total": 2881469.82,
+      "pago_tesouro": 2744407.21,
+      "setores": [
+       {
+        "nome": "Ação legislativa",
+        "valor": 2881469.82
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 2064497.45
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 405156.37
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 391355.0
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 19961.0
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 500.0
+       }
+      ]
+     },
+     "Administração": {
+      "total": 81053360.02,
+      "pago_tesouro": 78817973.75,
+      "setores": [
+       {
+        "nome": "Administração geral",
+        "valor": 64532493.62
+       },
+       {
+        "nome": "Planejamento e orçamento",
+        "valor": 8591636.65
+       },
+       {
+        "nome": "Administração financeira",
+        "valor": 2299948.33
+       },
+       {
+        "nome": "Promoção comercial",
+        "valor": 2098756.81
+       },
+       {
+        "nome": "Controle interno",
+        "valor": 1218673.51
+       },
+       {
+        "nome": "Tecnologia da informação",
+        "valor": 1039096.74
+       },
+       {
+        "nome": "Comunicação social",
+        "valor": 1007045.64
+       },
+       {
+        "nome": "Direitos individuais, coletivos e difusos",
+        "valor": 222296.72
+       },
+       {
+        "nome": "Administração de concessões",
+        "valor": 35912.0
+       },
+       {
+        "nome": "Administração de receitas",
+        "valor": 7500.0
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 29577831.27
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 26112342.51
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 8941542.71
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 3829252.66
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 1779196.58
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 1755144.97
+       },
+       {
+        "nome": "Consultoria",
+        "valor": 1742117.75
+       },
+       {
+        "nome": "Serviços de informática e telefonia",
+        "valor": 1710591.1
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 1230381.22
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 1087487.82
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 587338.3
+       },
+       {
+        "nome": "Indenizações e restituições",
+        "valor": 541099.55
+       },
+       {
+        "nome": "Contribuições (a entidades sem fins lucrativos)",
+        "valor": 533120.95
+       },
+       {
+        "nome": "Aposentadorias e reformas",
+        "valor": 514536.12
+       },
+       {
+        "nome": "Locação de mão de obra",
+        "valor": 372177.61
+       },
+       {
+        "nome": "Indenizações trabalhistas",
+        "valor": 184646.35
+       },
+       {
+        "nome": "Rateio de consórcios públicos (saúde, obras…)",
+        "valor": 153610.93
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 99394.06
+       },
+       {
+        "nome": "Auxílio-transporte",
+        "valor": 74550.0
+       },
+       {
+        "nome": "Pensões",
+        "valor": 70896.68
+       },
+       {
+        "nome": "Premiações",
+        "valor": 67765.0
+       },
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 46938.54
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 41397.34
+       }
+      ]
+     },
+     "Previdência Social": {
+      "total": 37441692.24,
+      "pago_tesouro": 37363378.79,
+      "setores": [
+       {
+        "nome": "Previdência do regime estatutário",
+        "valor": 33333607.82
+       },
+       {
+        "nome": "Previdência básica",
+        "valor": 2197153.49
+       },
+       {
+        "nome": "Administração geral",
+        "valor": 1910930.93
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Aposentadorias e reformas",
+        "valor": 30887672.71
+       },
+       {
+        "nome": "Pensões",
+        "valor": 2582195.74
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 2181910.26
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 911441.06
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 282456.95
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 171135.73
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 135220.0
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 105052.2
+       },
+       {
+        "nome": "Consultoria",
+        "valor": 66431.14
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 62114.26
+       },
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 33037.65
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 16377.31
+       },
+       {
+        "nome": "Sentenças judiciais",
+        "valor": 3208.96
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 3068.27
+       },
+       {
+        "nome": "Indenizações e restituições",
+        "valor": 370.0
+       }
+      ]
+     },
+     "Judiciária": {
+      "total": 2646525.71,
+      "pago_tesouro": 2511171.29,
+      "setores": [
+       {
+        "nome": "Defesa do interesse público no processo judiciário",
+        "valor": 2646525.71
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 965837.2
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 826823.5
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 241152.02
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 204318.14
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 176855.41
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 88502.47
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 72333.8
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 40916.49
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 12263.24
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 8983.0
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 8540.44
+       }
+      ]
+     },
+     "Segurança Pública": {
+      "total": 25970166.03,
+      "pago_tesouro": 27229085.09,
+      "setores": [
+       {
+        "nome": "Administração geral",
+        "valor": 20800003.02
+       },
+       {
+        "nome": "Policiamento",
+        "valor": 3264413.29
+       },
+       {
+        "nome": "Infraestrutura urbana",
+        "valor": 1626530.12
+       },
+       {
+        "nome": "Defesa civil",
+        "valor": 279219.6
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 14658869.44
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 6267574.73
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 1806160.4
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 968743.25
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 518691.55
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 453589.2
+       },
+       {
+        "nome": "Elemento 19",
+        "valor": 424622.65
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 389934.26
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 198575.96
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 141637.66
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 81429.34
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 23736.0
+       },
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 12504.83
+       },
+       {
+        "nome": "Contratos temporários (pessoal)",
+        "valor": 11955.2
+       },
+       {
+        "nome": "Indenizações e restituições",
+        "valor": 5499.53
+       },
+       {
+        "nome": "Indenizações trabalhistas",
+        "valor": 5423.98
+       },
+       {
+        "nome": "A classificar",
+        "valor": 1218.05
+       }
+      ]
+     },
+     "Assistência Social": {
+      "total": 33020860.52,
+      "pago_tesouro": 32295627.64,
+      "setores": [
+       {
+        "nome": "Administração geral",
+        "valor": 16245296.5
+       },
+       {
+        "nome": "Assistência comunitária",
+        "valor": 13611072.27
+       },
+       {
+        "nome": "Assistência à criança e ao adolescente",
+        "valor": 2140184.49
+       },
+       {
+        "nome": "Assistência ao idoso",
+        "valor": 939126.32
+       },
+       {
+        "nome": "Assistência ao portador de deficiência",
+        "valor": 85180.94
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 6846041.97
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 5766242.88
+       },
+       {
+        "nome": "Auxílio financeiro a pessoas físicas",
+        "valor": 4031382.89
+       },
+       {
+        "nome": "Contratos temporários (pessoal)",
+        "valor": 2710161.6
+       },
+       {
+        "nome": "Material para distribuição gratuita",
+        "valor": 2590887.27
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 2177056.2
+       },
+       {
+        "nome": "Subvenções sociais (a entidades sem fins lucrativos)",
+        "valor": 2166765.78
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 1804315.27
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 1171436.16
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 1094061.14
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 948336.17
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 542553.11
+       },
+       {
+        "nome": "Contribuições (a entidades sem fins lucrativos)",
+        "valor": 494427.5
+       },
+       {
+        "nome": "Indenizações e restituições",
+        "valor": 269321.21
+       },
+       {
+        "nome": "Indenizações trabalhistas",
+        "valor": 212644.7
+       },
+       {
+        "nome": "Rateio de consórcios públicos (saúde, obras…)",
+        "valor": 59345.52
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 50716.85
+       },
+       {
+        "nome": "Sentenças judiciais",
+        "valor": 40144.9
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 22580.42
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 14213.0
+       },
+       {
+        "nome": "Passagens e transporte",
+        "valor": 7446.57
+       },
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 779.41
+       }
+      ]
+     },
+     "Saúde": {
+      "total": 206809225.63,
+      "pago_tesouro": 211054958.66,
+      "setores": [
+       {
+        "nome": "Assistência hospitalar e ambulatorial",
+        "valor": 106870475.54
+       },
+       {
+        "nome": "Atenção básica",
+        "valor": 55777353.0
+       },
+       {
+        "nome": "Administração geral",
+        "valor": 31510033.52
+       },
+       {
+        "nome": "Vigilância epidemiológica",
+        "valor": 6007379.51
+       },
+       {
+        "nome": "Suporte profilático e terapêutico",
+        "valor": 5699002.8
+       },
+       {
+        "nome": "Vigilância sanitária",
+        "valor": 944981.26
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 55596367.31
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 44918633.78
+       },
+       {
+        "nome": "Contratos temporários (pessoal)",
+        "valor": 19638058.42
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 11970878.88
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 11324272.49
+       },
+       {
+        "nome": "Compra de imóveis",
+        "valor": 9865305.04
+       },
+       {
+        "nome": "Contribuições (a entidades sem fins lucrativos)",
+        "valor": 7936711.04
+       },
+       {
+        "nome": "A classificar",
+        "valor": 6847363.12
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 6449768.36
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 5883265.08
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 5338610.28
+       },
+       {
+        "nome": "Rateio de consórcios públicos (saúde, obras…)",
+        "valor": 4277349.82
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 4073688.3
+       },
+       {
+        "nome": "Auxílios (a entidades sem fins lucrativos)",
+        "valor": 3744262.85
+       },
+       {
+        "nome": "Obras e instalações",
+        "valor": 3195264.47
+       },
+       {
+        "nome": "Subvenções sociais (a entidades sem fins lucrativos)",
+        "valor": 2004826.72
+       },
+       {
+        "nome": "Material para distribuição gratuita",
+        "valor": 1357849.81
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 907859.95
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 733278.62
+       },
+       {
+        "nome": "Indenizações trabalhistas",
+        "valor": 389138.49
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 256615.5
+       },
+       {
+        "nome": "Auxílio financeiro a pessoas físicas",
+        "valor": 79806.42
+       },
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 20050.88
+       }
+      ]
+     },
+     "Trabalho": {
+      "total": 222079.76,
+      "pago_tesouro": 175378.4,
+      "setores": [
+       {
+        "nome": "Empregabilidade",
+        "valor": 222079.76
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 222004.76
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 75.0
+       }
+      ]
+     },
+     "Educação": {
+      "total": 138556347.85,
+      "pago_tesouro": 135829055.49,
+      "setores": [
+       {
+        "nome": "Ensino fundamental",
+        "valor": 84418864.89
+       },
+       {
+        "nome": "Educação infantil",
+        "valor": 25042197.38
+       },
+       {
+        "nome": "Administração geral",
+        "valor": 20079363.12
+       },
+       {
+        "nome": "Educação especial",
+        "valor": 4829041.03
+       },
+       {
+        "nome": "Alimentação e nutrição",
+        "valor": 3931368.5
+       },
+       {
+        "nome": "Ensino médio",
+        "valor": 255512.93
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 50090530.21
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 26509147.42
+       },
+       {
+        "nome": "Contratos temporários (pessoal)",
+        "valor": 18123934.72
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 10649073.09
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 9891270.4
+       },
+       {
+        "nome": "Obras e instalações",
+        "valor": 7296962.31
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 4162180.07
+       },
+       {
+        "nome": "Material para distribuição gratuita",
+        "valor": 3849160.25
+       },
+       {
+        "nome": "Compra de imóveis",
+        "valor": 3680297.66
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 1054495.03
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 1034670.28
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 605976.65
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 560299.77
+       },
+       {
+        "nome": "Contribuições (a entidades sem fins lucrativos)",
+        "valor": 522350.0
+       },
+       {
+        "nome": "Indenizações trabalhistas",
+        "valor": 371172.22
+       },
+       {
+        "nome": "Serviços de informática e telefonia",
+        "valor": 117420.0
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 32973.77
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 4434.0
+       }
+      ]
+     },
+     "Cultura": {
+      "total": 10658452.55,
+      "pago_tesouro": 10374436.0,
+      "setores": [
+       {
+        "nome": "Difusão cultural",
+        "valor": 7268586.89
+       },
+       {
+        "nome": "Patrimônio histórico, artístico e arqueológico",
+        "valor": 3389865.66
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Contribuições (a entidades sem fins lucrativos)",
+        "valor": 3568017.19
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 2777890.23
+       },
+       {
+        "nome": "Auxílios (a entidades sem fins lucrativos)",
+        "valor": 2313097.79
+       },
+       {
+        "nome": "Premiações",
+        "valor": 533644.6
+       },
+       {
+        "nome": "A classificar",
+        "valor": 370955.22
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 351578.93
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 193885.3
+       },
+       {
+        "nome": "Obras e instalações",
+        "valor": 181911.76
+       },
+       {
+        "nome": "Material para distribuição gratuita",
+        "valor": 134352.0
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 99753.18
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 43560.0
+       },
+       {
+        "nome": "Subvenções sociais (a entidades sem fins lucrativos)",
+        "valor": 30358.28
+       },
+       {
+        "nome": "Auxílio financeiro a pessoas físicas",
+        "valor": 27000.0
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 16092.0
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 10300.0
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 5487.55
+       },
+       {
+        "nome": "Indenizações e restituições",
+        "valor": 568.52
+       }
+      ]
+     },
+     "Urbanismo": {
+      "total": 102127608.31,
+      "pago_tesouro": 101663867.59,
+      "setores": [
+       {
+        "nome": "Infraestrutura urbana",
+        "valor": 56125618.99
+       },
+       {
+        "nome": "Serviços urbanos",
+        "valor": 46001989.32
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 49389824.72
+       },
+       {
+        "nome": "Obras e instalações",
+        "valor": 28349982.76
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 10292609.12
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 8840103.96
+       },
+       {
+        "nome": "Locação de mão de obra",
+        "valor": 2475157.84
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 1636261.59
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 513480.87
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 342430.0
+       },
+       {
+        "nome": "Auxílios (a entidades sem fins lucrativos)",
+        "valor": 180878.69
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 61559.17
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 26206.04
+       },
+       {
+        "nome": "Indenizações trabalhistas",
+        "valor": 17713.55
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 1400.0
+       }
+      ]
+     },
+     "Habitação": {
+      "total": 15203646.22,
+      "pago_tesouro": 11799857.82,
+      "setores": [
+       {
+        "nome": "Habitação urbana",
+        "valor": 15203646.22
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Material para distribuição gratuita",
+        "valor": 5831529.12
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 3333290.83
+       },
+       {
+        "nome": "Obras e instalações",
+        "valor": 2999377.59
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 1930454.55
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 476443.62
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 257705.8
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 170763.61
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 138352.77
+       },
+       {
+        "nome": "Indenizações trabalhistas",
+        "valor": 22215.32
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 19872.94
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 16273.4
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 7366.67
+       }
+      ]
+     },
+     "Gestão Ambiental": {
+      "total": 12781950.49,
+      "pago_tesouro": 12304511.42,
+      "setores": [
+       {
+        "nome": "Preservação e conservação ambiental",
+        "valor": 12013825.81
+       },
+       {
+        "nome": "Controle ambiental",
+        "valor": 768124.68
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 8878360.83
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 1113485.74
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 610566.63
+       },
+       {
+        "nome": "Contribuições (a entidades sem fins lucrativos)",
+        "valor": 360000.0
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 358157.27
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 300015.26
+       },
+       {
+        "nome": "Indenizações e restituições",
+        "valor": 279135.17
+       },
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 181837.17
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 172730.19
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 146894.0
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 146810.27
+       },
+       {
+        "nome": "Contratos temporários (pessoal)",
+        "valor": 78141.12
+       },
+       {
+        "nome": "Subvenções sociais (a entidades sem fins lucrativos)",
+        "valor": 75000.0
+       },
+       {
+        "nome": "Indenizações trabalhistas",
+        "valor": 31562.55
+       },
+       {
+        "nome": "Rateio de consórcios públicos (saúde, obras…)",
+        "valor": 30988.29
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 12011.0
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 6255.0
+       }
+      ]
+     },
+     "Agricultura": {
+      "total": 13521005.86,
+      "pago_tesouro": 12494523.54,
+      "setores": [
+       {
+        "nome": "Outros",
+        "valor": 10300586.27
+       },
+       {
+        "nome": "Administração geral",
+        "valor": 2501812.68
+       },
+       {
+        "nome": "Extensão rural",
+        "valor": 718606.91
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 8770121.49
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 1346534.75
+       },
+       {
+        "nome": "Contribuições (a entidades sem fins lucrativos)",
+        "valor": 1097695.08
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 881457.79
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 810500.0
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 180000.0
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 134853.38
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 104698.34
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 90120.8
+       },
+       {
+        "nome": "Rateio de consórcios públicos (saúde, obras…)",
+        "valor": 40500.0
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 23146.02
+       },
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 22000.0
+       },
+       {
+        "nome": "Indenizações trabalhistas",
+        "valor": 18758.21
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 620.0
+       }
+      ]
+     },
+     "Comércio e Serviços": {
+      "total": 4912501.08,
+      "pago_tesouro": 4814033.58,
+      "setores": [
+       {
+        "nome": "Promoção comercial",
+        "valor": 4648861.8
+       },
+       {
+        "nome": "Turismo",
+        "valor": 263639.28
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Obras e instalações",
+        "valor": 3318045.26
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 806972.48
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 476933.82
+       },
+       {
+        "nome": "Consultoria",
+        "valor": 213595.0
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 39853.78
+       },
+       {
+        "nome": "Contribuições (a entidades sem fins lucrativos)",
+        "valor": 28196.28
+       },
+       {
+        "nome": "Material para distribuição gratuita",
+        "valor": 28005.46
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 899.0
+       }
+      ]
+     },
+     "Comunicações": {
+      "total": 853569.17,
+      "pago_tesouro": 848869.17,
+      "setores": [
+       {
+        "nome": "Telecomunicações",
+        "valor": 821119.17
+       },
+       {
+        "nome": "Lazer",
+        "valor": 32450.0
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 821119.17
+       },
+       {
+        "nome": "Serviços de informática e telefonia",
+        "valor": 32450.0
+       }
+      ]
+     },
+     "Energia": {
+      "total": 7386838.42,
+      "pago_tesouro": 7140389.81,
+      "setores": [
+       {
+        "nome": "Energia elétrica",
+        "valor": 7386838.42
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Obras e instalações",
+        "valor": 5511132.54
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 1443563.45
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 432142.43
+       }
+      ]
+     },
+     "Transporte": {
+      "total": 31543617.93,
+      "pago_tesouro": 31548954.56,
+      "setores": [
+       {
+        "nome": "Transportes coletivos urbanos",
+        "valor": 17627208.12
+       },
+       {
+        "nome": "Transporte rodoviário",
+        "valor": 13916409.81
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 26578343.29
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 2053754.74
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 1620963.2
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 873528.63
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 258020.4
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 135136.25
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 13085.62
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 6500.0
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 3527.8
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 758.0
+       }
+      ]
+     },
+     "Desporto e Lazer": {
+      "total": 9757864.32,
+      "pago_tesouro": 7334452.81,
+      "setores": [
+       {
+        "nome": "Desporto comunitário",
+        "valor": 9499529.42
+       },
+       {
+        "nome": "Desporto de rendimento",
+        "valor": 258334.9
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 6953272.5
+       },
+       {
+        "nome": "Contribuições (a entidades sem fins lucrativos)",
+        "valor": 1363195.4
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 824869.1
+       },
+       {
+        "nome": "Subvenções sociais (a entidades sem fins lucrativos)",
+        "valor": 258785.42
+       },
+       {
+        "nome": "Auxílio financeiro a pessoas físicas",
+        "valor": 258334.9
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 99407.0
+       }
+      ]
+     },
+     "Encargos Especiais": {
+      "total": 10362763.33,
+      "pago_tesouro": 10291738.34,
+      "setores": [
+       {
+        "nome": "Outros encargos especiais",
+        "valor": 7624121.57
+       },
+       {
+        "nome": "Refinanciamento da dívida interna",
+        "valor": 2738641.76
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 7432604.77
+       },
+       {
+        "nome": "Pagamento da dívida (principal)",
+        "valor": 1575496.3
+       },
+       {
+        "nome": "Juros da dívida",
+        "valor": 1163145.46
+       },
+       {
+        "nome": "Sentenças judiciais",
+        "valor": 182158.15
+       },
+       {
+        "nome": "Indenizações e restituições",
+        "valor": 9358.65
+       }
+      ]
+     },
+     "Direitos da Cidadania": {
+      "total": 2872.96,
+      "pago_tesouro": 2872.96,
+      "setores": [
+       {
+        "nome": "Direitos individuais, coletivos e difusos",
+        "valor": 2872.96
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 2872.96
+       }
+      ]
+     },
+     "Saneamento": {
+      "total": 24794218.56,
+      "pago_tesouro": 25393931.73,
+      "setores": [
+       {
+        "nome": "Administração geral",
+        "valor": 20119372.85
+       },
+       {
+        "nome": "Saneamento básico urbano",
+        "valor": 4674845.71
+       }
+      ],
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 8591840.33
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 5820646.75
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 2900963.07
+       },
+       {
+        "nome": "Contratos temporários (pessoal)",
+        "valor": 1710831.62
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 1512639.47
+       },
+       {
+        "nome": "Obras e instalações",
+        "valor": 1139616.4
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 1045446.6
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 536914.39
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 328064.18
+       },
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 292572.91
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 282752.9
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 257156.82
+       },
+       {
+        "nome": "Consultoria",
+        "valor": 202746.0
+       },
+       {
+        "nome": "Auxílio-transporte",
+        "valor": 84375.6
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 40936.8
+       },
+       {
+        "nome": "Indenizações e restituições",
+        "valor": 18924.72
+       },
+       {
+        "nome": "Benefícios assistenciais (auxílios a servidores e famílias)",
+        "valor": 16210.0
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 11580.0
+       }
+      ]
+     }
+    },
+    "poderes": {
+     "camara": {
+      "total": 26361388.58,
+      "pago_tesouro": 26279200.31,
+      "tipos": [
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 12500056.47
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 4481308.51
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 4003075.71
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 2057824.59
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 1693921.36
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 489783.6
+       },
+       {
+        "nome": "Consultoria",
+        "valor": 423952.55
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 356441.65
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 324072.0
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 22900.0
+       },
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 8052.14
+       }
+      ]
+     },
+     "previdencia": {
+      "total": 35383867.65,
+      "pago_tesouro": 35383867.65,
+      "tipos": [
+       {
+        "nome": "Aposentadorias e reformas",
+        "valor": 30887672.71
+       },
+       {
+        "nome": "Pensões",
+        "valor": 2582195.74
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 911441.06
+       },
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 282456.95
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 171135.73
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 135220.0
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 124085.67
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 105052.2
+       },
+       {
+        "nome": "Consultoria",
+        "valor": 66431.14
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 62114.26
+       },
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 33037.65
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 16377.31
+       },
+       {
+        "nome": "Sentenças judiciais",
+        "valor": 3208.96
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 3068.27
+       },
+       {
+        "nome": "Indenizações e restituições",
+        "valor": 370.0
+       }
+      ]
+     },
+     "prefeitura": {
+      "total": 710763380.55,
+      "pago_tesouro": 702370407.69,
+      "tipos": [
+       {
+        "nome": "Serviços de empresas (manutenção, transporte, eventos…)",
+        "valor": 236799816.48
+       },
+       {
+        "nome": "Salários e subsídios (servidores e agentes políticos)",
+        "valor": 149330025.85
+       },
+       {
+        "nome": "Obras e instalações",
+        "valor": 51992293.09
+       },
+       {
+        "nome": "Contratos temporários (pessoal)",
+        "valor": 42273082.68
+       },
+       {
+        "nome": "Material de consumo (combustível, alimentos, remédios, escritório…)",
+        "valor": 38911318.08
+       },
+       {
+        "nome": "Despesas de anos anteriores",
+        "valor": 24634508.56
+       },
+       {
+        "nome": "Auxílio-alimentação",
+        "valor": 24540949.78
+       },
+       {
+        "nome": "Terceirização de mão de obra (pessoal)",
+        "valor": 23772719.86
+       },
+       {
+        "nome": "Contribuições (a entidades sem fins lucrativos)",
+        "valor": 15903713.44
+       },
+       {
+        "nome": "Material para distribuição gratuita",
+        "valor": 13791783.91
+       },
+       {
+        "nome": "Compra de imóveis",
+        "valor": 13545602.7
+       },
+       {
+        "nome": "Encargos sobre a folha (INSS, previdência)",
+        "valor": 12284189.59
+       },
+       {
+        "nome": "Equipamentos e material permanente",
+        "valor": 8318890.31
+       },
+       {
+        "nome": "Impostos e taxas pagos",
+        "valor": 8001236.37
+       },
+       {
+        "nome": "A classificar",
+        "valor": 7219536.39
+       },
+       {
+        "nome": "Auxílios (a entidades sem fins lucrativos)",
+        "valor": 6238239.33
+       },
+       {
+        "nome": "Rateio de consórcios públicos (saúde, obras…)",
+        "valor": 4561794.56
+       },
+       {
+        "nome": "Subvenções sociais (a entidades sem fins lucrativos)",
+        "valor": 4535736.2
+       },
+       {
+        "nome": "Auxílio financeiro a pessoas físicas",
+        "valor": 4396524.21
+       },
+       {
+        "nome": "Serviços de pessoas físicas",
+        "valor": 3685125.39
+       },
+       {
+        "nome": "Locação de mão de obra",
+        "valor": 2847335.45
+       },
+       {
+        "nome": "Horas extras e outras despesas variáveis de pessoal",
+        "valor": 2047627.71
+       },
+       {
+        "nome": "Serviços de informática e telefonia",
+        "valor": 1860461.1
+       },
+       {
+        "nome": "Consultoria",
+        "valor": 1734506.2
+       },
+       {
+        "nome": "Pagamento da dívida (principal)",
+        "valor": 1575496.3
+       },
+       {
+        "nome": "Indenizações trabalhistas",
+        "valor": 1253275.37
+       },
+       {
+        "nome": "Juros da dívida",
+        "valor": 1163145.46
+       },
+       {
+        "nome": "Indenizações e restituições",
+        "valor": 1123907.35
+       },
+       {
+        "nome": "Premiações",
+        "valor": 601409.6
+       },
+       {
+        "nome": "Aposentadorias e reformas",
+        "valor": 514536.12
+       },
+       {
+        "nome": "Elemento 19",
+        "valor": 424622.65
+       },
+       {
+        "nome": "Diárias de viagem",
+        "valor": 404188.56
+       },
+       {
+        "nome": "Sentenças judiciais",
+        "valor": 222303.05
+       },
+       {
+        "nome": "Auxílio-transporte",
+        "valor": 158925.6
+       },
+       {
+        "nome": "Pensões",
+        "valor": 70896.68
+       },
+       {
+        "nome": "Benefícios assistenciais (auxílios a servidores e famílias)",
+        "valor": 16210.0
+       },
+       {
+        "nome": "Passagens e transporte",
+        "valor": 7446.57
+       }
+      ]
+     }
+    },
+    "ano": 2026,
+    "mes": 10,
+    "ate": "outubro",
+    "fonte": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/msc_orcamentaria?id_ente=3140001&an_referencia=2026&me_referencia=10&co_tipo_matriz=MSCC&classe_conta=6&id_tv=ending_balance"
+   }
+  },
+  "ano_anterior": {
+   "ano": 2025,
+   "fonte": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2025&no_anexo=DCA-Anexo+I-C&id_ente=3140001",
+   "receita_bruta": 1137937991.87,
+   "receita_realizada": 1074856703.4399998,
+   "despesa_empenhada": 928933530.4,
+   "despesa_liquidada": 884559434.64,
+   "despesa_paga": 877502216.81,
+   "funcoes": [
+    {
+     "funcao": "Saúde",
+     "empenhado": 225637343.64,
+     "liquidado": 219006459.26,
+     "pago": 218006879.95
+    },
+    {
+     "funcao": "Educação",
+     "empenhado": 153643038.57,
+     "liquidado": 151321702.48,
+     "pago": 150856950.96
+    },
+    {
+     "funcao": "Urbanismo",
+     "empenhado": 115497033.05,
+     "liquidado": 114253865.8,
+     "pago": 114164675.95
+    },
+    {
+     "funcao": "Administração",
+     "empenhado": 71949889.64,
+     "liquidado": 69552601.37,
+     "pago": 69241554.5
+    },
+    {
+     "funcao": "Previdência Social",
+     "empenhado": 40662230.04,
+     "liquidado": 40551340.96,
+     "pago": 40543318.76
+    },
+    {
+     "funcao": "Saneamento",
+     "empenhado": 59147797.55,
+     "liquidado": 40463692.6,
+     "pago": 40327849.65
+    },
+    {
+     "funcao": "Assistência Social",
+     "empenhado": 39686357.35,
+     "liquidado": 38377898.29,
+     "pago": 38151205.68
+    },
+    {
+     "funcao": "Transporte",
+     "empenhado": 35835407.25,
+     "liquidado": 35074904.36,
+     "pago": 35065549.36
+    },
+    {
+     "funcao": "Segurança Pública",
+     "empenhado": 31532569.19,
+     "liquidado": 30550570.42,
+     "pago": 30514063.47
+    },
+    {
+     "funcao": "Legislativa",
+     "empenhado": 29401837.15,
+     "liquidado": 29169919.26,
+     "pago": 29169919.26
+    },
+    {
+     "funcao": "Gestão Ambiental",
+     "empenhado": 20815043.73,
+     "liquidado": 20514058.35,
+     "pago": 20478601.26
+    },
+    {
+     "funcao": "Cultura",
+     "empenhado": 20047679.5,
+     "liquidado": 15746377.22,
+     "pago": 15742969.51
+    },
+    {
+     "funcao": "Encargos Especiais",
+     "empenhado": 15079481.15,
+     "liquidado": 13986302.7,
+     "pago": 13967932.32
+    },
+    {
+     "funcao": "Habitação",
+     "empenhado": 11632160.41,
+     "liquidado": 11520267.13,
+     "pago": 11499391.62
+    },
+    {
+     "funcao": "Desporto e Lazer",
+     "empenhado": 9406923.02,
+     "liquidado": 8531805.63,
+     "pago": 8478210.5
+    },
+    {
+     "funcao": "Agricultura",
+     "empenhado": 7784488.23,
+     "liquidado": 7488825.47,
+     "pago": 7460314.97
+    },
+    {
+     "funcao": "Judiciária",
+     "empenhado": 2536308.17,
+     "liquidado": 2507622.89,
+     "pago": 2495034.14
+    },
+    {
+     "funcao": "Energia",
+     "empenhado": 2970355,
+     "liquidado": 2139959.12,
+     "pago": 2139959.12
+    },
+    {
+     "funcao": "Comércio e Serviços",
+     "empenhado": 3765314.27,
+     "liquidado": 2007095.67,
+     "pago": 2007095.67
+    },
+    {
+     "funcao": "Comunicações",
+     "empenhado": 1054969.62,
+     "liquidado": 966255.99,
+     "pago": 966255.99
+    },
+    {
+     "funcao": "Trabalho",
+     "empenhado": 192276.1,
+     "liquidado": 173151.1,
+     "pago": 173151.1
+    }
+   ],
+   "tipo": "balanço anual"
+  }
+ },
+ "camara_pessoal": {
+  "ano": 2026,
+  "ate": "agosto",
+  "semestre": 2,
+  "fonte": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=L&id_ente=3140001",
+  "pessoal_12m": 23813418.49,
+  "pessoal_pct": 2.54,
+  "limite_pct": 6,
+  "limite_valor": 56278657.93,
+  "rcl": 944365931.49
+ },
+ "prefeitura_pessoal": {
+  "ano": 2026,
+  "ate": "agosto",
+  "semestre": 2,
+  "fonte": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_poder=E&id_ente=3140001",
+  "pessoal_12m": 329584504.94,
+  "pessoal_pct": 35.14,
+  "limite_pct": 54,
+  "limite_valor": 506507921.4,
+  "rcl": 944365931.49
+ }
+}

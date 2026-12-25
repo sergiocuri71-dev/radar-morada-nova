@@ -35,7 +35,7 @@ lista_nomes = sorted(nomes)
 props = []
 for p in d["proposicoes"]:
     props.append({
-        "grupo": classificar_proposicao(p["tipo"], pedido(p.get("texto_completo") or p.get("texto") or "", 3000)),
+        "grupo": "homenagem" if p["tipo"].startswith("MENÇÃO") else classificar_proposicao(p["tipo"], pedido(p.get("texto_completo") or p.get("texto") or "", 3000)),
         "id": p["id"], "tipo": p["tipo"].strip().capitalize().replace("Indicação", "Indicação"),
         "numero": p["numero"], "ano": p["ano"], "data": p["data"], "autor": p["autoria"],
         "autores": ([n for n in [p["autoria"]] + p["coautores"] if n in nomes] or [p["autoria"]]) if CFG.get("sapl_conta_coautores")
@@ -90,7 +90,7 @@ lugares_saida = {k: {"nome": v["nome"], "tipo": v["tipo"]} for k, v in mapa_luga
 pedido_por_id = {p["id"]: p["pedido"] for p in props}
 votacoes, vistos = [], {}
 for x in d["votacoes"]:
-    chave = (x["id"], x["data"], json.dumps(x["votos"], sort_keys=True))
+    chave = (x["id"], x["data"], x.get("turno") if CFG.get("votos_das_atas") else None, json.dumps(x["votos"], sort_keys=True))
     if chave in vistos:  # a Câmara às vezes publica a mesma votação repetida, idêntica
         vistos[chave]["repeticoes"] += 1
         continue
@@ -100,7 +100,7 @@ for x in d["votacoes"]:
         "ementa": pedido_por_id.get(x["id"]) or resumo(x.get("ementa") or "") if x["link"] == "proposicao" else re.sub(r'\s+', ' ', re.sub(r'["“”]', '', x.get("ementa") or "")).strip(),
         "votos": [{"v": y["vereador"], "voto": y["voto"]} for y in x["votos"]],
         "url": x.get("url") or f"{SITE}/{'Proposicao' if x['link']=='proposicao' else 'Projeto'}/{x['id']}",
-        "repeticoes": 1,
+        "repeticoes": 1, **({"obs": x["observacao"]} if CFG.get("votos_das_atas") and x.get("observacao") else {}),
     })
     vistos[chave] = votacoes[-1]
 # Passo 5: ausências registradas nas atas e votações que não batem com a ata do dia
@@ -114,7 +114,7 @@ for v in vereadores:
     v["ausencias"] = [{"data": a["data"], "nome": a["nome"], "url": a["url"], "justificada": a["ausentes"][v["nome"]]}
                       for a in atas if v["nome"] in a["ausentes"]]
 nome_por_id = {v["id"]: v["nome"] for v in vereadores}
-for x in votacoes:
+for x in ([] if CFG.get("votos_das_atas") else votacoes):  # se o voto vem da própria ata, não há o que confrontar
     do_dia = ata_do_dia.get(x["data"])
     if not do_dia:
         continue
@@ -159,6 +159,24 @@ dados = {"presencaLista": CFG.get("coletor") == "sapl", "camaraAtraso": atraso i
          "vereadores": vereadores, "props": props, "votacoes": votacoes, "totalAtas": len(atas), "fin": financas, "pag": pagamentos, "cidade": cidade,
          "lugares": lugares_saida, "repetidos": repetidos,
          "grupos": [{"id": k, "nome": GRUPOS[k], "explica": EXPLICA[k]} for k in GRUPOS]}
+os.makedirs(os.path.dirname(saida) or ".", exist_ok=True)
+if CFG.get("partes"):  # milhares de propostas: a página leva só o resumo; os textos vão em arquivos por autor
+    BASE_URL = SITE + "/legislacoes/proposicoes/"
+    chave_autor, partes = {}, {}
+    for p in props:
+        k = chave_autor.setdefault(p["autores"][0], len(chave_autor))
+        texto = textos.get(p["id"]) or p["pedido"]
+        if len(texto) > 700:
+            texto = texto[:700].rsplit(" ", 1)[0] + "…"
+        partes.setdefault(k, []).append([p["id"], texto, p.pop("url").replace(BASE_URL, ""), p.pop("integra", None)])
+        p["k"] = k
+        for c in ("pedido", "busca", "dest"):
+            p.pop(c, None)
+    for k, itens in partes.items():
+        with open(os.path.join(os.path.dirname(saida) or ".", f"textos-{k}.js"), "w", encoding="utf-8") as f:
+            f.write(f"__TEXTOS({k}, " + json.dumps(itens, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ");")
+    dados.update({"partes": len(partes), "baseUrl": BASE_URL, "versao": coletado.strftime("%Y%m%d%H%M")})
+dados.update({"votosDasAtas": bool(CFG.get("votos_das_atas")), "avisosFonte": CFG.get("avisos_fonte")})
 tpl = open(os.path.join(os.path.dirname(__file__), "modelo.html"), encoding="utf-8").read()
 tpl = (tpl.replace("{{CIDADE_UP}}", CFG["nome"].upper()).replace("{{CIDADE}}", CFG["nome"])
           .replace("{{CAMARA}}", CFG["camara"]))

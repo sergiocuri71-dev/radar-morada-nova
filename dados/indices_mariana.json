@@ -1,0 +1,220 @@
+{
+ "grupo": "mariana",
+ "titulo": "cidades: Mariana, as vizinhas e Itabirito",
+ "ifdm_edicao": "IFDM 2025",
+ "ifdm_ano_base": "2023",
+ "fonte_ifdm": "https://portal.firjan.com.br/data/files/17/42/40/34/0EFA6910734FAA69D8284EA8/Rankings-IFDM-ano-base-2023.xlsx",
+ "fonte_idhm": "https://www.ipeadata.gov.br (Atlas do Desenvolvimento Humano)",
+ "cidades": [
+  {
+   "nome": "Acaiaca",
+   "ibge": "3100401",
+   "idhm_serie": {
+    "1991": 0.336,
+    "2000": 0.518,
+    "2010": 0.63
+   },
+   "idhm": 0.63,
+   "idhm_pos_mg": 655,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.61,
+   "idhm_educacao": 0.499,
+   "idhm_longevidade": 0.823,
+   "ifdm": 0.611,
+   "ifdm_educacao": 0.8215,
+   "ifdm_saude": 0.5134,
+   "ifdm_renda": 0.4982,
+   "ifdm_pos_mg": 481,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Alvinópolis",
+   "ibge": "3102308",
+   "idhm_serie": {
+    "1991": 0.443,
+    "2000": 0.574,
+    "2010": 0.676
+   },
+   "idhm": 0.676,
+   "idhm_pos_mg": 379,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.651,
+   "idhm_educacao": 0.577,
+   "idhm_longevidade": 0.822,
+   "ifdm": 0.6505,
+   "ifdm_educacao": 0.6457,
+   "ifdm_saude": 0.7282,
+   "ifdm_renda": 0.5775,
+   "ifdm_pos_mg": 320,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Barra Longa",
+   "ibge": "3105707",
+   "idhm_serie": {
+    "1991": 0.359,
+    "2000": 0.487,
+    "2010": 0.624
+   },
+   "idhm": 0.624,
+   "idhm_pos_mg": 692,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.613,
+   "idhm_educacao": 0.482,
+   "idhm_longevidade": 0.823,
+   "ifdm": 0.5738,
+   "ifdm_educacao": 0.5136,
+   "ifdm_saude": 0.6243,
+   "ifdm_renda": 0.5835,
+   "ifdm_pos_mg": 606,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Catas Altas",
+   "ibge": "3115359",
+   "idhm_serie": {
+    "1991": 0.423,
+    "2000": 0.592,
+    "2010": 0.684
+   },
+   "idhm": 0.684,
+   "idhm_pos_mg": 323,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.665,
+   "idhm_educacao": 0.582,
+   "idhm_longevidade": 0.828,
+   "ifdm": 0.6106,
+   "ifdm_educacao": 0.6523,
+   "ifdm_saude": 0.4279,
+   "ifdm_renda": 0.7517,
+   "ifdm_pos_mg": 485,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Diogo de Vasconcelos",
+   "ibge": "3121704",
+   "idhm_serie": {
+    "1991": 0.293,
+    "2000": 0.463,
+    "2010": 0.601
+   },
+   "idhm": 0.601,
+   "idhm_pos_mg": 774,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.578,
+   "idhm_educacao": 0.464,
+   "idhm_longevidade": 0.811,
+   "ifdm": 0.5307,
+   "ifdm_educacao": 0.6244,
+   "ifdm_saude": 0.6422,
+   "ifdm_renda": 0.3256,
+   "ifdm_pos_mg": 734,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Itabirito",
+   "ibge": "3131901",
+   "idhm_serie": {
+    "1991": 0.49,
+    "2000": 0.629,
+    "2010": 0.73
+   },
+   "idhm": 0.73,
+   "idhm_pos_mg": 83,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.737,
+   "idhm_educacao": 0.638,
+   "idhm_longevidade": 0.828,
+   "ifdm": 0.775,
+   "ifdm_educacao": 0.7425,
+   "ifdm_saude": 0.7292,
+   "ifdm_renda": 0.8532,
+   "ifdm_pos_mg": 34,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Mariana",
+   "ibge": "3140001",
+   "idhm_serie": {
+    "1991": 0.493,
+    "2000": 0.62,
+    "2010": 0.742
+   },
+   "idhm": 0.742,
+   "idhm_pos_mg": 52,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.705,
+   "idhm_educacao": 0.664,
+   "idhm_longevidade": 0.874,
+   "ifdm": 0.7251,
+   "ifdm_educacao": 0.6631,
+   "ifdm_saude": 0.6688,
+   "ifdm_renda": 0.8434,
+   "ifdm_pos_mg": 118,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Ouro Preto",
+   "ibge": "3146107",
+   "idhm_serie": {
+    "1991": 0.491,
+    "2000": 0.64,
+    "2010": 0.741
+   },
+   "idhm": 0.741,
+   "idhm_pos_mg": 54,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.721,
+   "idhm_educacao": 0.677,
+   "idhm_longevidade": 0.834,
+   "ifdm": 0.7593,
+   "ifdm_educacao": 0.6934,
+   "ifdm_saude": 0.7291,
+   "ifdm_renda": 0.8553,
+   "ifdm_pos_mg": 53,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Piranga",
+   "ibge": "3150802",
+   "idhm_serie": {
+    "1991": 0.315,
+    "2000": 0.463,
+    "2010": 0.6
+   },
+   "idhm": 0.6,
+   "idhm_pos_mg": 777,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.585,
+   "idhm_educacao": 0.461,
+   "idhm_longevidade": 0.799,
+   "ifdm": 0.5997,
+   "ifdm_educacao": 0.6437,
+   "ifdm_saude": 0.6795,
+   "ifdm_renda": 0.4758,
+   "ifdm_pos_mg": 517,
+   "ifdm_total_mg": 853
+  },
+  {
+   "nome": "Santa Bárbara",
+   "ibge": "3157203",
+   "idhm_serie": {
+    "1991": 0.432,
+    "2000": 0.605,
+    "2010": 0.707
+   },
+   "idhm": 0.707,
+   "idhm_pos_mg": 188,
+   "idhm_total_mg": 853,
+   "idhm_renda": 0.676,
+   "idhm_educacao": 0.642,
+   "idhm_longevidade": 0.816,
+   "ifdm": 0.6903,
+   "ifdm_educacao": 0.6038,
+   "ifdm_saude": 0.6501,
+   "ifdm_renda": 0.8169,
+   "ifdm_pos_mg": 194,
+   "ifdm_total_mg": 853
+  }
+ ]
+}

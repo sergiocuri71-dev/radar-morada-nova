@@ -8,6 +8,9 @@ from cidades import C
 
 SICONFI = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt"
 IBGE = int(C["ibge"])
+# Municípios com mais de 50 mil habitantes entregam os relatórios completos, e o de gestão fiscal por quadrimestre
+COMPLETO = bool(C.get("siconfi_completo"))
+SIMPL = "" if COMPLETO else " Simplificado"
 FUNCOES = ["Legislativa", "Judiciária", "Essencial à Justiça", "Administração", "Defesa Nacional", "Segurança Pública",
            "Relações Exteriores", "Assistência Social", "Previdência Social", "Saúde", "Trabalho", "Educação", "Cultura",
            "Direitos da Cidadania", "Urbanismo", "Habitação", "Saneamento", "Gestão Ambiental", "Ciência e Tecnologia",
@@ -39,7 +42,7 @@ def ultimo_periodo(ano, entregavel):
     return max(ps) if ps else None
 
 def rreo(ano, bim):
-    itens, url = get("rreo", an_exercicio=ano, nr_periodo=bim, co_tipo_demonstrativo="RREO Simplificado", id_ente=IBGE)
+    itens, url = get("rreo", an_exercicio=ano, nr_periodo=bim, co_tipo_demonstrativo="RREO" + SIMPL, id_ente=IBGE)
     if not itens:
         return None
     a1, a2 = "RREO-Anexo 01", "RREO-Anexo 02"
@@ -89,12 +92,12 @@ def dca(ano):
             "funcoes": sorted(funcoes.values(), key=lambda f: -(f.get("liquidado") or 0))}
 
 def rgf(ano, sem, poder):
-    itens, url = get("rgf", an_exercicio=ano, in_periodicidade="S", nr_periodo=sem,
-                     co_tipo_demonstrativo="RGF Simplificado", co_poder=poder, id_ente=IBGE)
+    itens, url = get("rgf", an_exercicio=ano, in_periodicidade="Q" if COMPLETO else "S", nr_periodo=sem,
+                     co_tipo_demonstrativo="RGF" + SIMPL, co_poder=poder, id_ente=IBGE)
     if not itens:
         return None
     a = "RGF-Anexo 01"
-    return {"ano": ano, "semestre": sem, "fonte": url,
+    return {"ano": ano, **({"ate": MESES[sem * 4 - 1]} if COMPLETO else {}), "semestre": sem, "fonte": url,
             "pessoal_12m": valor(itens, a, "DESPESA TOTAL COM PESSOAL", "Valor"),
             "pessoal_pct": valor(itens, a, "DESPESA TOTAL COM PESSOAL", "% sobre"),
             "limite_pct": valor(itens, a, "LIMITE MÁXIMO", "% sobre"),
@@ -124,7 +127,7 @@ def mais_recente(fn, entregavel):
     return None
 
 def main(saida):
-    atual = mais_recente(rreo, "Relatório Resumido de Execução Orçamentária Simplificado")
+    atual = mais_recente(rreo, "Relatório Resumido de Execução Orçamentária" + SIMPL)
     # ano fechado: balanço anual (definitivo); se ainda não saiu, o último relatório bimestral do ano
     anterior = None
     if atual:
@@ -144,8 +147,8 @@ def main(saida):
     dados = {
         "coletado_em": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "municipio": {"atual": atual, "ano_anterior": anterior},
-        "camara_pessoal": mais_recente(lambda a, s: rgf(a, s, "L"), "Relatório de Gestão Fiscal Simplificado"),
-        "prefeitura_pessoal": mais_recente(lambda a, s: rgf(a, s, "E"), "Relatório de Gestão Fiscal Simplificado"),
+        "camara_pessoal": mais_recente(lambda a, s: rgf(a, s, "L"), "Relatório de Gestão Fiscal" + SIMPL),
+        "prefeitura_pessoal": mais_recente(lambda a, s: rgf(a, s, "E"), "Relatório de Gestão Fiscal" + SIMPL),
     }
     assert atual and atual["receita_realizada"] and atual["funcoes"], "RREO incompleto"
     json.dump(dados, open(saida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -1,0 +1,585 @@
+[
+ {
+  "data": "10/02/2025",
+  "titulo": "Projeto de Resolução 3/2025",
+  "resultado": "Aprovado, em única discussão",
+  "contra": [
+   "Ronaldo Bento",
+   "José Sales",
+   "Bosco Freitas",
+   "Ediraldo Ramos"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica",
+  "ementa": "Altera a Resolução 01/2021 e dá outras providências (verba dos vereadores)."
+ },
+ {
+  "data": "21/02/2025",
+  "titulo": "Projeto de Lei 37/2025",
+  "resultado": "Aprovado",
+  "materia": [
+   "projeto",
+   false,
+   false,
+   "37",
+   "2025"
+  ],
+  "contra": [
+   "Marcelo Macedo",
+   "José Sales",
+   "Zezinho Salete"
+  ],
+  "favor": [
+   "*"
+  ],
+  "ementa": "Dispõe sobre a recomposição da remuneração dos servidores municipais e dá outras providências.",
+  "obs": "a ata registra o resultado depois do debate deste projeto, sem repetir o número"
+ },
+ {
+  "data": "17/03/2025",
+  "titulo": "Projeto de Lei Substitutivo 60/2025",
+  "resultado": "Aprovado, em única discussão",
+  "materia": [
+   "projeto",
+   true,
+   false,
+   "60",
+   "2025"
+  ],
+  "contra": [
+   "Ronaldo Bento",
+   "Ediraldo Ramos"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica",
+  "ementa": "Altera disposições da Lei 3.663, de 14 de fevereiro de 2023, e dá outras providências."
+ },
+ {
+  "data": "31/03/2025",
+  "titulo": "Requerimento 53/2025",
+  "resultado": "Rejeitado, em única discussão",
+  "materia": [
+   "requer",
+   false,
+   false,
+   "53",
+   "2025"
+  ],
+  "contra": [
+   "Fernando Sampaio",
+   "Ítalo de Majelinha",
+   "Bosco Freitas",
+   "Preto",
+   "Maurício da Saúde",
+   "Pedrinho Salete",
+   "Roberto Cota",
+   "Ronaldo Bento",
+   "Samuel de Padre Viegas",
+   "Valmir do Gesso"
+  ],
+  "turno": "unica",
+  "ementa": "Requerimento do vereador Marcelo Macedo com pedido de informações sobre o orçamento do município.",
+  "obs": "a ata só cita os nomes de quem votou contra"
+ },
+ {
+  "data": "26/05/2025",
+  "titulo": "Projeto de Lei 169/2025",
+  "resultado": "Aprovado",
+  "materia": [
+   "projeto",
+   false,
+   false,
+   "169",
+   "2025"
+  ],
+  "contra": [
+   "Marcelo Macedo",
+   "José Sales"
+  ],
+  "favor": [
+   "*"
+  ]
+ },
+ {
+  "data": "30/06/2025",
+  "titulo": "Menção Honrosa 7/2025",
+  "resultado": "Aprovado",
+  "contra": [
+   "Ronaldo Bento"
+  ],
+  "favor": [
+   "*"
+  ],
+  "ementa": "Menção honrosa à Cedro Mineração."
+ },
+ {
+  "data": "30/06/2025",
+  "titulo": "Menção Honrosa 8/2025",
+  "resultado": "Aprovado",
+  "contra": [
+   "Ronaldo Bento"
+  ],
+  "favor": [
+   "*"
+  ],
+  "ementa": "Menção honrosa à empresa H3M Soluções Ambientais."
+ },
+ {
+  "data": "30/06/2025",
+  "titulo": "Menção Honrosa 9/2025",
+  "resultado": "Aprovado",
+  "contra": [
+   "Ronaldo Bento"
+  ],
+  "favor": [
+   "*"
+  ],
+  "ementa": "Menção honrosa à empresa Sotreg S.A."
+ },
+ {
+  "data": "18/07/2025",
+  "titulo": "Projeto de Lei 277/2025",
+  "resultado": "Aprovado, em única discussão",
+  "materia": [
+   "projeto",
+   false,
+   false,
+   "277",
+   "2025"
+  ],
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica"
+ },
+ {
+  "data": "15/09/2025",
+  "titulo": "Projeto de Lei 334/2025",
+  "resultado": "Aprovado, em única discussão",
+  "materia": [
+   "projeto",
+   false,
+   false,
+   "334",
+   "2025"
+  ],
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica"
+ },
+ {
+  "data": "20/10/2025",
+  "titulo": "Projeto de Lei Complementar 400/2025",
+  "resultado": "Aprovado, em única discussão",
+  "materia": [
+   "projeto",
+   false,
+   true,
+   "400",
+   "2025"
+  ],
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica",
+  "ementa": "Altera a Lei Complementar nº 168, de 2017, que instituiu o Código Ambiental do Município de Mariana."
+ },
+ {
+  "data": "10/11/2025",
+  "titulo": "Emenda ao Projeto de Lei 421/2025",
+  "resultado": "Aprovado, em única discussão",
+  "contra": [
+   "Ronaldo Bento"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica",
+  "ementa": "Emenda modificativa e aditiva, do vereador Fernando Sampaio, ao projeto que autoriza a doação de imóvel à Associação Comunitária Rosas Milagrosas."
+ },
+ {
+  "data": "11/12/2025",
+  "titulo": "Projeto de Lei 448/2025",
+  "resultado": "Aprovado, em única discussão",
+  "materia": [
+   "projeto",
+   false,
+   false,
+   "448",
+   "2025"
+  ],
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica"
+ },
+ {
+  "data": "15/12/2025",
+  "titulo": "Projeto de Lei Complementar 450/2025",
+  "resultado": "Aprovado, em única discussão",
+  "materia": [
+   "projeto",
+   false,
+   true,
+   "450",
+   "2025"
+  ],
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "abstencao": [
+   "José Sales"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica",
+  "ementa": "Cria sanções para a ocupação irregular de terrenos no município de Mariana e altera a Lei Complementar Municipal 168."
+ },
+ {
+  "data": "18/12/2025",
+  "titulo": "Proposta de Emenda à Lei Orgânica 3/2025",
+  "resultado": "Rejeitado",
+  "contra": [
+   "Maurício da Saúde",
+   "Ítalo de Majelinha",
+   "Preto",
+   "Ronaldo Bento",
+   "Marcelo Macedo",
+   "Fernando Sampaio",
+   "Valmir do Gesso",
+   "Samuel de Padre Viegas"
+  ],
+  "ementa": "Altera a redação do § 2º do art. 57 da Lei Orgânica Municipal.",
+  "obs": "a ata só cita os nomes de quem votou contra"
+ },
+ {
+  "data": "04/02/2026",
+  "titulo": "Projeto de Lei Substitutivo 26/2026",
+  "resultado": "Aprovado, em única discussão",
+  "materia": [
+   "projeto",
+   true,
+   false,
+   "26",
+   "2026"
+  ],
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "abstencao": [
+   "José Sales"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica",
+  "ementa": "Cria o auxílio financeiro emergencial às famílias da Travessa Monsenhor Rafael Coelho e adjacências, vítimas das chuvas de janeiro de 2026.",
+  "obs": "a ata diz que o vereador José Sales \"abdicou\" do voto; aqui aparece como abstenção"
+ },
+ {
+  "data": "23/03/2026",
+  "titulo": "Projeto de Lei 78/2026",
+  "resultado": "Aprovado",
+  "materia": [
+   "projeto",
+   false,
+   false,
+   "78",
+   "2026"
+  ],
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "favor": [
+   "*"
+  ]
+ },
+ {
+  "data": "01/06/2026",
+  "titulo": "Emenda ao Projeto de Lei 167/2026",
+  "resultado": "Aprovado, em única discussão",
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica",
+  "ementa": "Emenda modificativa, supressiva e de redação final nº 5/2026, do vereador Fernando Sampaio, ao projeto que altera o Código Tributário Municipal."
+ },
+ {
+  "data": "01/06/2026",
+  "titulo": "Projeto de Lei Substitutivo 166/2026",
+  "resultado": "Aprovado, em primeira discussão",
+  "materia": [
+   "projeto",
+   true,
+   false,
+   "166",
+   "2026"
+  ],
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "primeira",
+  "ementa": "Altera a Lei Complementar Municipal nº 7, de 2001, para modificar a tabela de alíquotas do Imposto Sobre Serviços."
+ },
+ {
+  "data": "01/06/2026",
+  "titulo": "Projeto de Lei 167/2026",
+  "resultado": "Aprovado, em primeira discussão",
+  "materia": [
+   "projeto",
+   false,
+   false,
+   "167",
+   "2026"
+  ],
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "primeira",
+  "ementa": "Altera dispositivos da Lei Complementar nº 7, de 2001 (Código Tributário Municipal)."
+ },
+ {
+  "data": "12/06/2026",
+  "titulo": "Projeto de Lei 186/2026",
+  "resultado": "Aprovado, em única discussão",
+  "materia": [
+   "projeto",
+   false,
+   false,
+   "186",
+   "2026"
+  ],
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica"
+ },
+ {
+  "data": "26/06/2026",
+  "titulo": "Projeto de Lei Complementar 203/2026",
+  "resultado": "Aprovado, em única discussão",
+  "materia": [
+   "projeto",
+   false,
+   true,
+   "203",
+   "2026"
+  ],
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "favor": [
+   "*"
+  ],
+  "turno": "unica",
+  "ementa": "Altera a Lei Complementar nº 228, de 2022, que instituiu o Plano Diretor do Município de Mariana."
+ },
+ {
+  "data": "26/06/2026",
+  "titulo": "Veto Total 1/2026",
+  "resultado": "Veto rejeitado",
+  "contra": [
+   "Ronaldo Bento",
+   "Zezinho Salete",
+   "Fernando Sampaio",
+   "Valmir do Gesso",
+   "Ítalo de Majelinha",
+   "Samuel de Padre Viegas",
+   "José Sales",
+   "Marcelo Macedo",
+   "Tikim"
+  ],
+  "totais": {
+   "favor": 3
+  },
+  "turno": "unica",
+  "ementa": "Veto do prefeito à emenda nº 3/2026 ao Projeto de Lei Complementar 156/2026, que dá nova denominação à Polícia Municipal. \"Contra\" quer dizer contra o veto.",
+  "obs": "a ata informa 3 votos pela manutenção do veto, sem dizer de quem"
+ },
+ {
+  "data": "26/06/2026",
+  "titulo": "Veto Total 2/2026",
+  "resultado": "Veto mantido",
+  "favor": [
+   "Ronaldo Bento",
+   "Zezinho Salete",
+   "Valmir do Gesso",
+   "Fernando Sampaio",
+   "Ítalo de Majelinha",
+   "Samuel de Padre Viegas",
+   "Roberto Cota",
+   "Pedrinho Salete",
+   "Preto",
+   "José Sales",
+   "Marcelo Macedo"
+  ],
+  "turno": "unica",
+  "ementa": "Veto do prefeito à emenda nº 4/2026 ao Projeto de Lei 159/2026 (parceria com a Comunidade Terapêutica Sementes do Amor). \"A favor\" quer dizer a favor do veto."
+ },
+ {
+  "data": "29/06/2026",
+  "titulo": "Emenda 8/2026 ao Projeto de Lei Substitutivo 120/2026",
+  "resultado": "Rejeitado",
+  "favor": [
+   "Marcelo Macedo",
+   "José Sales"
+  ],
+  "abstencao": [
+   "Pedro Sousa"
+  ],
+  "contra": [
+   "*"
+  ],
+  "ementa": "Emenda do vereador Marcelo Macedo à Lei de Diretrizes Orçamentárias de 2027: limita em 10% a autorização para créditos suplementares."
+ },
+ {
+  "data": "29/06/2026",
+  "titulo": "Emenda 9/2026 ao Projeto de Lei Substitutivo 120/2026",
+  "resultado": "Aprovado",
+  "contra": [
+   "Marcelo Macedo"
+  ],
+  "abstencao": [
+   "Pedro Sousa"
+  ],
+  "favor": [
+   "*"
+  ],
+  "ementa": "Emenda dos vereadores Fernando Sampaio e Samuel à Lei de Diretrizes Orçamentárias de 2027."
+ },
+ {
+  "data": "21/09/2026",
+  "titulo": "Projeto de Resolução 2/2026",
+  "resultado": "Aprovado por unanimidade, em única discussão",
+  "materia": [
+   "projeto",
+   false,
+   false,
+   "2",
+   "2026"
+  ],
+  "nominal": true,
+  "favor": [
+   "Ronaldo Bento",
+   "Zezinho Salete",
+   "Fernando Sampaio",
+   "José Sales",
+   "Samuel de Padre Viegas",
+   "Bosco Freitas",
+   "Ítalo de Majelinha",
+   "Valmir do Gesso",
+   "Maurício da Saúde",
+   "Marcelo Macedo",
+   "Preto",
+   "Pedrinho Salete",
+   "Pedro Sousa",
+   "Roberto Cota",
+   "Ediraldo Ramos"
+  ],
+  "turno": "unica",
+  "ementa": "Aprova as contas da Prefeitura de Mariana do exercício de 2016."
+ },
+ {
+  "data": "05/10/2026",
+  "titulo": "Veto 3/2026",
+  "resultado": "Veto mantido",
+  "nominal": true,
+  "favor": [
+   "Roberto Cota",
+   "Ronaldo Bento",
+   "Pedrinho Salete",
+   "Zezinho Salete",
+   "Pedro Sousa",
+   "Samuel de Padre Viegas",
+   "Valmir do Gesso",
+   "Maurício da Saúde",
+   "Preto"
+  ],
+  "contra": [
+   "Fernando Sampaio",
+   "Marcelo Macedo",
+   "José Sales"
+  ],
+  "turno": "unica",
+  "ementa": "Veto integral do prefeito à emenda nº 10/2026 ao Projeto de Lei Complementar 234/2026. \"A favor\" quer dizer a favor do veto."
+ },
+ {
+  "data": "09/11/2026",
+  "titulo": "Requerimento 164/2026",
+  "resultado": "Aprovado",
+  "materia": [
+   "requer",
+   false,
+   false,
+   "164",
+   "2026"
+  ],
+  "contra": [
+   "Ítalo de Majelinha"
+  ],
+  "abstencao": [
+   "Pedrinho Salete"
+  ],
+  "totais": {
+   "favor": 11
+  },
+  "obs": "a ata informa 11 votos a favor, sem dizer de quem",
+  "ementa": "Pede informações sobre a participação dos motoclubes no evento do Motoclube Vira Latas e os recursos públicos recebidos."
+ },
+ {
+  "data": "03/12/2026",
+  "titulo": "Eleição da Mesa Diretora 2027–2028 (chapa única)",
+  "resultado": "Chapa eleita com 13 votos",
+  "nominal": true,
+  "contra": [
+   "Pedro Sousa",
+   "Marcelo Macedo"
+  ],
+  "favor": [
+   "Fernando Sampaio",
+   "Maurício da Saúde",
+   "Ítalo de Majelinha",
+   "José Sales",
+   "Preto",
+   "Ronaldo Bento",
+   "Samuel de Padre Viegas",
+   "Valmir do Gesso",
+   "Zezinho Salete",
+   "Pedrinho Salete",
+   "Bosco Freitas",
+   "Roberto Cota",
+   "Ediraldo Ramos"
+  ],
+  "ementa": "Eleição, em votação nominal, da Mesa Diretora da Câmara para o biênio 2027–2028."
+ }
+]

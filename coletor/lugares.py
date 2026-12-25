@@ -138,6 +138,10 @@ def indexar(itens):
         if g != 'area' or len(n) < 5:
             continue
         rx = re.compile(r'(?<!rua )(?<!avenida )(?<!av\. )\b' + re.escape(n) + r'\b')
+        if _C.get('lugares_exatos'):  # "Cachoeira" não pode somar o que é de "Cachoeira do Brumado"
+            maiores = [k[1][len(n):] for k in bruto if k[0] == 'area' and k[1].startswith(n + ' ')]
+            nao = ''.join('(?!' + re.escape(m) + r'\b)' for m in maiores)
+            rx = re.compile(r'(?<!rua )(?<!avenida )(?<!av\. )(?<!nossa senhora do )(?<!nossa senhora da )(?<!nossa senhora de )\b' + re.escape(n) + r'\b' + nao)
         for i, texto in itens:
             if rx.search(sem_acento(re.sub(r'\s+', ' ', texto or '')).lower()):
                 e['ids'].add(i)

@@ -100,6 +100,24 @@ CIDADES = {
         # justificativas lidas em plenário (conferidas na ata) que a Câmara não lançou no SAPL: (sessão, vereador)
         "sapl_justificadas_em_ata": {(114, 4), (122, 17), (134, 7)},
     },
+    "mariana": {
+        "nome": "Mariana",
+        "ibge": "3140001",
+        "camara": "https://www.camarademariana.mg.gov.br",
+        "coletor": "mariana",  # portal próprio; presença e votos lidos nas atas
+        "desde": 2025,
+        "intro": "Município da Região dos Inconfidentes, em Minas Gerais, primeira cidade e primeira capital do estado.",
+        "tilapia": False,
+        "grupo": "mariana",
+        "votos_das_atas": True,
+        "avisos_fonte": "O site da Câmara publicou, em 11/05, 24/08 e 31/08/2026, atas de outras reuniões, e o arquivo da ata de 09/02/2026 não abre: essas quatro sessões ficam fora da conta. A numeração das propostas tem falhas porque algumas não estão no site da Câmara. Em 5 das 61 sessões com lista de presença no site, a lista não coincide com a ata; aqui vale a ata.",
+        "lugares_exatos": True,
+        "partes": True,  # milhares de indicações: textos em arquivos separados
+        "sapl_conta_coautores": True,
+        "suplentes": [("Gilberto Mateus Pereira", "Tikim")],  # assumiu durante a licença de um titular
+        "siconfi_completo": True,  # mais de 50 mil habitantes
+        "vereadores": 15, "min_vereadores": 15, "min_props": 1000, "min_projetos": 100,
+    },
 }
 PADRAO = "morada-nova-de-minas"
 # grupos de comparação (índices de desenvolvimento): código IBGE -> nome
@@ -115,6 +133,8 @@ GRUPOS = {
     "chapada-gaucha": {"titulo": "cidades: Chapada Gaúcha e as vizinhas de Minas", "cidades": {
         "3116159": "Chapada Gaúcha", "3104502": "Arinos", "3126208": "Formoso", "3135209": "Januária",
         "3150570": "Pintópolis", "3161106": "São Francisco", "3170529": "Urucuia"}},
+    "mariana": {"titulo": "cidades: Mariana, as vizinhas e Itabirito", "cidades": {
+        "3140001": "Mariana", "3100401": "Acaiaca", "3102308": "Alvinópolis", "3105707": "Barra Longa", "3115359": "Catas Altas", "3121704": "Diogo de Vasconcelos", "3131901": "Itabirito", "3146107": "Ouro Preto", "3150802": "Piranga", "3157203": "Santa Bárbara"}},
     "brumadinho": {"titulo": "cidades: Brumadinho e as vizinhas (sem a capital)", "cidades": {
         "3109006": "Brumadinho", "3106408": "Belo Vale", "3108107": "Bonfim", "3129806": "Ibirité", "3130101": "Igarapé",
         "3131901": "Itabirito", "3133709": "Itatiaiuçu", "3140159": "Mário Campos", "3142304": "Moeda", "3144805": "Nova Lima",
@@ -123,7 +143,7 @@ GRUPOS = {
 # ordem e selo no menu de cidades
 MENU = [("morada-nova-de-minas", "completo"), ("abaete", "sem votos nominais"), ("tres-marias", "completo"),
         ("paineiras", "sem votos nominais"), ("biquinhas", "só contas"), ("brumadinho", "só contas"), ("luz", "completo"),
-        ("chapada-gaucha", "completo")]
+        ("chapada-gaucha", "completo"), ("mariana", "votos pelas atas")]
 
 def slug():
     return os.environ.get("CIDADE") or PADRAO
