@@ -1,5 +1,5 @@
 {
- "coletado_em": "2026-12-28T16:57:35+00:00",
+ "coletado_em": "2026-12-29T15:15:40+00:00",
  "ano": 2026,
  "fonte": "https://publico.memory.com.br/openknowledge",
  "prefeitura": {
@@ -6262,7 +6262,7 @@
  "camara": {
   "areas": {
    "Câmara": {
-    "pago": 2434950.48,
+    "pago": 2441027.21,
     "por_mes": {
      "1": 130266.59,
      "2": 154322.57,
@@ -6275,7 +6275,7 @@
      "9": 168330.82,
      "10": 168902.99,
      "11": 189570.24,
-     "12": 455681.54
+     "12": 461758.27
     },
     "recebedores": [
      {
@@ -6287,8 +6287,8 @@
      {
       "nome": "Advogado(a) (sociedade individual)",
       "pf": true,
-      "valor": 151100.0,
-      "n": 23
+      "valor": 155100.0,
+      "n": 24
      },
      {
       "nome": "INSTITUTO NACIONAL DO SEGURO SOCIAL -INSS",
@@ -6333,16 +6333,16 @@
       "n": 33
      },
      {
+      "nome": "Microempreendedor(a) individual (serviços)",
+      "pf": true,
+      "valor": 28998.31,
+      "n": 30
+     },
+     {
       "nome": "MEMORY PROJETOS E DESENVOLVIMENTO DE SISTEMAS LTDA.",
       "pf": false,
       "valor": 28488.12,
       "n": 12
-     },
-     {
-      "nome": "Microempreendedor(a) individual (serviços)",
-      "pf": true,
-      "valor": 27698.31,
-      "n": 29
      },
      {
       "nome": "CEMIG DISTRIBUIÇÃO S/A",
@@ -6369,7 +6369,7 @@
       "n": 11
      }
     ],
-    "outros": 156053.32,
+    "outros": 156830.05,
     "n_outros": 26,
     "compras": [
      {
@@ -6853,7 +6853,7 @@
     ]
    }
   },
-  "ultima": "2026-12-22",
+  "ultima": "2026-12-28",
   "portal": "https://ilai.memory.com.br/#/entidades/login/9BP6DY/2/"
  }
 }
