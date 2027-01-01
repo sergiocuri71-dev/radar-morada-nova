@@ -239,6 +239,28 @@
   .ver-detalhe{display:inline-block;margin-top:10px;font-weight:700;color:var(--azul)}
   .voltar{display:inline-block;margin:6px 0 2px;font-weight:700;color:var(--azul);text-decoration:none}
   .area{margin:10px 0}.area-topo{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}.area.destaque span{font-weight:700}
+  .passo{margin-top:22px}
+  .opcoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .opcoes button{text-align:left;font:inherit;color:var(--texto);background:var(--branco);border:2px solid var(--linha);border-radius:16px;padding:12px 14px;cursor:pointer}
+  .opcoes button b{display:block;font-family:var(--titulo);line-height:1.2}
+  .opcoes button span{font-size:.82rem;color:var(--suave);line-height:1.3;display:block;margin-top:3px}
+  .opcoes button[aria-pressed="true"]{border-color:var(--verde);background:var(--destaque-fundo)}
+  .rot{display:block;font-weight:700;margin:18px 0 6px}.rot .sub{font-weight:400}
+  .campo{width:100%;min-height:52px;padding:12px 16px;border:1px solid #9CA3AF;border-radius:14px;font:inherit;font-size:1rem;background:var(--branco);color:var(--texto)}
+  textarea.campo{resize:vertical;line-height:1.45}
+  .opcoes button:focus-visible,.campo:focus-visible,.acao:focus-visible,.ja button:focus-visible{outline:3px solid var(--azul-vivo);outline-offset:2px}
+  .dica{margin:6px 0 0}
+  .ja{border-top:1px solid #A9D98C;margin-top:10px;padding-top:10px}.ja p{margin:4px 0 8px;color:var(--texto);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.ja .meta{font-size:.82rem}
+  .ja button{font:inherit;font-size:.88rem;font-weight:600;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--verde);background:#fff;color:var(--verde);cursor:pointer;margin-right:8px}
+  .ja button[aria-pressed="true"]{background:var(--verde);color:#fff}
+  .carta{background:var(--branco);border:1px solid var(--linha);border-radius:18px;padding:16px;overflow-wrap:anywhere}
+  .carta .para{font-size:.9rem;color:var(--suave);padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--linha)}
+  #cTexto{white-space:pre-wrap}
+  .falta{color:#8a4300;font-weight:600;margin:12px 0}.falta:empty{display:none}
+  .acoes{display:grid;gap:10px;margin-top:12px}.acoes p{margin:0}
+  .acao{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 18px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;text-align:center;cursor:pointer;background:var(--azul);border:2px solid var(--azul);color:#fff}
+  .acao.seg{background:#fff;color:var(--azul)}
+  .acao.escrever{display:inline-flex;min-height:44px;padding:8px 18px;font-size:.95rem;margin:2px 0 6px}
   @media (min-width:700px){ .blocos{grid-template-columns:repeat(4,minmax(0,1fr))} .grade-ver{grid-template-columns:repeat(5,minmax(0,1fr))} }
 </style>
 </head>
@@ -325,6 +347,7 @@ const TIPO_EXPLICA = {
 const ICO = {"v": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5\"/><circle cx=\"17.5\" cy=\"9\" r=\"2.5\"/><path d=\"M17 14.5c2.4.2 4 1.8 4.5 4.5\"/>", "b": "<path d=\"M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>", "o": "<path d=\"M5 12l4 4 10-10\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/>", "a": "<path d=\"M7 3h7l5 5v13H7z\"/><path d=\"M14 3v5h5\"/><path d=\"M10 13h6M10 17h6\"/>", "r": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M6 12h.01M18 12h.01\"/>", "g": "<path d=\"M4 9l1.5-5h13L20 9\"/><path d=\"M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11z\"/><path d=\"M5 13v8h14v-8\"/><path d=\"M10 21v-5h4v5\"/>", "c": "<path d=\"M3 21h18\"/><path d=\"M5 21V10l7-5 7 5v11\"/><path d=\"M10 21v-6h4v6\"/>"};
 ICO.grupo = '<circle cx="12" cy="7.5" r="3"/><circle cx="5.5" cy="9" r="2.3"/><circle cx="18.5" cy="9" r="2.3"/><path d="M6.5 20v-1.5a5.5 5.5 0 0 1 11 0V20z"/><path d="M1.5 19.5v-.8c0-2.2 1.8-4 4-4 .9 0 1.7.3 2.4.8M22.5 19.5v-.8c0-2.2-1.8-4-4-4-.9 0-1.7.3-2.4.8"/>';
 ICO.doc = '<path d="M6 2.5h8.5l4 4V21.5H6z"/><path d="M14.5 2.5v4h4"/><path d="M9 11h7M9 14h7M9 17h5"/>';
+ICO.msg = '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>';
 ICO.lupa = '<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>';
 const ONDA = `<svg class="onda" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C260 12 560 48 860 26C1010 16 1120 18 1200 12V60H0Z" fill="#7AC943"/><path d="M0 52C260 26 560 60 860 38C1010 28 1120 30 1200 24V60H0Z" fill="#0F3768"/></svg>`;
 const CENA = `<img class="cena" src="abertura-1672.jpg" srcset="abertura-900.jpg 900w, abertura-1672.jpg 1672w" sizes="100vw" width="1672" height="740" alt="Ilustração de Morada Nova de Minas: a Prefeitura, a Igreja Matriz com palmeiras e a balsa na represa">`;
@@ -409,6 +432,7 @@ function inicio(){
       <a class="bloco" href="#lugares"><div class="ic">${icone('b')}</div><div><b>Meu bairro</b><span>${nLugares} lugares citados</span></div></a>
       ${D.votacoes.length ? `<a class="bloco" href="#votacoes"><div class="ic">${icone('o')}</div><div><b>Votações</b><span>${validas} com o voto de cada um</span></div></a>` : ''}
       <a class="bloco" href="#presenca"><div class="ic">${icone('a')}</div><div><b>Presença</b><span>${D.presencaLista ? `${D.totalAtas} sessões com lista de presença` : `lida em ${D.totalAtas} atas`}</span></div></a>
+      ${D.falar ? `<a class="bloco largo" href="#falar"><div class="ic">${icone('msg')}</div><div><b>Fale com a Câmara</b><span>o Radar ajuda a escrever seu pedido, pergunta ou sugestão</span></div></a>` : ''}
     </nav>
     ${noticias()}
     <h3>Vereadores</h3>
@@ -752,7 +776,7 @@ function vereador(id){
     <a class="voltar" href="#vereadores">← Todos os vereadores</a>
     <h2>${nomeCurto(v)}</h2>
     <div class="sub">${esc(v.partido)} · ${esc(v.cargo)} · ${fonte(v.url,'ficha oficial')}</div>
-    ${v.email ? `<p class="contato"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:${esc(v.email)}">${esc(v.email)}</a> <span class="sub">(e-mail publicado pela Câmara)</span></p>` : ''}
+    ${v.email ? `<p class="contato"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:${esc(v.email)}">${esc(v.email)}</a> <span class="sub">(e-mail publicado pela Câmara)</span></p>${D.falar ? `<a class="acao escrever" href="#falar-${v.id}">Escrever uma mensagem</a>` : ''}` : ''}
     <div class="nums">
       <div class="num"><b>${ps.length}</b><span>propostas desde 2025</span></div>
       <div class="num"><b>${v.ausencias.length}</b><span>${v.ausencias.length === 1 ? 'ausência' : 'ausências'} ${D.presencaLista ? 'nas sessões' : 'nas atas'}</span></div>
@@ -943,6 +967,118 @@ function sobre(){
     <p>Este site é atualizado todos os dias a partir de dados oficiais da Câmara, do Tesouro Nacional e do IBGE. Se algum número estiver errado, avise pelo e-mail <a href="mailto:radarmnm@gmail.com">radarmnm@gmail.com</a> e ele será corrigido rápido${D.repo ? `. Quem tiver conta no GitHub também pode <a href="https://github.com/${esc(D.repo)}/issues/new" rel="noopener" target="_blank">abrir um aviso de erro aqui</a>. O código e os dados de cada dia ficam públicos em <a href="https://github.com/${esc(D.repo)}" rel="noopener" target="_blank">github.com/${esc(D.repo)}</a>.` : '. <em>(Canal de contato em breve.)</em>'}</p>`;
 }
 
+// Página "Fale com a Câmara": ajuda a escrever; quem envia é a própria pessoa. Nada é guardado nem enviado ao Radar.
+const FALAR = {
+  melhoria:{nome:'Pedir uma melhoria', ex:'obra, conserto, limpeza, iluminação', rot:'O que precisa ser feito?', dica:'Ex.: Há um buraco grande em frente ao nº 120, perto da escola. Já faz dois meses.',
+    abre:'Peço a sua atenção para o seguinte problema:', fecha:'Peço que avalie apresentar uma indicação ou um requerimento à Prefeitura sobre o assunto.', fechaCamara:'Peço que a mensagem seja encaminhada aos vereadores, para que avaliem apresentar uma indicação ou um requerimento à Prefeitura.', assunto:'Pedido de melhoria',
+    aviso:'Quem faz a obra ou o conserto é a Prefeitura. O vereador pode cobrar, com uma indicação ou um requerimento.'},
+  pergunta:{nome:'Fazer uma pergunta', ex:'um projeto, um voto, uma decisão', rot:'Qual é a sua pergunta?', dica:'Ex.: Por que o projeto sobre o transporte escolar ainda não foi votado?',
+    abre:'Gostaria de fazer a seguinte pergunta:', fecha:'', assunto:'Pergunta', aviso:''},
+  sugestao:{nome:'Dar uma sugestão', ex:'uma ideia de lei ou de serviço', rot:'Qual é a sua sugestão?', dica:'Ex.: Criar um horário de atendimento à noite no posto de saúde.',
+    abre:'Gostaria de apresentar a seguinte sugestão:', fecha:'Peço que avalie a ideia.', fechaCamara:'Peço que a sugestão seja encaminhada aos vereadores.', assunto:'Sugestão', aviso:''},
+  informacao:{nome:'Pedir informação oficial', ex:'documentos, gastos, contratos', rot:'Que informação ou documento você quer?', dica:'Ex.: Cópia do contrato de locação de veículos da Câmara em 2026.',
+    abre:'Com base na Lei de Acesso à Informação (Lei nº 12.527/2011), peço o seguinte:', fecha:'Prefiro receber a resposta em formato digital.', assunto:'Pedido de acesso à informação',
+    aviso:'Pela Lei de Acesso à Informação, a Câmara tem até 20 dias para responder, e pode prorrogar por mais 10 se justificar. Não é preciso dizer por que você quer a informação. O pedido vai para a Câmara, não para um vereador.'}
+};
+function falarView(idVer){
+  const vs = D.vereadores.filter(v => v.email).sort((a,b) => a.nome.localeCompare(b.nome,'pt'));
+  const f = {tipo:'melhoria', dest: vs.some(v => v.id === idVer) ? String(idVer) : '', nome:'', lugar:'', msg:'', cita:null};
+  const tel = ((D.cidade && D.cidade.telefones) || []).find(t => t.nome === 'Câmara Municipal');
+  const lugares = Object.keys(D.lugares).map(nomeLugar).sort((a,b) => a.localeCompare(b,'pt'));
+  $c.innerHTML = `
+    <h2>Fale com a Câmara</h2>
+    <p class="intro">O Radar ajuda você a escrever. Quem envia é você, e a resposta chega direto para você.</p>
+    <h3 class="passo">O que você quer fazer?</h3>
+    <div class="opcoes" role="group" aria-label="O que você quer fazer">${Object.entries(FALAR).map(([k,t]) => `<button type="button" data-tipo="${k}"><b>${t.nome}</b><span>${t.ex}</span></button>`).join('')}</div>
+    <div id="avisoTipo" aria-live="polite"></div>
+    <div id="blocoDest"><label class="rot" for="fDest">Para quem?</label>
+      <select class="campo" id="fDest"><option value="">Escolha</option><option value="camara">Câmara Municipal (canal oficial)</option><option value="todos">Todos os ${vs.length} vereadores</option><optgroup label="Um vereador (ordem alfabética)">${vs.map(v => `<option value="${v.id}">${esc(v.nome)} (${esc(apelido(v))})</option>`).join('')}</optgroup></select></div>
+    <label class="rot" for="fNome">Seu nome</label>
+    <input class="campo" id="fNome" autocomplete="name" maxlength="80">
+    <label class="rot" for="fLugar">Bairro, rua ou povoado <span class="sub" id="opLugar"></span></label>
+    <input class="campo" id="fLugar" list="listaLugares" maxlength="100" placeholder="Ex.: São Geraldo" autocomplete="off">
+    <datalist id="listaLugares">${lugares.map(l => `<option value="${esc(l)}">`).join('')}</datalist>
+    <div id="jaPedido" aria-live="polite"></div>
+    <label class="rot" for="fMsg" id="rotMsg"></label>
+    <textarea class="campo" id="fMsg" rows="5" maxlength="1200"></textarea>
+    <p class="sub dica">Conte o problema, o local e desde quando. Não escreva CPF nem acuse alguém pelo nome.</p>
+    <h3 class="passo">Confira e envie</h3>
+    <div class="carta"><div class="para" id="cPara"></div><div class="para" id="cAssunto"></div><div id="cTexto"></div></div>
+    <p class="falta" id="falta" role="status"></p>
+    <div class="acoes" id="acoes"></div>
+    <div class="caixa"><strong>Seus dados ficam com você.</strong> O que você escreve aqui não é guardado nem enviado ao Radar. O site é independente: não recebe as mensagens e não responde pela Câmara.</div>
+    <div class="caixa"><strong>Sobre a resposta.</strong> Mensagem para o e-mail de um vereador não tem prazo legal de resposta. Para ter prazo, use o canal oficial da Câmara e guarde o número do protocolo. <br><strong>Denúncia de crime?</strong> Procure a Polícia (190) ou o Ministério Público, não este formulário.</div>`;
+  const g = i => document.getElementById(i);
+  const limpo = s => s.trim().replace(/[ \t]+/g, ' ');
+  const emVer = () => !['', 'camara', 'todos'].includes(f.dest);
+  const carta = () => {
+    const t = FALAR[f.tipo], v = emVer() ? porId[f.dest] : null, camara = f.dest === 'camara';
+    const fem = v && /^Vereadora/.test(v.cargo);
+    const ola = v ? `${fem ? 'Prezada vereadora' : 'Prezado vereador'} ${v.nome},` : f.dest === 'todos' ? 'Prezados vereadores e vereadoras,' : 'À Câmara Municipal de Morada Nova de Minas,';
+    const nome = limpo(f.nome), lugar = limpo(f.lugar);
+    const fecha = f.dest === 'todos' ? t.fecha.replace('que avalie', 'que avaliem') : camara && t.fechaCamara ? t.fechaCamara : t.fecha;
+    return {
+      assunto: t.assunto + (lugar ? ' - ' + lugar : ''),
+      texto: [ola, `Meu nome é ${nome || '[seu nome]'} e escrevo de Morada Nova de Minas.`, t.abre + (lugar ? `\nLocal: ${lugar}` : '') + `\n${f.msg.trim() || '[sua mensagem]'}`,
+        f.cita ? `Já existe na Câmara um pedido sobre o local: ${f.cita.tipo} nº ${f.cita.numero}/${f.cita.ano}, de ${f.cita.data}. Peço também notícias sobre ele.` : '', fecha, 'Aguardo retorno. Agradeço a atenção.', nome || '[seu nome]'].filter(Boolean).join('\n\n'),
+      para: v ? [v.email] : f.dest === 'todos' ? vs.map(x => x.email) : []
+    };
+  };
+  const ja = () => {
+    const nq = semAcento(f.lugar).trim(), el = g('jaPedido'); f.cita = null;
+    const semTipo = nq.replace(/^(rua|avenida|av\.?|praca|bairro|povoado|distrito|comunidade|travessa)\s+/, '');
+    if (f.tipo !== 'melhoria' || semTipo.length < 4){ el.innerHTML = ''; return; }
+    const ks = Object.keys(D.lugares).filter(k => semAcento(nomeLugar(k)).includes(nq) || semAcento(D.lugares[k].nome) === semTipo);
+    const ps = D.props.filter(p => !p.projeto && ['melhoria','cobranca'].includes(p.grupo) && !pautada(p) && (p.lugares || []).some(k => ks.includes(k))).sort(ordemData);
+    if (!ps.length){ el.innerHTML = ''; return; }
+    el.innerHTML = `<div class="caixa aviso"><strong>${ps.length === 1 ? 'Já há 1 pedido' : `Já há ${ps.length} pedidos`} de vereadores para este lugar desde 2025.</strong> ${ps.length > 3 ? 'Os mais recentes:' : 'Veja:'}
+      ${ps.slice(0,3).map(p => `<div class="ja"><div class="meta">${esc(p.tipo)} nº ${p.numero}/${p.ano} · ${esc(p.data)} · por ${p.autores.map(esc).join(', ')}</div><p>${esc(p.pedido)}</p><button type="button" aria-pressed="false" data-cita="${p.id}">Citar na mensagem</button> ${fonte(p.url,'texto completo')}</div>`).join('')}
+      ${ks.length === 1 && ps.length > 3 ? `<a href="#${slugLugar(ks[0])}">Ver todos em Meu bairro</a>` : ''}</div>`;
+    el.querySelectorAll('[data-cita]').forEach(b => b.onclick = () => {
+      const p = ps.find(x => String(x.id) === b.dataset.cita); f.cita = f.cita === p ? null : p;
+      el.querySelectorAll('[data-cita]').forEach(x => { const on = f.cita && String(f.cita.id) === x.dataset.cita; x.setAttribute('aria-pressed', !!on); x.textContent = on ? 'Citado na mensagem ✓' : 'Citar na mensagem'; });
+      atualizar();
+    });
+  };
+  const copiar = async (b, txt) => {
+    const antes = b.textContent;
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado ✓'; } catch(e) { b.textContent = 'Não deu para copiar. Selecione o texto acima'; }
+    setTimeout(() => { b.textContent = antes; }, 2500);
+  };
+  const atualizar = () => {
+    const c = carta(), t = FALAR[f.tipo], camara = f.dest === 'camara';
+    g('cPara').innerHTML = `<b>Para:</b> ${f.dest === '' ? 'escolha acima' : camara ? 'Câmara Municipal' : c.para.map(esc).join(', ')}`;
+    g('cAssunto').innerHTML = `<b>Assunto:</b> ${esc(c.assunto)}`;
+    g('cTexto').textContent = c.texto;
+    const falta = [!f.dest && 'para quem', !limpo(f.nome) && 'seu nome', f.tipo === 'melhoria' && !limpo(f.lugar) && 'o lugar', !f.msg.trim() && 'a mensagem'].filter(Boolean);
+    g('falta').textContent = falta.length ? 'Falta preencher: ' + falta.join(', ') + '.' : '';
+    const a = g('acoes');
+    if (falta.length){ a.innerHTML = ''; return; }
+    a.innerHTML = camara
+      ? `<button type="button" class="acao" id="bCopia">1. Copiar a mensagem</button><a class="acao seg" href="${esc(D.site)}" target="_blank" rel="noopener">2. Abrir o site da Câmara ↗</a><p class="sub">No site, procure "Ouvidoria" ou "e-SIC" e cole a mensagem.${tel ? ` Se não encontrar, ligue para a Câmara: ${esc(tel.fone)}.` : ''}</p>`
+      : `<a class="acao" href="mailto:${c.para.map(encodeURIComponent).join(',').replace(/%40/g,'@')}?subject=${encodeURIComponent(c.assunto)}&body=${encodeURIComponent(c.texto.replace(/\n/g,'\r\n'))}">Abrir no meu e-mail</a><button type="button" class="acao seg" id="bCopia">Copiar a mensagem</button><button type="button" class="acao seg" id="bMail">${c.para.length > 1 ? 'Copiar os e-mails' : 'Copiar o e-mail'}</button><p class="sub">Seu aplicativo de e-mail abre com tudo preenchido. Confira e toque em enviar. Se não abrir, copie e cole.</p>`;
+    g('bCopia').onclick = e => copiar(e.currentTarget, c.texto);
+    if (g('bMail')) g('bMail').onclick = e => copiar(e.currentTarget, c.para.join(', '));
+  };
+  const trocarTipo = k => {
+    f.tipo = k; const t = FALAR[k];
+    $c.querySelectorAll('[data-tipo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tipo === k));
+    g('avisoTipo').innerHTML = t.aviso ? `<div class="caixa aviso">${t.aviso}</div>` : '';
+    g('rotMsg').textContent = t.rot; g('fMsg').placeholder = t.dica;
+    g('opLugar').textContent = k === 'melhoria' ? '' : '(se quiser)';
+    g('blocoDest').hidden = k === 'informacao';
+    f.dest = k === 'informacao' ? 'camara' : g('fDest').value;
+    ja(); atualizar();
+  };
+  g('fDest').value = f.dest;
+  $c.querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => trocarTipo(b.dataset.tipo));
+  g('fDest').onchange = e => { f.dest = e.target.value; atualizar(); };
+  g('fNome').oninput = e => { f.nome = e.target.value; atualizar(); };
+  g('fLugar').oninput = e => { f.lugar = e.target.value; ja(); atualizar(); };
+  g('fMsg').oninput = e => { f.msg = e.target.value; atualizar(); };
+  trocarTipo(f.tipo);
+}
+
 function rota(){
   const h = location.hash.replace('#','') || 'inicio';
   const aba = h.startsWith('vereador-') ? 'vereadores' : h.startsWith('lugar-') ? 'lugares' : h.startsWith('gasto-') ? 'contas' : h;
@@ -969,6 +1105,7 @@ function rota(){
   else if (h === 'contas') contasView();
   else if (h === 'cidade') cidadeView();
   else if (h === 'pauta') pautaView();
+  else if (D.falar && (h === 'falar' || h.startsWith('falar-'))) falarView(+h.slice(6));
   else if (h.startsWith('gasto-')) gastoView(h.slice(6));
   else if (h.startsWith('lugar-')) lugaresView(lugarDoSlug(h));
   else inicio();
